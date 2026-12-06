@@ -1,0 +1,13 @@
+# Legacy routes and unprefixed entry points.
+/docs            /en/projects    308
+/docs/*          /en/projects    308
+/tools           /en/projects    308
+/tools/*         /en/projects    308
+/platform        /en/projects    308
+
+/projects        /en/projects    308
+/blog/*          /en/blog/:splat 308
+/blog            /en/blog        308
+/about           /en             308
+/en/about        /en             308
+/zh/about        /zh             308
