@@ -1,0 +1,10 @@
+// Cloudflare Pages project: agore-dev (agore.dev)
+//
+// This file is the source of truth for the project's build output directory.
+// `./out` is resolved relative to the directory holding this file (apps/www),
+// which is the intended Pages root directory for this app.
+{
+  "name": "agore-dev",
+  "pages_build_output_dir": "./out",
+  "compatibility_date": "2026-12-05"
+}

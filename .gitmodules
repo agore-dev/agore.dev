@@ -1,0 +1,6 @@
+[submodule "vendor/agore-skill"]
+	path = vendor/agore-skill
+	url = https://github.com/agore-dev/agore-skill.git
+[submodule "vendor/agore-eval"]
+	path = vendor/agore-eval
+	url = https://github.com/agore-dev/agore-eval.git
