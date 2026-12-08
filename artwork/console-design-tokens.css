@@ -1,0 +1,68 @@
+/* Semantic Agore Console tokens. Map through Tailwind/shadcn; do not use raw values in page components. */
+:root {
+  --agore-ink: #152D4F;
+  --agore-sand: #FBFCFF;
+  --agore-mint: #68E0B4;
+  --agore-periwinkle: #8A8FF0;
+  --agore-gray: #7187A7;
+  --agore-border: #E2EAF4;
+  --agore-surface: #FFFFFF;
+  --agore-danger: #C43D4B;
+  --agore-warning: #A86517;
+
+  --background: var(--agore-sand);
+  --foreground: var(--agore-ink);
+  --card: var(--agore-surface);
+  --card-foreground: var(--agore-ink);
+  --popover: var(--agore-surface);
+  --popover-foreground: var(--agore-ink);
+  --primary: #1677FF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF0F4;
+  --secondary-foreground: var(--agore-ink);
+  --muted: #F0F1F4;
+  --muted-foreground: #596579;
+  --accent: #DFF8EF;
+  --accent-foreground: var(--agore-ink);
+  --destructive: var(--agore-danger);
+  --border: var(--agore-border);
+  --input: var(--agore-border);
+  --ring: #1677FF;
+  --radius: 0.625rem;
+  --sidebar: #0E1D31;
+  --sidebar-foreground: #D7E3F3;
+  --sidebar-primary: #2459A8;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #172B45;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #23364D;
+  --sidebar-ring: #1677FF;
+}
+.dark {
+  --background: #14161B;
+  --foreground: #F1F3F7;
+  --card: #1B1E25;
+  --card-foreground: #F1F3F7;
+  --popover: #1B1E25;
+  --popover-foreground: #F1F3F7;
+  --primary: #F1F3F7;
+  --primary-foreground: #14161B;
+  --secondary: #252A34;
+  --secondary-foreground: #F1F3F7;
+  --muted: #252A34;
+  --muted-foreground: #B3BBC9;
+  --accent: #173B30;
+  --accent-foreground: #D7FFF0;
+  --destructive: #E45B69;
+  --border: #313744;
+  --input: #313744;
+  --ring: #9BA4FF;
+  --sidebar: #171A20;
+  --sidebar-foreground: #F1F3F7;
+  --sidebar-primary: #F1F3F7;
+  --sidebar-primary-foreground: #14161B;
+  --sidebar-accent: #252A34;
+  --sidebar-accent-foreground: #F1F3F7;
+  --sidebar-border: #313744;
+  --sidebar-ring: #9BA4FF;
+}

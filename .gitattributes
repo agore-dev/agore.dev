@@ -1,0 +1,2 @@
+# Media files are committed as normal blobs so static builds never depend on
+# Git LFS being hydrated by the host.
