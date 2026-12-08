@@ -1,83 +1,56 @@
-# Agore monorepo
+# agore.dev
 
-One pnpm workspace for the Agore sites. Each app is still its own static
-Next.js export deployed to its own Cloudflare Pages project — the domains and
-URLs do not change.
+One Next.js app, one static export. The hub, both product landing pages and
+all product documentation live on a single origin:
 
-| Path | Package | Site | Output |
-| --- | --- | --- | --- |
-| `apps/www` | `@agore/www` | https://agore.dev | `apps/www/out` |
-| `apps/skill` | `@agore/skill` | https://skill.agore.dev | `apps/skill/out` |
-| `apps/eval` | `@agore/eval` | https://eval.agore.dev | `apps/eval/out` |
+| URL | Content |
+| --- | --- |
+| `/{lang}` | ecosystem hub |
+| `/{lang}/projects` | projects directory |
+| `/{lang}/blog/...` | blog |
+| `/{lang}/docs` | documentation chooser |
+| `/{lang}/skill` | agore-skill landing page |
+| `/{lang}/skill/docs/...` | agore-skill documentation |
+| `/{lang}/eval` | agore-eval landing page |
+| `/{lang}/eval/docs/...` | agore-eval documentation |
+| `/llms.txt` | four-entry LLM index |
+| `/{lang}/{product}/llms.txt` | per-language page list |
+| `/{lang}/{product}/docs/....md` | per-page markdown |
+| `/{lang}/{product}/docs/...` | canonical documentation page |
 
-Shared code lives in `packages/ui` (magicui + shadcn primitives),
-`packages/brand` (design tokens, typography, logos) and `packages/docs`
-(Fumadocs presentation components). `docs/monorepo-plan.md` is the migration
-plan.
+Every canonical page has a canonical URL, `en`/`zh` hreflang and an entry in
+`sitemap.xml`. There are no redirects and no legacy routes.
 
 ## Getting started
 
-The two docs apps read their content from the product repositories, mounted as
-submodules under `vendor/`:
-
 ```bash
-git submodule update --init --recursive
-git submodule foreach --recursive 'git lfs install --local && git lfs pull'
 pnpm install
-pnpm build                   # sync content, then build all three apps
+pnpm dev        # http://localhost:3000
+pnpm build      # static export to out/
+pnpm typecheck
 ```
 
-```bash
-pnpm dev                     # every app in parallel
-pnpm --filter @agore/www dev # one app
-pnpm docs:sync               # materialize vendor content into apps/*/content
-pnpm docs:sync:check         # fail if the copy is stale (CI gate)
-pnpm check:links             # static link check over all three out/ dirs
+Node 24+ and pnpm 10 are required.
+
+## Layout
+
+```
+app/                      routes and static export endpoints
+components/               UI primitives, docs components, landing pages
+content/blog/             blog posts (en, zh)
+content/skill/{en,zh}/    agore-skill docs (plain files, in-repo)
+content/eval/{en,zh}/     agore-eval docs (plain files, in-repo)
+lib/                      i18n, fumadocs sources, product config
+public/                   images, demos and eval docs assets
+scripts/postbuild-export.mjs  materializes per-page .md files after export
 ```
 
-Each docs app runs `docs-sync --app=<name>` before its own `build`, so
-`cd apps/skill && pnpm build` also works. For day-to-day editing of the docs
-apps, run `pnpm docs:sync` once (or `pnpm docs:sync --app=skill`), then
-`pnpm --filter @agore/skill dev`.
-
-Versions shared by every app are pinned in the `catalog` block of
-`pnpm-workspace.yaml`; apps reference them as `"next": "catalog:"`.
-
-## Docs content
-
-`vendor/agore-skill` and `vendor/agore-eval` are git submodules. Only their
-`docs/content` (Markdown/MDX and `meta.json`) and documentation media are
-copied into the apps; the generated paths are gitignored:
-
-| Source | Destination |
-| --- | --- |
-| `vendor/agore-skill/docs/content` | `apps/skill/content` |
-| `vendor/agore-skill/docs/public/demos` | `apps/skill/public/demos` |
-| `vendor/agore-eval/docs/content` | `apps/eval/content` |
-| `vendor/agore-eval/docs/public/docs` | `apps/eval/public/docs` |
-| `vendor/agore-eval/docs/public/demo.gif` | `apps/eval/public/demo.gif` |
-
-To preview unpushed docs, point the sync at a local checkout instead:
-
-```bash
-AGORE_SKILL_DIR=/path/to/agore-skill AGORE_EVAL_DIR=/path/to/agore-eval pnpm docs:sync
-```
-
-Updating content is a submodule bump: `git -C vendor/agore-skill pull`, then
-commit the new gitlink.
-
-## Apps
-
-- `apps/www` — ecosystem hub, projects directory and blog
-  (see `apps/www/README.md`).
-- `apps/skill`, `apps/eval` — product landing pages and Fumadocs documentation.
+The eval docs currently ship Chinese only; English eval URLs are generated
+from that source through Fumadocs' `fallbackLanguage`, so every eval page
+exists under both `/en/` and `/zh/`.
 
 ## Deploy
 
-Each Cloudflare Pages project keeps its own settings:
-
-| Project | Root directory | Build command | Output |
-| --- | --- | --- | --- |
-| `agore-dev` | `apps/www` | `pnpm build` | `out` |
-| `agore-skill` | `apps/skill` | `pnpm build` | `out` |
-| `agore-eval` | `apps/eval` | `pnpm build` | `out` |
+`output: 'export'` writes a fully static site to `out/`. Point a static host
+(Cloudflare Pages) at the repository root with build command `pnpm build` and
+output directory `out`.
