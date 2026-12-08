@@ -16,10 +16,12 @@ all product documentation live on a single origin:
 | `/llms.txt` | four-entry LLM index |
 | `/{lang}/{product}/llms.txt` | per-language page list |
 | `/{lang}/{product}/docs/....md` | per-page markdown |
+| `/{lang}/{product}/api/search.json` | per-product, per-language search shard |
 | `/{lang}/{product}/docs/...` | canonical documentation page |
 
 Every canonical page has a canonical URL, `en`/`zh` hreflang and an entry in
-`sitemap.xml`. There are no redirects and no legacy routes.
+`sitemap.xml`. There are no legacy routes; the only redirect is `/ -> /en`,
+declared in `public/_redirects` for Cloudflare Pages.
 
 ## Getting started
 

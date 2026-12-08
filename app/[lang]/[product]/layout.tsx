@@ -35,12 +35,12 @@ export default async function ProductLayout({
   params: Promise<{ lang: string; product: string }>;
   children: React.ReactNode;
 }) {
-  const { lang } = await params;
+  const { lang, product } = await params;
 
   return (
     <RootProvider
       i18n={i18nProvider(translations, lang)}
-      search={{ options: { type: 'static', api: '/api/search.json' } }}
+      search={{ options: { type: 'static', api: `/${lang}/${product}/api/search.json` } }}
     >
       {children}
     </RootProvider>
