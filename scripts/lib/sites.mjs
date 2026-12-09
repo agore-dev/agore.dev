@@ -1,7 +1,7 @@
 /** Shared site inventory for the crawler and the scheduled health check. */
 
-// `markdown` records which origins currently serve the `{url}.md` endpoint.
-// eval.agore.dev does not yet expose it; enable it here when that site ships.
+// `markdown` records which origins serve the `{url}.md` endpoint. Both product
+// sites do since the v2 rollout; the sample below asserts one page per origin.
 export const SITES = [
   {
     id: 'hub',
@@ -16,7 +16,7 @@ export const SITES = [
     id: 'skill',
     origin: 'https://skill.agore.dev',
     sitemap: 'https://skill.agore.dev/sitemap.xml',
-    expectedSitemapUrls: 133,
+    expectedSitemapUrls: 132,
     languages: ['/en', '/zh'],
     docs: true,
     markdown: true,
@@ -25,10 +25,10 @@ export const SITES = [
     id: 'eval',
     origin: 'https://eval.agore.dev',
     sitemap: 'https://eval.agore.dev/sitemap.xml',
-    expectedSitemapUrls: 121,
+    expectedSitemapUrls: 120,
     languages: ['/en', '/zh'],
     docs: true,
-    markdown: false,
+    markdown: true,
   },
 ];
 

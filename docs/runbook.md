@@ -153,7 +153,7 @@ diff. A lock change is a dependency upgrade.
 - **ci** (`.github/workflows/ci.yml`): push/PR, isolated frozen install,
   `pnpm build`, `pnpm typecheck`.
 - **health** (`.github/workflows/health.yml`): every 6 hours and on demand.
-  Asserts `/en` for all three sites, `llms.txt`, sitemap counts (10/133/121),
+  Asserts `/en` for all three sites, `llms.txt`, sitemap counts (10/132/120),
   registry v1 + v2 endpoints, the token digest, and sampled `{url}.md`.
   Then runs the full crawler.
 
