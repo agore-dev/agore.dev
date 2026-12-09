@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/postbuild-export.mjs",
+    "build": "next build",
     "start": "npx serve out",
     "preview": "npx serve out",
     "typecheck": "tsc --noEmit",

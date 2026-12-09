@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { LanguageSwitcher } from './language-switcher';
 import { ThemeToggle } from './theme-toggle';
-import { projects } from '@/lib/projects';
+import { projects, projectUrl } from '@/lib/projects';
 import {
   getLocaleFromPath,
   localePath,
@@ -130,7 +130,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
                 {projects.map((project) => (
                   <Link
                     key={project.name}
-                    href={localePath(locale, project.path)}
+                    href={projectUrl(locale, project)}
                     className="flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-muted"
                   >
                     <project.icon className="mt-0.5 size-4 text-brand-mint" />

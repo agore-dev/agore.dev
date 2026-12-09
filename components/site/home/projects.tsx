@@ -5,9 +5,8 @@ import { Section, SectionHeading } from '@/components/site/section-heading';
 import { ProjectCard } from '@/components/site/project-card';
 import { Button } from '@/components/ui/button';
 import { getI18n } from '@/lib/i18n/dictionaries';
-import { projects } from '@/lib/projects';
+import { projects, projectUrl } from '@/lib/projects';
 import { siteConfig } from '@/lib/shared';
-import { localePath } from '@/lib/i18n/config';
 
 export async function Projects() {
   const { locale, dict } = await getI18n();
@@ -39,7 +38,7 @@ export async function Projects() {
           <BlurFade key={project.name} delay={0.04 + i * 0.05}>
             <ProjectCard
               project={project}
-              href={localePath(locale, project.path)}
+              href={projectUrl(locale, project)}
               label={project.label[locale]}
               description={project.description[locale]}
               visitLabel={dict.projectCard.visitSite}

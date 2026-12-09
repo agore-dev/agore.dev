@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { AgoreMark } from '@/components/brand/logo';
 import { localePath } from '@/lib/i18n/config';
 import { getI18n } from '@/lib/i18n/dictionaries';
-import { projects } from '@/lib/projects';
+import { projects, projectUrl } from '@/lib/projects';
 import { siteConfig } from '@/lib/shared';
 import { Providers } from '@/app/providers';
 
@@ -42,7 +42,7 @@ export default async function NotFound() {
             {projects.map((project) => (
               <Link
                 key={project.name}
-                href={localePath(locale, project.path)}
+                href={projectUrl(locale, project)}
                 className="hover:text-foreground"
               >
                 {project.domain}

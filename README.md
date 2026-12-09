@@ -1,27 +1,25 @@
 # agore.dev
 
-One Next.js app, one static export. The hub, both product landing pages and
-all product documentation live on a single origin:
+The Agore hub: one Next.js app, one static export. Product documentation lives
+on its own origins, so this repository contains only the hub, the shared UI
+sources, the blog and the public shadcn registry.
 
 | URL | Content |
 | --- | --- |
 | `/{lang}` | ecosystem hub |
 | `/{lang}/projects` | projects directory |
 | `/{lang}/blog/...` | blog |
-| `/{lang}/docs` | documentation chooser |
-| `/{lang}/skill` | agore-skill landing page |
-| `/{lang}/skill/docs/...` | agore-skill documentation |
-| `/{lang}/eval` | agore-eval landing page |
-| `/{lang}/eval/docs/...` | agore-eval documentation |
-| `/llms.txt` | four-entry LLM index |
-| `/{lang}/{product}/llms.txt` | per-language page list |
-| `/{lang}/{product}/docs/....md` | per-page markdown |
-| `/{lang}/{product}/api/search.json` | per-product, per-language search shard |
-| `/{lang}/{product}/docs/...` | canonical documentation page |
+| `/{lang}/docs` | documentation chooser (links to the product sites) |
+| `/llms.txt` | LLM index pointing at the three sites |
+| `/r/*.json` | public shadcn registry (mutable channel) |
+| `/r/v1/*.json` | public shadcn registry (immutable v1 channel) |
+| `https://skill.agore.dev/{lang}/docs/...` | agore-skill documentation |
+| `https://eval.agore.dev/{lang}/docs/...` | agore-eval documentation |
 
-Every canonical page has a canonical URL, `en`/`zh` hreflang and an entry in
-`sitemap.xml`. There are no legacy routes; the only redirect is `/ -> /en`,
-declared in `public/_redirects` for Cloudflare Pages.
+Every canonical hub page has a canonical URL, `en`/`zh` hreflang and an entry
+in `sitemap.xml`. There are no legacy docs routes; the old `/{lang}/skill` and
+`/{lang}/eval` paths do not exist. The only redirect is `/ -> /en`, declared in
+`public/_redirects` for Cloudflare Pages.
 
 ## Getting started
 
@@ -32,27 +30,28 @@ pnpm build      # static export to out/
 pnpm typecheck
 ```
 
-Node 24+ and pnpm 10 are required.
+Node 24+ and pnpm 10 are required. For an isolated install (CI, clean room):
+
+```bash
+pnpm install --config.node-linker=isolated
+```
 
 ## Layout
 
 ```
-app/                      routes and static export endpoints
-components/               UI primitives, docs components, landing pages
+app/                      hub routes, registry endpoints and static export
+components/               UI primitives, brand and shared docs components
 content/blog/             blog posts (en, zh)
-content/skill/{en,zh}/    agore-skill docs (plain files, in-repo)
-content/eval/{en,zh}/     agore-eval docs (plain files, in-repo)
-lib/                      i18n, fumadocs sources, product config
-public/                   images, demos and eval docs assets
-scripts/postbuild-export.mjs  materializes per-page .md files after export
+lib/                      i18n, blog loader, projects, registry adapter
+public/                   brand images and the Cloudflare Pages redirect
+registry/                 shadcn registry manifest and shared component sources
 ```
 
-The eval docs currently ship Chinese only; English eval URLs are generated
-from that source through Fumadocs' `fallbackLanguage`, so every eval page
-exists under both `/en/` and `/zh/`.
+`registry/` is intentionally excluded from `tsconfig.json`: those files import
+consumer-side aliases such as `@/components/ui/agore-mark` and are typechecked
+where they are installed, not in the hub.
 
 ## Deploy
 
-`output: 'export'` writes a fully static site to `out/`. Point a static host
-(Cloudflare Pages) at the repository root with build command `pnpm build` and
-output directory `out`.
+`output: 'export'` writes a fully static site to `out/`. Cloudflare Pages builds
+the repository root with `pnpm build` and serves `out/`.

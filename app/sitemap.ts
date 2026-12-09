@@ -1,8 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getPosts } from '@/lib/blog';
 import { localePath, locales } from '@/lib/i18n/config';
-import { products } from '@/lib/product-config';
-import { getDocsSource } from '@/lib/sources';
 import { siteUrl } from '@/lib/shared';
 
 export const dynamic = 'force-static';
@@ -46,15 +44,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: 'yearly',
         priority: 0.6,
       });
-    }
-
-    for (const product of products) {
-      push(`/${product}`, locale, { priority: 0.9 });
-      for (const page of getDocsSource(product).getPages(locale)) {
-        push(page.url.replace(/^\/(en|zh)/, ''), locale, {
-          priority: page.slugs.length === 0 ? 0.8 : 0.6,
-        });
-      }
     }
   }
 

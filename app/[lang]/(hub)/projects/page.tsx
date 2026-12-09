@@ -5,10 +5,10 @@ import { ArrowRight, ArrowUpRight, Boxes, ExternalLink, LayoutGrid } from 'lucid
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ProjectCard } from '@/components/site/project-card';
-import { isLocale, localePath } from '@/lib/i18n/config';
+import { isLocale } from '@/lib/i18n/config';
 import { getDictionaryFor } from '@/lib/i18n/dictionaries';
 import { localizedMetadata } from '@/lib/i18n/metadata';
-import { projects } from '@/lib/projects';
+import { projects, projectUrl } from '@/lib/projects';
 import { siteConfig } from '@/lib/shared';
 
 type PageParams = Promise<{ lang: string }>;
@@ -64,7 +64,7 @@ export default async function ProjectsPage({ params }: { params: PageParams }) {
           <ProjectCard
             key={project.name}
             project={project}
-            href={localePath(locale, project.path)}
+            href={projectUrl(locale, project)}
             label={project.label[locale]}
             description={project.description[locale]}
             visitLabel={dict.projectCard.visitSite}

@@ -148,7 +148,7 @@ const zh: Widen<Dictionary> = {
         {
           question: '在哪里查看各项目的技术文档与快速开始？',
           answer:
-            '每个项目都在各自的专属域名下维护完整文档。访问 agore.dev/skill 可查看 agore-skill 文档，访问 agore.dev/eval 可查看 agore-eval 评测指南。',
+            '每个项目都在各自的专属域名下维护完整文档。访问 skill.agore.dev 可查看 agore-skill 文档，访问 eval.agore.dev 可查看 agore-eval 评测指南。',
         },
         {
           question: '如何参与开源贡献或反馈问题？',
@@ -239,8 +239,8 @@ const zh: Widen<Dictionary> = {
     browseProjects: '浏览项目',
     howItWorks: '了解 Agore 生态',
     sidebar: [
-      'agore-skill · agore.dev/skill',
-      'agore-eval · agore.dev/eval',
+      'agore-skill · skill.agore.dev',
+      'agore-eval · eval.agore.dev',
       'Apache-2.0',
       'github.com/agore-dev',
     ],
