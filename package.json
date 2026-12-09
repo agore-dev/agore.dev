@@ -13,6 +13,7 @@
     "start": "npx serve out",
     "preview": "npx serve out",
     "typecheck": "tsc --noEmit",
+    "check:export": "node scripts/check-export.mjs",
     "postinstall": "fumadocs-mdx",
     "registry:validate": "node scripts/registry-validate.mjs",
     "registry:install": "node scripts/registry-install.mjs",

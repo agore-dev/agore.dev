@@ -225,10 +225,64 @@ pnpm health     # key assertions for the three sites and the registry
 ```
 
 - `.github/workflows/ci.yml` runs on push/PR: isolated frozen install, build,
-  typecheck.
+  typecheck and the local export assertions.
 - `.github/workflows/health.yml` runs every 6 hours: key assertions plus the
   full crawler.
-- `docs/runbook.md` covers rollback, registry release and drift handling.
+- `docs/runbook.md` covers the branch/merge rule, rollback, registry release
+  and drift handling.
+
+## Contributing
+
+**Do not develop directly on `main`.** A topic branch or a dedicated worktree
+are both fine; the rule is that development, validation and commits happen
+outside `main`, and `main` only receives validated merges. The full, copyable
+procedure is section 1 of [`docs/runbook.md`](docs/runbook.md).
+
+1. Start from the latest `main` with a `feat/`, `fix/` or `chore/` branch:
+
+   ```bash
+   git fetch origin
+   git switch -c feat/<name> origin/main
+   # or: git worktree add ../agore-<name> -b feat/<name> origin/main
+   ```
+
+2. Run the full gate on the branch:
+
+   ```bash
+   pnpm install --frozen-lockfile --config.node-linker=isolated
+   pnpm build
+   pnpm typecheck
+   pnpm check:export
+   ```
+
+   `check:export` validates the local `out/`: 10 sitemap URLs, 12 HTML pages,
+   v1/v2 registry JSON, the token digest, `llms.txt`/`robots.txt`/`_redirects`
+   and every internal link.
+
+3. Before merging, rebase onto the latest `main` and run the gate again:
+
+   ```bash
+   git fetch origin
+   git rebase origin/main
+   pnpm install --frozen-lockfile --config.node-linker=isolated
+   pnpm build && pnpm typecheck && pnpm check:export
+   ```
+
+4. Push the branch normally (first time with `-u`), then merge `main` with a
+   fast-forward or a merge commit and a normal push:
+
+   ```bash
+   git push -u origin feat/<name>
+   git switch main
+   git pull --ff-only origin main
+   git merge --ff-only feat/<name>
+   git push origin main
+   ```
+
+   **Never force-push `main`** (`git push --force` and `--force-with-lease` are
+   both forbidden there). If the push is rejected, fetch/rebase or redo the
+   merge instead of rewriting shared history. Recovery steps, including when to
+   notify collaborators, are in the runbook.
 
 ## Deploy
 
