@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "agore",
+  "homepage": "https://agore.dev",
+  "items": [
+    {
+      "name": "agore-mark",
+      "type": "registry:ui",
+      "title": "Agore mark",
+      "description": "The Agore logo mark, dependency-free and driven by brand CSS variables.",
+      "files": [
+        {
+          "path": "registry/agore-mark/agore-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agore-tokens",
+      "type": "registry:theme",
+      "title": "Agore token defaults",
+      "description": "Namespaced token defaults. Existing consumer variables are kept; only missing ones are appended.",
+      "cssVars": {
+        "theme": {
+          "agore-mint": "#68e0b4",
+          "agore-periwinkle": "#8a8ff0",
+          "agore-ink": "#152d4f"
+        },
+        "light": {
+          "agore-surface": "#fbfcff",
+          "agore-primary-soft": "#e7fbf3"
+        },
+        "dark": {
+          "agore-surface": "#0b1017",
+          "agore-primary-soft": "#16342c"
+        }
+      },
+      "css": {
+        "[data-agore-footer]": {
+          "text-rendering": "optimizeLegibility"
+        }
+      }
+    },
+    {
+      "name": "agore-footer",
+      "type": "registry:component",
+      "title": "Agore footer",
+      "description": "Theme-token-only footer with a passed-in link model; uses the Agore mark.",
+      "registryDependencies": ["https://agore.dev/r/agore-mark.json"],
+      "files": [
+        {
+          "path": "registry/agore-footer/agore-footer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agore-status-card",
+      "type": "registry:component",
+      "title": "Agore status card",
+      "description": "A small card that composes the Agore mark and declares npm plus registry dependencies.",
+      "dependencies": ["@radix-ui/react-slot", "lucide-react"],
+      "registryDependencies": ["https://agore.dev/r/agore-mark.json"],
+      "files": [
+        {
+          "path": "registry/agore-status-card/agore-status-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

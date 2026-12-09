@@ -1,0 +1,24 @@
+import { getRegistryItem, registryItemNames, withRegistryVersion } from '@/lib/registry';
+
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+
+/** Immutable channel: `/r/v1/<name>.json`. */
+const VERSION = 'v1';
+
+export function generateStaticParams() {
+  return registryItemNames.map((name) => ({ name: `${name}.json` }));
+}
+
+export function GET(
+  _request: Request,
+  { params }: { params: Promise<{ name: string }> },
+) {
+  return params.then(({ name }) => {
+    const item = getRegistryItem(name.replace(/\.json$/, ''));
+    if (!item) return new Response('Not found', { status: 404 });
+    return new Response(JSON.stringify(withRegistryVersion(item, VERSION), null, 2), {
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    });
+  });
+}
