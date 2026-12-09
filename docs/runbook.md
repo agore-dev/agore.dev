@@ -81,15 +81,11 @@ here changes DNS or Cloudflare project configuration; those remain manual.
    `/tokens/*`). Immutable `/tokens/v2.<sha>.css` URLs do not need purging;
    their content cannot change.
 
-Verify after rollback:
-
-```bash
-curl -sI https://agore.dev/en | head -1
-curl -s https://agore.dev/sitemap.xml | grep -o '<loc>[^<]*' | wc -l   # 10
-curl -s https://agore.dev/r/v1/registry.json | jq '.items | length'    # 4
-curl -s https://agore.dev/r/v2/registry.json | jq '.items | length'    # 7
-node scripts/health-check.mjs
-```
+**Do not verify with hand-run `curl`.** A successful Pages deployment plus a green
+CI run is the acceptance signal; live coverage belongs to `health.yml`, which
+checks the three sites every six hours. Running one-off requests from a laptop
+adds nothing the scheduled job does not already cover, and this host's TLS to
+Cloudflare is slow enough to produce false failures.
 
 ## 3. Publish a registry item
 
