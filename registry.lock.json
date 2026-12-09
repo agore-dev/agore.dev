@@ -1,0 +1,86 @@
+{
+  "registry": "https://agore.dev/r/v2",
+  "installedAt": "2026-12-09",
+  "source": "hub self-lock: published v2 item bytes vs registry sources",
+  "items": [
+    {
+      "name": "agore-mark",
+      "url": "https://agore.dev/r/v2/agore-mark.json",
+      "files": [
+        {
+          "path": "registry/agore-mark/agore-mark.tsx",
+          "sha256": "a39d0951e7ddbc4c6f2794b01a6ffc43affd6f81872f5bc5f9246b3a289eeee9"
+        }
+      ]
+    },
+    {
+      "name": "agore-tokens",
+      "url": "https://agore.dev/r/v2/agore-tokens.json",
+      "files": [],
+      "cssVars": [
+        "--agore-mint",
+        "--agore-mint-ink",
+        "--agore-mint-foreground",
+        "--agore-periwinkle",
+        "--agore-periwinkle-ink",
+        "--agore-ink",
+        "--agore-surface",
+        "--agore-primary-soft"
+      ]
+    },
+    {
+      "name": "agore-footer",
+      "url": "https://agore.dev/r/v2/agore-footer.json",
+      "files": [
+        {
+          "path": "registry/agore-footer/agore-footer.tsx",
+          "sha256": "33dd48f0cd81ca92240434b4d8027491b6d8daf86cac441a35fe545cc2e9af7f"
+        }
+      ]
+    },
+    {
+      "name": "agore-status-card",
+      "url": "https://agore.dev/r/v2/agore-status-card.json",
+      "files": [
+        {
+          "path": "registry/agore-status-card/agore-status-card.tsx",
+          "sha256": "61683a95de16b3428402191af06e8a8635d2e73dc88c04c86d6563c2de150b54"
+        }
+      ]
+    },
+    {
+      "name": "agore-header",
+      "url": "https://agore.dev/r/v2/agore-header.json",
+      "files": [
+        {
+          "path": "registry/agore-header/agore-header.tsx",
+          "sha256": "ed75534ed2b0f26a5c243afedd2619193f5e466e6ff4b536887752dbad719083"
+        }
+      ]
+    },
+    {
+      "name": "agore-button",
+      "url": "https://agore.dev/r/v2/agore-button.json",
+      "files": [
+        {
+          "path": "registry/agore-button/agore-button.tsx",
+          "sha256": "2d6f6f8c415d3a798710fea1b2deb18ee54e226770d3cfe37e019d3e689cd131"
+        }
+      ]
+    },
+    {
+      "name": "agore-input",
+      "url": "https://agore.dev/r/v2/agore-input.json",
+      "files": [
+        {
+          "path": "registry/agore-input/agore-input.tsx",
+          "sha256": "2e41f0552c3fa0d3c9d84b3da9743380c8b39a9b39ac33b95945fc1829e78652"
+        }
+      ]
+    }
+  ],
+  "tokens": {
+    "url": "https://agore.dev/tokens/v2.css",
+    "sha256": "5068d8e70b78940e06de9cad1af5e19a24aa6b8e8d20520512cb66b9583dd41e"
+  }
+}

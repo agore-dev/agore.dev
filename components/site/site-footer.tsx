@@ -5,7 +5,7 @@ import { GitHubIcon, XIcon } from '@/components/brand/social-icons';
 import type { Locale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 import type { Dictionary } from '@/lib/i18n/en';
-import { projects } from '@/lib/projects';
+import { projects, projectUrl } from '@/lib/projects';
 import { siteConfig } from '@/lib/shared';
 
 export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale }) {
@@ -15,7 +15,7 @@ export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale 
       links: [
         ...projects.map((project) => ({
           text: project.name,
-          href: localePath(locale, project.path),
+          href: projectUrl(locale, project),
         })),
         { text: dict.footer.allProjects, href: localePath(locale, '/projects') },
         { text: dict.footer.githubOrg, href: siteConfig.github, external: true },

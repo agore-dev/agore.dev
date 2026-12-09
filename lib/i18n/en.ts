@@ -147,7 +147,7 @@ const en = {
         {
           question: 'Where can I find documentation and quickstarts?',
           answer:
-            'Each project hosts its own documentation right next to its releases. Visit agore.dev/skill for agore-skill docs or agore.dev/eval for agore-eval guides.',
+            'Each project hosts its own documentation right next to its releases. Visit skill.agore.dev for agore-skill docs or eval.agore.dev for agore-eval guides.',
         },
         {
           question: 'How can I contribute or report an issue?',
@@ -242,8 +242,8 @@ const en = {
     browseProjects: 'Browse projects',
     howItWorks: 'About the ecosystem',
     sidebar: [
-      'agore-skill · agore.dev/skill',
-      'agore-eval · agore.dev/eval',
+      'agore-skill · skill.agore.dev',
+      'agore-eval · eval.agore.dev',
       'Apache-2.0',
       'github.com/agore-dev',
     ],

@@ -1,5 +1,0 @@
-{
-  "title": "Tutorials",
-  "icon": "GraduationCap",
-  "pages": ["index", "development-setup", "first-contribution", "docs-local-development"]
-}

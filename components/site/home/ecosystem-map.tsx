@@ -4,9 +4,8 @@ import { BorderBeam } from '@/components/magicui/border-beam';
 import { AgoreMark } from '@/components/brand/logo';
 import type { Dictionary } from '@/lib/i18n/en';
 import type { Locale } from '@/lib/i18n/config';
-import { projects } from '@/lib/projects';
+import { projects, projectUrl } from '@/lib/projects';
 import { cn } from '@/lib/utils';
-import { localePath } from '@/lib/i18n/config';
 
 function ProjectNode({
   project,
@@ -19,7 +18,7 @@ function ProjectNode({
 }) {
   return (
     <a
-      href={localePath(locale, project.path)}
+      href={projectUrl(locale, project)}
       className="group relative flex min-w-0 flex-col rounded-2xl border border-white/10 bg-white/[0.035] p-4 transition-colors hover:border-white/25 hover:bg-white/[0.06] md:p-5"
     >
       <div className="flex items-center justify-between">

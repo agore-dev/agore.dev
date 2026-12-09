@@ -2,10 +2,6 @@ export const products = ['skill', 'eval'] as const;
 
 export type Product = (typeof products)[number];
 
-export function isProduct(value: string | undefined | null): value is Product {
-  return value === 'skill' || value === 'eval';
-}
-
 export interface ProductConfig {
   id: Product;
   name: string;
@@ -45,11 +41,3 @@ export const productConfig: Record<Product, ProductConfig> = {
     license: 'MIT',
   },
 };
-
-export function docsBasePath(locale: string, product: Product) {
-  return `/${locale}/${product}/docs`;
-}
-
-export function productBasePath(locale: string, product: Product) {
-  return `/${locale}/${product}`;
-}

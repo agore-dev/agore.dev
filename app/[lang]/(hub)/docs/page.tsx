@@ -66,7 +66,7 @@ export default async function DocsIndexPage({
           return (
             <Link
               key={product}
-              href={`/${lang}/${product}/docs`}
+              href={`https://${product}.agore.dev/${lang}/docs`}
               className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-foreground/20 md:p-7"
             >
               <span className={`flex size-11 items-center justify-center rounded-xl border ${accent}`}>
