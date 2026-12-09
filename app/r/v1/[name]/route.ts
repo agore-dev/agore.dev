@@ -1,4 +1,4 @@
-import { getRegistryItem, registryItemNames, withRegistryVersion } from '@/lib/registry';
+import { getRegistryItem, registryItemNamesFor, withRegistryVersion } from '@/lib/registry';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -7,7 +7,7 @@ export const dynamicParams = false;
 const VERSION = 'v1';
 
 export function generateStaticParams() {
-  return registryItemNames.map((name) => ({ name: `${name}.json` }));
+  return registryItemNamesFor(VERSION).map((name) => ({ name: `${name}.json` }));
 }
 
 export function GET(
@@ -15,7 +15,7 @@ export function GET(
   { params }: { params: Promise<{ name: string }> },
 ) {
   return params.then(({ name }) => {
-    const item = getRegistryItem(name.replace(/\.json$/, ''));
+    const item = getRegistryItem(name.replace(/\.json$/, ''), VERSION);
     if (!item) return new Response('Not found', { status: 404 });
     return new Response(JSON.stringify(withRegistryVersion(item, VERSION), null, 2), {
       headers: { 'Content-Type': 'application/json; charset=utf-8' },

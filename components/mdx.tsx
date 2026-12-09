@@ -5,8 +5,8 @@ import type { MDXComponents } from 'mdx/types';
  * Minimal MDX map for the hub.
  *
  * Product documentation lives on skill.agore.dev and eval.agore.dev now, so
- * the hub only renders blog posts, which use standard Markdown. The richer
- * docs map stays available in `components/docs` for the registry consumers.
+ * the hub only renders blog posts, which use standard Markdown. Product
+ * documentation maps live in their own repositories.
  */
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {

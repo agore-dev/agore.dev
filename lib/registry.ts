@@ -4,10 +4,17 @@ import { join } from 'node:path';
 /**
  * The public registry is the single source of truth for Agore's shared UI.
  *
- * `registry/registry.json` is the shadcn-native manifest (it can also be fed
- * to `shadcn build`); this module is only the static-export adapter that
- * inlines each file's source into the item JSON and lets a spike point the
- * absolute `registryDependencies` URL at a local server.
+ * Two manifests live side by side:
+ *
+ * - `registry/v1/registry.json` is frozen. Its item list, file paths and file
+ *   contents must not change; `scripts/registry-validate.mjs` verifies the
+ *   checksums in `registry/v1/files.sha256` on every build.
+ * - `registry/registry.json` is the current manifest (v2 today) and is also
+ *   the mutable `/r/` channel.
+ *
+ * This module only adapts the manifests into the JSON shape shadcn expects:
+ * it inlines each source file and rewrites absolute dependency URLs to the
+ * requested immutable channel.
  */
 
 export interface RegistryFile {
@@ -40,10 +47,21 @@ interface RegistryManifest {
   items: RegistryItem[];
 }
 
+export type RegistryVersion = 'v1' | 'v2';
+
 const registryRoot = join(process.cwd(), 'registry');
-const manifest = JSON.parse(
-  readFileSync(join(registryRoot, 'registry.json'), 'utf8'),
-) as RegistryManifest;
+
+function readManifest(path: string): RegistryManifest {
+  return JSON.parse(readFileSync(join(process.cwd(), path), 'utf8')) as RegistryManifest;
+}
+
+const manifests: Record<RegistryVersion, RegistryManifest> = {
+  v1: readManifest('registry/v1/registry.json'),
+  v2: readManifest('registry/registry.json'),
+};
+
+/** The mutable channel and bare `/r/*.json` always follow the newest version. */
+export const latestRegistryVersion: RegistryVersion = 'v2';
 
 const productionOrigin = 'https://agore.dev';
 
@@ -86,14 +104,27 @@ function materialize(item: RegistryItem): RegistryItem {
   };
 }
 
-export const registryItemNames = manifest.items.map((item) => item.name);
+function manifestFor(version?: RegistryVersion): RegistryManifest {
+  return manifests[version ?? latestRegistryVersion];
+}
 
-export function getRegistryItem(name: string): RegistryItem | undefined {
-  const item = manifest.items.find((candidate) => candidate.name === name);
+/** Item names for the newest channel. */
+export const registryItemNames = manifests[latestRegistryVersion].items.map((item) => item.name);
+
+export function registryItemNamesFor(version: RegistryVersion): string[] {
+  return manifests[version].items.map((item) => item.name);
+}
+
+export function getRegistryItem(
+  name: string,
+  version?: RegistryVersion,
+): RegistryItem | undefined {
+  const item = manifestFor(version).items.find((candidate) => candidate.name === name);
   return item ? materialize(item) : undefined;
 }
 
-export function getRegistryIndex(version?: string) {
+export function getRegistryIndex(version?: RegistryVersion) {
+  const manifest = manifestFor(version);
   return {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
     name: manifest.name,

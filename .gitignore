@@ -3,6 +3,7 @@ node_modules/
 
 # generated content
 .source
+.registry-build
 
 # test & build
 coverage/

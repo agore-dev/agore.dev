@@ -9,10 +9,8 @@ export function GET() {
 
 Open-source ecosystem for agentic AI. Documentation indexes:
 
-- [agore-skill — English](https://skill.agore.dev/llms.txt)
 - [agore-skill — English docs](https://skill.agore.dev/en/docs)
 - [agore-skill — 中文文档](https://skill.agore.dev/zh/docs)
-- [agore-eval — English](https://eval.agore.dev/llms.txt)
 - [agore-eval — English docs](https://eval.agore.dev/en/docs)
 - [agore-eval — 中文文档](https://eval.agore.dev/zh/docs)
 `;
