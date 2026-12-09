@@ -164,6 +164,9 @@ await pool(pages, concurrency, async (url) => {
       continue;
     }
     if (!/^https?:$/.test(resolved.protocol)) continue;
+    // Cloudflare rewrites emails to /cdn-cgi/l/email-protection; it is not a
+    // content URL and returns 404 when fetched directly.
+    if (resolved.pathname.startsWith('/cdn-cgi/')) continue;
     const target = resolved.toString().replace(/#.*$/, '');
     if (!ORIGINS.has(resolved.origin)) {
       skippedExternal.add(resolved.origin);
