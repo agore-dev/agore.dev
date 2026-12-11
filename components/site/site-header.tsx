@@ -6,12 +6,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { GitHubIcon } from '@/components/brand/social-icons';
 import { Button } from '@/components/ui/button';
 import { projects, projectUrl } from '@/lib/projects';
-import { getLocaleFromPath, localePath, stripLocale } from '@/lib/i18n/config';
+import { getLocaleFromPath, localePath, locales, localeShortLabels, stripLocale, swapLocalePath } from '@/lib/i18n/config';
 import type { Dictionary } from '@/lib/i18n/en';
 import { siteConfig } from '@/lib/shared';
 import { AgoreHeader } from './agore-header';
-import { LanguageSwitcher } from './language-switcher';
-import { ThemeToggle } from './theme-toggle';
+import { AgoreLanguageSwitcher } from './agore-language-switcher';
+import { AgoreThemeToggle } from './agore-theme-toggle';
 
 type HeaderDict = Pick<Dictionary, 'nav' | 'language' | 'theme'>;
 
@@ -49,8 +49,19 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
           >
             <GitHubIcon className="size-[17px]" />
           </Link>
-          <LanguageSwitcher label={dict.language.switch} />
-          <ThemeToggle labels={dict.theme} />
+          <AgoreLanguageSwitcher
+            ariaLabel={dict.language.switch}
+            items={locales.map((l) => ({
+              value: l,
+              label: localeShortLabels[l],
+              href: swapLocalePath(pathname, l),
+              active: l === locale,
+            }))}
+            onSelect={(value) => {
+              document.cookie = `NEXT_LOCALE=${value};path=/;max-age=31536000;samesite=lax`;
+            }}
+          />
+          <AgoreThemeToggle labels={dict.theme} />
         </>
       }
       cta={

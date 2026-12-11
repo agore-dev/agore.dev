@@ -564,7 +564,7 @@ $ pnpm types:check
 | --- | --- | --- | --- |
 | `agore-mark` / `agore-wordmark` | `components/brand/logo.tsx` | React；可选 `next/link` | 纯 SVG，吃 brand token；已 spike |
 | `agore-footer` | 从 `components/site/site-footer.tsx` 抽展示壳 | React、`next/link`、token | 传入 `columns`/`note`，不依赖 i18n dict/projects；已 spike |
-| `agore-header` | 从 `components/site/site-header.tsx` 抽展示壳 | React、`next/link`、`next/navigation`、`lucide-react`、Sheet（Radix Dialog/Base UI） | 传入 nav items；语言/主题切换留在各站，或单独 item |
+| `agore-header` | 从 `components/site/site-header.tsx` 抽展示壳 | React、`next/link`、`next/navigation`、`lucide-react`、`next-themes` | 传入 nav items；语言切换 pill 与主题循环切换已随该 item 一起发布 |
 | `agore-section` / `agore-prose` | `components/site/section-heading.tsx` + typography | React、`cn` | 版式原语，风险低 |
 | `agore-live-terminal` | `components/live-terminal.tsx` | 无 npm 依赖（纯 CSS + React） | 三站文件 md5 完全相同，适合 registry:component |
 | `agore-terminal` / `agore-terminal-block` | `components/docs/terminal*.tsx` | React、`lucide-react`、`fumadocs-ui`（`useI18n`） | 文档最常用；需决定是否接受 Fumadocs peer |
@@ -579,9 +579,8 @@ $ pnpm types:check
 | --- | --- |
 | `components/site/site-footer.tsx` / `site-header.tsx` 原样 | 依赖 `Dictionary`、`projects`、locale 路由、`usePathname`；必须先抽 props 壳 |
 | `components/landing/*`、`components/site/home/*` | 产品文案、数据、动画、落地页结构；属于各站 |
-| `components/site/project-card.tsx`、`ecosystem-map.tsx`、`faq.tsx`、`open-source-cta.tsx` | 依赖 `projects`/字典/站点路由 |
-| `components/site/language-switcher.tsx` | 依赖 `lib/i18n/config` 的 `hideLocale`/locale 列表 |
-| `components/site/theme-toggle.tsx` | 小、依赖 `next-themes`；价值低，可留在各站 |
+| `components/site/project-card.tsx`、`faq.tsx`、`open-source-cta.tsx` | 依赖 `projects`/字典/站点路由 |
+| `components/site/language-switcher.tsx` / `theme-toggle.tsx` 旧实现 | 已由 registry 的 `AgoreLanguageSwitcher` / `AgoreThemeToggle` 取代，各站直接安装使用 |
 | `components/ui/button.tsx` / `badge.tsx` 通用件 | 消费者已有 shadcn 版本；registry 会覆盖，造成两份 primitives。品牌 variant 可做 wrapper，不要替换 |
 | `components/base/*`、`components/magicui/*` | 上游已有 registry/包；除非出现 Agore 专属变体，否则不重复发布 |
 | `components/docs/api-key-setup.tsx`、`tui-keymap.tsx` | 目前只有 eval 文档使用，属于单站组件 |

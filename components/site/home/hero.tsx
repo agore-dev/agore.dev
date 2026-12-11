@@ -8,7 +8,6 @@ import { getI18n } from '@/lib/i18n/dictionaries';
 import { localePath } from '@/lib/i18n/config';
 import { projects } from '@/lib/projects';
 import { siteConfig } from '@/lib/shared';
-import { EcosystemMap } from './ecosystem-map';
 
 const values = [projects.length, 1, 1, 100];
 
@@ -96,7 +95,6 @@ export async function Hero() {
             </p>
           </div>
 
-          <EcosystemMap locale={locale} dict={dict} />
         </div>
       </div>
 

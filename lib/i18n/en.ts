@@ -67,17 +67,6 @@ const en = {
         { label: 'open source', hint: 'Apache-2.0 license' },
       ],
     },
-    map: {
-      umbrella: 'open-source ecosystem',
-      projectSites: 'modular projects',
-      openSource: 'open source',
-      visit: 'Visit project',
-      independentSites: 'modular projects',
-      sharedStandards: 'clean interfaces',
-      oneCommunity: 'open governance',
-      linksOnly: 'direct access to project docs & releases',
-      theUmbrella: 'ecosystem hub',
-    },
     projects: {
       eyebrow: 'Projects · 01',
       titleBefore: 'Focused tools.',

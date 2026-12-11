@@ -55,6 +55,14 @@
         {
           "path": "registry/agore-header/agore-header.tsx",
           "sha256": "ed75534ed2b0f26a5c243afedd2619193f5e466e6ff4b536887752dbad719083"
+        },
+        {
+          "path": "registry/agore-header/agore-language-switcher.tsx",
+          "sha256": "7242054613014ab6b5bc76279a16281557295042aaeaa9984437e5ef9514d739"
+        },
+        {
+          "path": "registry/agore-header/agore-theme-toggle.tsx",
+          "sha256": "975e014874776345c8668c0141880bd1ae0dd6aa8dd702de97b8e6da946439e8"
         }
       ]
     },
@@ -75,6 +83,16 @@
         {
           "path": "registry/agore-input/agore-input.tsx",
           "sha256": "2e41f0552c3fa0d3c9d84b3da9743380c8b39a9b39ac33b95945fc1829e78652"
+        }
+      ]
+    },
+    {
+      "name": "agore-diagram-renderer",
+      "url": "https://agore.dev/r/v2/agore-diagram-renderer.json",
+      "files": [
+        {
+          "path": "registry/agore-diagram-renderer/diagram-renderer.mjs",
+          "sha256": "f36cda3f491b026a5124dbd0aef5cd34bbae0501d3eb7b774e4be44a985d468b"
         }
       ]
     }

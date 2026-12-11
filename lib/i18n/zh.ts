@@ -69,17 +69,6 @@ const zh: Widen<Dictionary> = {
         { label: '开源协议', hint: 'Apache-2.0 许可' },
       ],
     },
-    map: {
-      umbrella: '开源工具生态',
-      projectSites: '模块化项目',
-      openSource: '开源',
-      visit: '访问项目',
-      independentSites: '模块化项目',
-      sharedStandards: '清晰边界',
-      oneCommunity: '开放协作',
-      linksOnly: '直达各项目文档与发布版本',
-      theUmbrella: '生态枢纽',
-    },
     projects: {
       eyebrow: '核心项目 · 01',
       titleBefore: '专注单一职责，',

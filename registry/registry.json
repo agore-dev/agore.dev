@@ -58,7 +58,9 @@
       "type": "registry:component",
       "title": "Agore footer",
       "description": "Theme-token-only footer with a passed-in link model; uses the Agore mark.",
-      "registryDependencies": ["https://agore.dev/r/agore-mark.json"],
+      "registryDependencies": [
+        "https://agore.dev/r/agore-mark.json"
+      ],
       "files": [
         {
           "path": "registry/agore-footer/agore-footer.tsx",
@@ -75,8 +77,13 @@
       "type": "registry:component",
       "title": "Agore status card",
       "description": "A small card that composes the Agore mark and declares npm plus registry dependencies.",
-      "dependencies": ["@radix-ui/react-slot", "lucide-react"],
-      "registryDependencies": ["https://agore.dev/r/agore-mark.json"],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://agore.dev/r/agore-mark.json"
+      ],
       "files": [
         {
           "path": "registry/agore-status-card/agore-status-card.tsx",
@@ -92,14 +99,29 @@
       "name": "agore-header",
       "type": "registry:component",
       "title": "Agore header",
-      "description": "Props-driven site header with scroll styling and a mobile panel; no route or i18n knowledge.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["https://agore.dev/r/agore-mark.json"],
+      "description": "Props-driven site header with scroll styling, a mobile panel, and the shared language switcher and theme toggle controls.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "https://agore.dev/r/agore-mark.json"
+      ],
       "files": [
         {
           "path": "registry/agore-header/agore-header.tsx",
           "type": "registry:component",
           "target": "components/agore-header.tsx"
+        },
+        {
+          "path": "registry/agore-header/agore-language-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/agore-language-switcher.tsx"
+        },
+        {
+          "path": "registry/agore-header/agore-theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/agore-theme-toggle.tsx"
         }
       ],
       "meta": {
@@ -111,7 +133,10 @@
       "type": "registry:ui",
       "title": "Agore button",
       "description": "Token-only button variants: no hex colours, only semantic and --agore-* CSS variables.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "registry/agore-button/agore-button.tsx",
@@ -133,6 +158,22 @@
           "path": "registry/agore-input/agore-input.tsx",
           "type": "registry:ui",
           "target": "components/ui/agore-input.tsx"
+        }
+      ],
+      "meta": {
+        "version": "v2"
+      }
+    },
+    {
+      "name": "agore-diagram-renderer",
+      "type": "registry:lib",
+      "title": "Agore diagram renderer",
+      "description": "Zero-dependency, deterministic excalidraw-to-SVG renderer plus animated-SVG validation. Sites call renderDiagrams with their own source and output directories.",
+      "files": [
+        {
+          "path": "registry/agore-diagram-renderer/diagram-renderer.mjs",
+          "type": "registry:lib",
+          "target": "scripts/lib/diagram-renderer.mjs"
         }
       ],
       "meta": {

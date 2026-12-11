@@ -76,7 +76,7 @@ There is one deliberate mirror rule:
 Both pairs are byte-identical. `scripts/registry-validate.mjs` runs on every
 build; if a mirror drifts, one copy must be updated deliberately. Other
 published items (`agore-footer`, `agore-status-card`, `agore-button`,
-`agore-input`, `agore-tokens`) have no hub mirror because the hub does not
+`agore-input`, `agore-tokens`, `agore-diagram-renderer`) have no hub mirror because the hub does not
 render them.
 
 ## Registry v2
@@ -94,6 +94,7 @@ props-driven public surface:
 | `agore-header` | `registry:component` | `components/agore-header.tsx` | `agore-mark`, lucide |
 | `agore-button` | `registry:ui` | `components/ui/agore-button.tsx` | Radix Slot, CVA |
 | `agore-input` | `registry:ui` | `components/ui/agore-input.tsx` | none |
+| `agore-diagram-renderer` | `registry:lib` | `scripts/lib/diagram-renderer.mjs` | none |
 
 Rules enforced by `scripts/registry-validate.mjs`:
 

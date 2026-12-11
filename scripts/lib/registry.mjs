@@ -107,9 +107,10 @@ function basename(path) {
 /**
  * Map one published file to its consumer path.
  *
- * v2 items carry an explicit `target`. v1 items do not, so fall back to the
- * existing lock entry (same index, then basename) and finally the shadcn
- * type-to-directory convention.
+ * Hub self-lock variant: the lock entry wins over the v2 `target`, because
+ * hub locks point at the registry sources, not the consumer install paths.
+ * The consumer variant vendored in the docs sites resolves `target` first;
+ * keep the two variants in sync otherwise.
  */
 export function targetFor(itemFile, itemType, lockEntry, index) {
   // The lock is authoritative: it records where the consumer installed the
