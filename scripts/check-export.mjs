@@ -55,8 +55,8 @@ const sitemapPath = join(out, 'sitemap.xml');
 const sitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : '';
 const locs = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((match) => match[1]);
 
-check(locs.length === 10, `sitemap.xml: expected 10 URLs, got ${locs.length}`);
-check(html.length === 12, `HTML pages: expected 12, got ${html.length}`);
+check(locs.length === 8, `sitemap.xml: expected 8 URLs, got ${locs.length}`);
+check(html.length === 10, `HTML pages: expected 10, got ${html.length}`);
 
 const llmsPath = join(out, 'llms.txt');
 const llms = existsSync(llmsPath) ? readFileSync(llmsPath, 'utf8') : '';

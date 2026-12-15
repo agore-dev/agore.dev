@@ -1,13 +1,19 @@
+interface FaqItem {
+  question: string;
+  answer: string;
+  links?: { label: string; href: string }[];
+}
+
 const en = {
   meta: {
-    title: 'Agore — Open-Source Ecosystem for Agentic AI',
+    title: 'Agore — Open-Source Tools for Agent Engineering',
     description:
-      'Agore is an open-source ecosystem for building and evaluating AI agents. Explore composable tools like agore-skill and agore-eval—engineered to work independently or together under Apache-2.0.',
+      'Small, standalone open-source tools for Agent engineering—clear boundaries, reproducible workflows, all under Apache-2.0.',
   },
   nav: {
-    projects: 'Projects',
+    principles: 'Principles',
     blog: 'Blog',
-    viewProjects: 'View projects',
+    viewProjects: 'Projects',
     exploreProjects: 'Explore projects',
     projectSites: 'Project sites',
     github: 'GitHub',
@@ -26,16 +32,13 @@ const en = {
     system: 'System',
   },
   footer: {
-    description:
-      'An open-source ecosystem for building and evaluating AI agents. Modular tools, shared engineering values.',
+    description: 'Small, standalone open-source tools for Agent engineering.',
     projects: 'Projects',
-    ecosystem: 'Ecosystem',
+    ecosystem: 'About',
     writing: 'Writing',
     community: 'Community',
-    allProjects: 'All projects',
     githubOrg: 'GitHub org',
-    aboutAgore: 'About Agore',
-    principles: 'Design principles',
+    principles: 'Principles',
     faq: 'FAQ',
     license: 'Apache-2.0 License',
     blog: 'Blog',
@@ -44,208 +47,218 @@ const en = {
     x: 'X / Twitter',
     contribute: 'Contribute',
     builtInOpen: 'Built in the open',
-    apache: 'Apache-2.0 · open source',
-    rights: 'Open-source under Apache-2.0.',
+    apache: 'Apache-2.0 · Open Source',
+    rights: 'Open-sourced under Apache-2.0.',
   },
   home: {
     hero: {
       badge: 'Open Source',
-      badgeSub: 'Apache-2.0 · Modular Agent Tooling',
-      titleBefore: 'Open-source building blocks for ',
-      titleAccent: 'agentic AI.',
+      badgeSub: 'Apache-2.0 · Standalone Agent Tooling',
+      titleBefore: 'Open-source tools for ',
+      titleAccent: 'Agent engineering.',
       titleAfter: '',
       titleBreakAfterAccent: false,
       description:
-        'Agore brings together focused, independent open-source projects for equipping and evaluating AI agents. Adopt a single tool or combine them across your stack—without framework lock-in.',
+        'Small, standalone CLIs built to keep Agent engineering clear and reproducible. Adopt any single tool without lock-in, or combine them across your workflow.',
       explore: 'Explore projects',
       github: 'GitHub',
-      chips: ['Modular by design', 'Zero lock-in', 'Apache-2.0 licensed'],
-      stats: [
-        { label: 'active projects', hint: 'focused & independent' },
-        { label: 'unified hub', hint: 'discovery & ecosystem' },
-        { label: 'open community', hint: 'public repos & issues' },
-        { label: 'open source', hint: 'Apache-2.0 license' },
+      chips: ['Single binaries', 'Zero lock-in', 'Apache-2.0'],
+      highlights: [
+        {
+          kicker: '01 · Scope',
+          title: 'Single-purpose CLIs',
+          hint: 'One sharp job per tool',
+        },
+        {
+          kicker: '02 · Fit',
+          title: 'Zero framework lock-in',
+          hint: 'Plain files, YAML, and Git',
+        },
+        {
+          kicker: '03 · Trust',
+          title: 'Reproducible by default',
+          hint: 'Offline checks & recorded runs',
+        },
+        {
+          kicker: '04 · License',
+          title: 'Apache-2.0',
+          hint: 'Open source on GitHub',
+        },
       ],
     },
     projects: {
       eyebrow: 'Projects · 01',
-      titleBefore: 'Focused tools.',
-      titleAfter: 'Built to stand alone.',
+      titleBefore: 'Standalone tools,',
+      titleAfter: 'ready for your repo.',
       description:
-        'Every Agore project solves a distinct problem in the agent engineering lifecycle and ships with its own documentation, release cadence, and roadmap.',
-      allGithub: 'All on GitHub',
-      nextLabel: 'up next',
-      nextTitle: 'Growing with the agent stack.',
-      nextText:
-        'New tools join the ecosystem once they reach production readiness and establish a dedicated documentation home.',
+        'Every Agore project solves one concrete problem, installs as a single binary, and keeps its full documentation on its own subdomain.',
+      allGithub: 'GitHub org',
+      openSite: 'Open docs',
+      viewSource: 'GitHub',
+      exploreDocs: 'Read the docs',
+      moreTitle: 'More tools join as they mature.',
+      moreText:
+        'Every project starts from a clear boundary and earns its place here once it ships with its own docs and CI.',
+      readPrinciples: 'Read our principles',
       followGithub: 'Follow on GitHub',
     },
-    why: {
-      eyebrow: 'About Agore · 02',
-      titleBefore: 'Engineered for clarity,',
-      titleAccent: 'not lock-in.',
+    principlesTeaser: {
+      eyebrow: 'Principles · 02',
+      title: 'How Agore builds software.',
       description:
-        'Agent engineering moves fast. Instead of a monolithic framework that forces an all-or-nothing choice, Agore curates focused projects that stay sharp, lightweight, and easy to adopt.',
-      items: [
+        'Restrained scope, consistent craft across every tool, and dogfooding everything in our own daily workflows.',
+      cta: 'Read the principles',
+      pillars: [
         {
-          title: 'Adopt what you need',
-          description:
-            'Each project works standalone. Use agore-skill for capability packaging or agore-eval for benchmarking without pulling in a full stack.',
+          title: 'Restrained features, clear boundaries',
+          hint: 'Each tool owns one focused domain and stays free of framework lock-in.',
         },
         {
-          title: 'Docs where the code lives',
-          description:
-            "Documentation, API references, and changelogs live directly on each project's dedicated site, staying in sync with every release.",
+          title: 'Consistent taste ages like fine wine',
+          hint: 'Polished TUIs, seamless CI/CD integration, and clear docs across every project.',
         },
         {
-          title: 'Permissive & transparent',
-          description:
-            'All projects are released under the Apache-2.0 license with public repositories, transparent roadmaps, and zero commercial gates.',
-        },
-        {
-          title: 'One open community',
-          description:
-            'Shared engineering values across repositories. Report issues, propose improvements, and contribute directly to the tools you use.',
+          title: 'Eat our own dog food',
+          hint: 'We build for our own real repos and pipelines first before shipping to everyone.',
         },
       ],
-      originEyebrow: 'Origin · The Name & Mark',
-      originTitle: 'Agora, with an e.',
-      originParagraphs: [
-        'In the ancient world, an agora was the open gathering place where a city exchanged ideas, tools, and craft. Agore brings that spirit to agentic AI—an open commons for practical agent engineering tools and the developers building them.',
-        'Our mark is composed of two strokes and two dots: an A, a structural scaffold, or two independent projects passing work between them. Mint represents execution (agore-skill); periwinkle represents evaluation (agore-eval).',
-      ],
-      originPronounce: 'agore /əˌɡɔːr/',
-      originTagline: 'an open commons for agent engineering',
     },
     faq: {
       eyebrow: 'FAQ · 03',
-      title: 'Frequently asked questions.',
-      description:
-        'Quick answers on how the Agore ecosystem is organized and how to get started.',
+      title: 'Common questions.',
+      description: 'How Agore projects work together, where docs live, and how licensing works.',
       items: [
         {
-          question: 'What is Agore and how is it organized?',
+          question: 'Do I have to adopt multiple Agore tools together?',
           answer:
-            'Agore is an open-source ecosystem for agentic AI. Instead of a single monolithic library, it organizes focused tools—like agore-skill and agore-eval—under dedicated project sites, with agore.dev serving as the central hub.',
-        },
-        {
-          question: 'Do I need to use all Agore projects together?',
-          answer:
-            'No. Every project is architected to work standalone with its own release cycle. You can adopt agore-skill for agent capabilities, agore-eval for testing, or pair them together as your workflow requires.',
+            'No. Every Agore tool installs, runs, and versions independently. Use whichever one solves your problem today, and pair more only when you need them.',
         },
         {
           question: 'Where can I find documentation and quickstarts?',
           answer:
-            'Each project hosts its own documentation right next to its releases. Visit skill.agore.dev for agore-skill docs or eval.agore.dev for agore-eval guides.',
+            'agore.dev is the overview, principles, and blog. Each project hosts its full documentation and CLI reference directly on its own subdomain.',
+          links: [
+            { label: 'skill.agore.dev', href: 'https://skill.agore.dev/en/docs' },
+            { label: 'eval.agore.dev', href: 'https://eval.agore.dev/en/docs' },
+          ],
         },
         {
-          question: 'How can I contribute or report an issue?',
+          question: 'How do new projects join Agore?',
           answer:
-            'All development happens publicly on GitHub at github.com/agore-dev. Head to the specific project repository to open an issue, join discussions, or submit a pull request.',
+            'We add a project when it addresses a distinct Agent engineering problem, follows our design principles, and ships with passing CI and its own docs site.',
+        },
+        {
+          question: 'How can I report a bug or contribute?',
+          answer:
+            'All repositories live in the open on GitHub. Open an issue or pull request directly in the relevant project repo.',
+          links: [{ label: 'github.com/agore-dev', href: 'https://github.com/agore-dev' }],
         },
         {
           question: 'What license does Agore use?',
           answer:
-            'All Agore projects are open-sourced under the permissive Apache-2.0 license, making them free for both personal and commercial use.',
+            'All Agore projects are open-sourced under Apache-2.0—permissive and free for personal and commercial use.',
         },
-      ],
+      ] as FaqItem[],
     },
     cta: {
       eyebrow: 'Open Source · 04',
-      titleBefore: 'Built in the open.',
-      titleAccent: 'Ready for your stack.',
+      titleBefore: 'Pick a tool,',
+      titleAccent: 'try it in minutes.',
       description:
-        'Explore the project sites to read the docs, or dive into the repositories on GitHub to inspect the code, track releases, and contribute.',
-      githubOrg: 'Visit the GitHub org',
-      browse: 'Browse projects',
-      chips: [
-        'Apache-2.0',
-        'Modular tools',
-        'Zero lock-in',
-        'Production-focused',
-        'Community-driven',
-      ],
+        'Open any project site above for the quickstart, read our design principles, or browse the repositories on GitHub.',
+      githubOrg: 'GitHub org',
+      browse: 'Design principles',
+      chips: ['Apache-2.0', 'Single binaries', 'Zero lock-in', 'CI-ready', 'Open source'],
     },
   },
-  projectCard: {
-    visitSite: 'visit site',
-  },
-  projectsPage: {
-    metaTitle: 'Projects',
+  principlesPage: {
+    metaTitle: 'Principles',
     metaDescription:
-      'Explore open-source projects in the Agore ecosystem, including agore-skill for agent capabilities and agore-eval for agent evaluation.',
-    eyebrow: 'Projects',
-    titleBefore: 'Independent tools for',
-    titleAfter: 'agent engineering.',
+      'How Agore builds software: our origin, restrained scope with clear boundaries, consistent engineering taste, and eating our own dog food.',
+    eyebrow: 'Design Principles',
+    titleBefore: 'How Agore ',
+    titleAccent: 'builds software.',
     description:
-      'Each project in the Agore ecosystem focuses on a specific layer of the agent lifecycle and maintains its own documentation, releases, and roadmap.',
-    badgeSites: 'projects',
-    badges: ['modular tools', 'independent releases', 'Apache-2.0'],
-    nextLabel: 'up next',
-    nextTitle: 'Growing with the agent stack.',
-    nextText:
-      'New tools join the ecosystem once they reach production readiness and establish a dedicated documentation home.',
-    followGithub: 'Follow on GitHub',
-    modelEyebrow: 'Architecture · 01',
-    modelTitle: 'How the ecosystem fits together.',
-    modelDescription:
-      'We keep projects decoupled so you can adopt them incrementally, while maintaining consistent engineering quality across the organization.',
-    modelItems: [
+      'Defend clear boundaries, care deeply about craft, and run every tool in our own daily workflows first.',
+    anchors: [
+      { num: '01', label: 'Origin', href: '#origin' },
+      { num: '02', label: 'Boundaries', href: '#principle-1' },
+      { num: '03', label: 'Craft & Taste', href: '#principle-2' },
+      { num: '04', label: 'Dogfooding', href: '#principle-3' },
+    ],
+    originEyebrow: '01 · Origin',
+    originTitle: 'Agora, with an e.',
+    originParagraphs: [
+      'In ancient Greece, an agora was the public square where people exchanged ideas, tools, and craft. Agore carries that spirit into Agent engineering with standalone tools licensed under Apache-2.0.',
+      'Our mark pairs two strokes and two dots—an A and a lightweight scaffold shared across every independent project in the organization.',
+    ],
+    originPronounce: 'agore /əˌɡɔːr/',
+    originTagline: 'open tooling for agent engineering',
+    principlesEyebrow: '02 · Design Principles',
+    principlesTitle: 'Three commitments behind everything we ship.',
+    principles: [
       {
-        title: 'Dedicated project homes',
-        text: 'Every project runs on its own subdomain with focused documentation, quickstarts, and release notes.',
+        kicker: 'Boundary',
+        title: 'Restrained features, clear boundaries',
+        summary:
+          'Adding features is easy; knowing what to leave out is hard. We avoid monolithic frameworks—every tool owns one sharp domain over plain files and Git, easy to adopt and easy to replace.',
+        keywords: ['Single focus', 'Independent', 'Zero lock-in'],
       },
       {
-        title: 'Incremental adoption',
-        text: "Pick a single tool that solves today's bottleneck without migrating your existing agent framework.",
+        kicker: 'Craft',
+        title: 'Consistent technical taste ages like fine wine',
+        summary:
+          'Developer tools deserve more than "good enough." From readable local TUIs to first-class CI/CD integration and cohesive documentation, we hold every detail to the same standard.',
+        keywords: ['Polished TUI', 'CI/CD native', 'Cohesive feel'],
       },
       {
-        title: 'Built to grow cleanly',
-        text: 'As new tools mature, they launch with their own site and join this index—keeping every project sharp and uncluttered.',
+        kicker: 'Dogfooding',
+        title: 'Eat our own dog food',
+        summary:
+          'Every Agore tool starts from friction we hit in our own repositories and pipelines. We run them every day, sand down every rough edge, and ship only what we rely on ourselves.',
+        keywords: ['Real pain', 'Self-hosted CI', 'Daily use'],
       },
     ],
-    ctaTitle: 'Dive into the docs.',
-    ctaText:
-      'Select a project card above to open its documentation site, or browse all repositories on GitHub.',
+    ctaTitle: 'See these principles in the tools.',
+    ctaText: 'Explore the projects on the home page or inspect the source code on GitHub.',
+    exploreProjects: 'Explore projects',
     githubOrg: 'GitHub org',
   },
   blogPage: {
     metaTitle: 'Blog',
-    metaDescription:
-      'Project announcements, engineering notes, and ecosystem updates from Agore.',
+    metaDescription: 'Design notes, release updates, and essays from Agore.',
     eyebrow: 'Blog',
-    title: 'Notes from the ecosystem.',
+    title: 'Notes & updates.',
     description:
-      'Project announcements, engineering notes, and ecosystem updates. Documentation lives on each project site.',
-    featured: 'Featured',
-    readPost: 'Read the post',
-    buildInOpenTitle: 'Build with us in the open.',
-    buildInOpenText:
-      'Follow releases, roadmap discussions, and source updates on GitHub.',
+      'Design decisions, release notes, and engineering updates. Product docs live on each project site.',
+    featured: 'Latest',
+    readPost: 'Read post',
+    buildInOpenTitle: 'Follow along on GitHub.',
+    buildInOpenText: 'Track releases, issues, and design discussions across our repos.',
     followGithub: 'Follow on GitHub',
-    keepReading: 'Keep reading',
+    keepReading: 'More posts',
     backToBlog: 'All posts',
-    ctaEyebrow: 'Explore Agore',
-    ctaTitle: 'Explore the projects behind the notes.',
-    ctaText: 'Each Agore project has its own site, documentation, and release cadence.',
-    browseProjects: 'Browse projects',
-    howItWorks: 'About the ecosystem',
+    ctaEyebrow: 'Agore',
+    ctaTitle: 'Explore the tools.',
+    ctaText: 'Every project ships as a standalone CLI with its own docs and release cadence.',
+    browseProjects: 'Explore projects',
+    howItWorks: 'Design principles',
     sidebar: [
-      'agore-skill · skill.agore.dev',
-      'agore-eval · eval.agore.dev',
+      'Standalone Go CLIs',
+      'Dedicated project docs',
       'Apache-2.0',
       'github.com/agore-dev',
     ],
-    notesLabel: 'agore / notes',
+    notesLabel: 'agore / blog',
     rssTitle: 'Agore Blog',
-    rssDescription: 'Project announcements, engineering notes, and ecosystem updates from Agore.',
+    rssDescription: 'Design notes, release updates, and essays from Agore.',
   },
   notFound: {
     eyebrow: '404',
     title: 'Page not found.',
-    description:
-      'The URL may be misspelled, or the page you are looking for has moved. Head back to the home page or explore the project directory.',
-    browseProjects: 'Browse projects',
+    description: 'That page does not exist or has moved. Head back home or read our principles.',
+    browseProjects: 'Explore projects',
+    principles: 'Principles',
     backHome: 'Back home',
     blog: 'Blog',
     github: 'GitHub',

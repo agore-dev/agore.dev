@@ -121,12 +121,12 @@ export default async function BlogPost({ params }: { params: PageParams }) {
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button asChild size="sm" className="rounded-full">
-              <Link href={localePath(locale, '/projects')}>
+              <Link href={`${localePath(locale)}#projects`}>
                 {copy.browseProjects} <ArrowRight className="size-3.5" />
               </Link>
             </Button>
             <Button asChild size="sm" variant="outline" className="rounded-full">
-              <Link href={`${localePath(locale)}#about`}>{copy.howItWorks}</Link>
+              <Link href={localePath(locale, '/principles')}>{copy.howItWorks}</Link>
             </Button>
           </div>
         </div>

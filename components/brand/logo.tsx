@@ -1,40 +1,24 @@
 import Link from 'next/link';
+import { AgoreIcon, AgoreMark } from '@/components/ui/agore-mark';
 import { cn } from '@/lib/utils';
 
-export function AgoreMark({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      role="img"
-      aria-label="Agore"
-      className={cn('shrink-0', className)}
-    >
-      <path
-        d="M22 74 L48 22"
-        fill="none"
-        stroke="var(--brand-mint)"
-        strokeWidth="13"
-        strokeLinecap="round"
-      />
-      <path
-        d="M56 43 L79 75"
-        fill="none"
-        stroke="var(--brand-periwinkle)"
-        strokeWidth="13"
-        strokeLinecap="round"
-      />
-      <circle cx="49" cy="76" r="7.5" className="fill-foreground" />
-      <circle cx="22" cy="74" r="2.8" className="fill-brand-mint" />
-    </svg>
-  );
-}
+export { AgoreIcon, AgoreMark };
 
+/**
+ * Unified Icon + HTML text brand lockup shared across all Agore sites.
+ */
 export function AgoreLogo({
+  brandName = 'agore',
+  brandProduct,
+  brandProductClassName,
   className,
   markClassName,
   wordClassName,
   href = '/',
 }: {
+  brandName?: string;
+  brandProduct?: string;
+  brandProductClassName?: string;
   className?: string;
   markClassName?: string;
   wordClassName?: string;
@@ -42,14 +26,29 @@ export function AgoreLogo({
 }) {
   const inner = (
     <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <AgoreMark className={cn('size-7', markClassName)} />
-      <span
-        className={cn(
-          'text-[1.42rem] leading-none font-semibold tracking-[-0.055em]',
-          wordClassName,
-        )}
-      >
-        agore
+      <AgoreIcon className={cn('size-7', markClassName)} />
+      <span className="inline-flex items-center gap-2.5">
+        <span
+          className={cn(
+            'text-[1.25rem] leading-none font-semibold tracking-[-0.045em] -translate-y-[0.5px]',
+            wordClassName,
+          )}
+        >
+          {brandName}
+        </span>
+        {brandProduct ? (
+          <>
+            <span aria-hidden className="h-3.5 w-px bg-foreground/20" />
+            <span
+              className={cn(
+                'text-[0.72rem] leading-none font-bold tracking-[0.2em] translate-y-[0.5px]',
+                brandProductClassName ?? 'text-muted-foreground',
+              )}
+            >
+              {brandProduct}
+            </span>
+          </>
+        ) : null}
       </span>
     </span>
   );

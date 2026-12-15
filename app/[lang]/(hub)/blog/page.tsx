@@ -112,40 +112,42 @@ export default async function BlogPage({ params }: { params: PageParams }) {
         </BlurFade>
       )}
 
-      <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {rest.map((post, i) => (
-          <BlurFade key={post.url} delay={0.06 + i * 0.05}>
-            <Link
-              href={post.url}
-              className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_20px_50px_-36px_rgba(21,45,79,0.5)]"
-            >
-              <div className="flex items-center gap-2">
-                {post.data.tags.slice(0, 2).map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-border bg-muted/60 px-2 py-0.5 font-mono text-[9.5px] text-muted-foreground"
-                  >
-                    {tag}
+      {rest.length > 0 && (
+        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {rest.map((post, i) => (
+            <BlurFade key={post.url} delay={0.06 + i * 0.05}>
+              <Link
+                href={post.url}
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-[0_20px_50px_-36px_rgba(21,45,79,0.5)]"
+              >
+                <div className="flex items-center gap-2">
+                  {post.data.tags.slice(0, 2).map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-border bg-muted/60 px-2 py-0.5 font-mono text-[9.5px] text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="mt-4 text-[1.15rem] leading-snug font-semibold tracking-[-0.02em] text-foreground">
+                  {post.data.title}
+                </h3>
+                <p className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-muted-foreground">
+                  {post.data.description}
+                </p>
+                <div className="mt-auto flex items-center justify-between border-t border-border pt-4 text-[10.5px] text-muted-foreground">
+                  <span>{formatDate(post.data.date, locale)}</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="size-3" />
+                    {post.data.readingTime}
                   </span>
-                ))}
-              </div>
-              <h3 className="mt-4 text-[1.15rem] leading-snug font-semibold tracking-[-0.02em] text-foreground">
-                {post.data.title}
-              </h3>
-              <p className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-muted-foreground">
-                {post.data.description}
-              </p>
-              <div className="mt-auto flex items-center justify-between border-t border-border pt-4 text-[10.5px] text-muted-foreground">
-                <span>{formatDate(post.data.date, locale)}</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="size-3" />
-                  {post.data.readingTime}
-                </span>
-              </div>
-            </Link>
-          </BlurFade>
-        ))}
-      </div>
+                </div>
+              </Link>
+            </BlurFade>
+          ))}
+        </div>
+      )}
 
       <div className="mt-14 flex flex-col items-start justify-between gap-5 rounded-2xl border border-border bg-muted/30 p-7 sm:flex-row sm:items-center">
         <div>
@@ -161,7 +163,7 @@ export default async function BlogPage({ params }: { params: PageParams }) {
       </div>
 
       <div className="mt-10 flex items-center justify-between border-t border-border pt-6 text-[12px] text-muted-foreground">
-        <Link href={localePath(locale, '/projects')} className="hover:text-foreground">
+        <Link href={`${localePath(locale)}#projects`} className="hover:text-foreground">
           {copy.browseProjects} →
         </Link>
         <Link href={localePath(locale, '/blog/rss.xml')} className="hover:text-foreground">

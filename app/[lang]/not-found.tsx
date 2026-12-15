@@ -28,13 +28,13 @@ export default async function NotFound() {
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <Button asChild className="rounded-full">
-              <Link href={localePath(locale, '/projects')}>
+              <Link href={`${localePath(locale)}#projects`}>
                 <Boxes className="size-4" /> {copy.browseProjects}
               </Link>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
-              <Link href={localePath(locale)}>
-                {copy.backHome} <ArrowRight className="size-4" />
+              <Link href={localePath(locale, '/principles')}>
+                {copy.principles} <ArrowRight className="size-4" />
               </Link>
             </Button>
           </div>

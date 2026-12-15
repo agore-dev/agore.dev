@@ -6,11 +6,10 @@ sources, the blog and the public shadcn registry.
 
 | URL | Content |
 | --- | --- |
-| `/{lang}` | ecosystem hub |
-| `/{lang}/projects` | projects directory |
+| `/{lang}` | hub landing page & project showcases |
+| `/{lang}/principles` | design principles & brand philosophy |
 | `/{lang}/blog/...` | blog |
-| `/{lang}/docs` | documentation chooser (links to the product sites) |
-| `/llms.txt` | LLM index pointing at the three sites |
+| `/llms.txt` | LLM index pointing at the product documentation sites |
 | `/r/*.json` | public shadcn registry (mutable channel, currently v2) |
 | `/r/v1/*.json` | frozen v1 channel |
 | `/r/v2/*.json` | current v2 channel |
@@ -19,9 +18,9 @@ sources, the blog and the public shadcn registry.
 | `https://eval.agore.dev/{lang}/docs/...` | agore-eval documentation |
 
 Every canonical hub page has a canonical URL, `en`/`zh` hreflang and an entry
-in `sitemap.xml` (10 URLs). There are no legacy docs routes; the old
-`/{lang}/skill` and `/{lang}/eval` paths do not exist. The only redirect is
-`/ -> /en`, declared in `public/_redirects` for Cloudflare Pages.
+in `sitemap.xml` (8 URLs). Product docs live exclusively on each project's
+subdomain; `public/_redirects` redirects `/ -> /en` and legacy `/projects` and
+`/docs` paths to `/#projects`.
 
 ## Getting started
 

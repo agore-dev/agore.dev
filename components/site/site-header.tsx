@@ -22,7 +22,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
   const currentPath = stripLocale(pathname);
 
   const navItems = [
-    { label: dict.nav.projects, href: localePath(locale, '/projects') },
+    { label: dict.nav.principles, href: localePath(locale, '/principles') },
     { label: dict.nav.blog, href: localePath(locale, '/blog') },
   ].map((item) => {
     const target = stripLocale(item.href);
@@ -66,7 +66,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
       }
       cta={
         <Button asChild size="sm" className="hidden h-8 rounded-full px-4 sm:inline-flex">
-          <Link href={localePath(locale, '/projects')}>
+          <Link href={`${localePath(locale)}#projects`}>
             {dict.nav.viewProjects}
             <ArrowUpRight className="size-3.5" />
           </Link>
@@ -75,7 +75,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
       mobileFooter={
         <>
           <Button asChild className="w-full" size="lg">
-            <Link href={localePath(locale, '/projects')}>{dict.nav.exploreProjects}</Link>
+            <Link href={`${localePath(locale)}#projects`}>{dict.nav.exploreProjects}</Link>
           </Button>
           <div className="mt-3 flex items-center justify-center gap-4 text-xs text-muted-foreground">
             <Link
@@ -85,6 +85,9 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
               className="hover:text-foreground"
             >
               {dict.nav.github}
+            </Link>
+            <Link href={localePath(locale, '/principles')} className="hover:text-foreground">
+              {dict.nav.principles}
             </Link>
             <Link href={localePath(locale, '/blog')} className="hover:text-foreground">
               {dict.nav.blog}

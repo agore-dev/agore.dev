@@ -16,16 +16,15 @@ export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale 
         ...projects.map((project) => ({
           text: project.name,
           href: projectUrl(locale, project),
+          external: true,
         })),
-        { text: dict.footer.allProjects, href: localePath(locale, '/projects') },
         { text: dict.footer.githubOrg, href: siteConfig.github, external: true },
       ],
     },
     {
       title: dict.footer.ecosystem,
       links: [
-        { text: dict.footer.aboutAgore, href: `${localePath(locale)}#about` },
-        { text: dict.footer.principles, href: `${localePath(locale)}#principles` },
+        { text: dict.footer.principles, href: localePath(locale, '/principles') },
         { text: dict.footer.faq, href: `${localePath(locale)}#faq` },
         {
           text: dict.footer.license,
@@ -120,8 +119,11 @@ export function SiteFooter({ dict, locale }: { dict: Dictionary; locale: Locale 
             © {new Date().getFullYear()} Agore. {dict.footer.rights}
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link href={localePath(locale, '/projects')} className="hover:text-foreground">
+            <Link href={`${localePath(locale)}#projects`} className="hover:text-foreground">
               {dict.footer.projects}
+            </Link>
+            <Link href={localePath(locale, '/principles')} className="hover:text-foreground">
+              {dict.footer.principles}
             </Link>
             <Link href={localePath(locale, '/blog')} className="hover:text-foreground">
               {dict.footer.blog}

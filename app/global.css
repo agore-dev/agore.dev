@@ -343,6 +343,22 @@
     letter-spacing: -0.015em;
   }
 
+  html[lang='zh-CN'] .display {
+    font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+    line-height: 1.26;
+    letter-spacing: -0.01em;
+  }
+
+  html[lang='zh-CN'] .h2-display {
+    line-height: 1.26;
+    letter-spacing: -0.01em;
+  }
+
+  html[lang='zh-CN'] .h3-display {
+    line-height: 1.32;
+    letter-spacing: 0;
+  }
+
   .lede {
     font-size: clamp(1.05rem, 1.55vw, 1.25rem);
     line-height: 1.65;

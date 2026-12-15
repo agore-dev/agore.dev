@@ -1,15 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
-import { NumberTicker } from '@/components/magicui/number-ticker';
 import { Button } from '@/components/ui/button';
 import { GitHubIcon } from '@/components/brand/social-icons';
 import { getI18n } from '@/lib/i18n/dictionaries';
 import { localePath } from '@/lib/i18n/config';
-import { projects } from '@/lib/projects';
 import { siteConfig } from '@/lib/shared';
-
-const values = [projects.length, 1, 1, 100];
 
 export async function Hero() {
   const { locale, dict } = await getI18n();
@@ -40,7 +36,7 @@ export async function Hero() {
               {hero.badgeSub}
             </div>
 
-            <h1 className="display mt-7 max-w-[18ch] text-white">
+            <h1 className="display mt-7 max-w-4xl text-white">
               {hero.titleBefore}
               <span className="gradient-text whitespace-nowrap">{hero.titleAccent}</span>
               {hero.titleBreakAfterAccent ? <br /> : null}
@@ -58,7 +54,7 @@ export async function Hero() {
                 variant="brand"
                 className="h-11 w-full rounded-full px-6 sm:w-auto"
               >
-                <Link href={localePath(locale, '/projects')}>
+                <Link href={`${localePath(locale)}#projects`}>
                   {hero.explore}
                   <ArrowRight className="size-4" />
                 </Link>
@@ -94,33 +90,29 @@ export async function Hero() {
               ))}
             </p>
           </div>
-
         </div>
       </div>
 
       <div className="container-page">
         <div className="grid grid-cols-2 border-b border-border md:grid-cols-4">
-          {hero.stats.map((stat, i) => (
+          {hero.highlights.map((item, i) => (
             <div
-              key={stat.label}
+              key={item.title}
               className={
-                'px-4 py-7 md:px-6' +
+                'px-4 py-6 md:px-6' +
                 (i % 2 === 1 ? ' border-l border-border' : '') +
                 (i >= 2 ? ' border-t border-border md:border-t-0' : '') +
                 (i === 2 ? ' md:border-l' : '') +
                 (i === 3 ? ' md:border-l' : '')
               }
             >
-              <div className="flex items-baseline gap-0.5">
-                <span className="font-display text-3xl font-bold tracking-[-0.04em] md:text-[2.1rem]">
-                  <NumberTicker value={values[i]} />
-                </span>
-                <span className="text-lg font-medium text-brand-periwinkle">
-                  {i === 3 ? '%' : ''}
-                </span>
-              </div>
-              <p className="mt-1 text-[12.5px] font-medium text-foreground/80">{stat.label}</p>
-              <p className="mt-0.5 font-mono text-[10px] text-muted-foreground/70">{stat.hint}</p>
+              <p className="font-mono text-[10px] tracking-[0.14em] text-brand-periwinkle uppercase">
+                {item.kicker}
+              </p>
+              <p className="mt-1.5 font-display text-[1.05rem] font-semibold tracking-[-0.02em] text-foreground">
+                {item.title}
+              </p>
+              <p className="mt-1 font-mono text-[11px] text-muted-foreground/80">{item.hint}</p>
             </div>
           ))}
         </div>
