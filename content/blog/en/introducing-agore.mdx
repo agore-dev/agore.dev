@@ -1,45 +1,28 @@
 ---
 title: 'Introducing Agore'
-description: 'An open-source ecosystem for building and evaluating AI agents—starting with agore-skill and agore-eval.'
+description: 'Small, standalone open-source tools for Agent engineering—all under Apache-2.0.'
 date: '2026-11-30'
 author: 'Agore'
-role: 'Ecosystem'
-tags: ['announcement', 'ecosystem']
-readingTime: '4 min read'
+role: 'Engineering'
+tags: ['announcement', 'open-source']
+readingTime: '2 min read'
 featured: true
 ---
 
-Agent engineering is moving faster than the frameworks around it. Teams need capabilities they can
-compose, evaluate, and replace—without inheriting an entire stack or a black-box platform. Agore is
-our answer: an open-source ecosystem of focused tools, each built to stand on its own.
+Most Agent frameworks bundle everything together: orchestration, tooling, memory, evaluation, and a hosted platform. That feels convenient on day one, until you need to swap one layer, check a `SKILL.md` in CI, or verify whether a change actually improved behavior.
 
-## Why Agore exists
+Agore takes a quieter approach: small, standalone command-line tools that work over plain files and Git. Adopt whichever tool solves today’s problem without rewriting the rest of your stack.
 
-Most agent frameworks bundle everything: orchestration, tooling, memory, evaluation, and a hosted
-control plane. That is convenient until you need to change one layer, audit another, or prove that a
-behavior actually improved. Agore takes the opposite approach. We ship small, well-scoped projects
-with clean interfaces, dedicated documentation, and independent release cycles. Adopt one tool or
-combine several—there is no framework lock-in.
+## First projects in the suite
 
-## Two projects to start
+**[agore-skill](https://skill.agore.dev/en)** treats Agent Skills like software—bringing repeatable checks, context visibility, and tag-driven releases without ever modifying `SKILL.md`.
 
-**[agore-skill](https://skill.agore.dev/en)** is about capabilities. It provides composable skill
-definitions, packaging, and runtime primitives so agent behaviors can be authored once, versioned,
-and reused across applications.
+**[agore-eval](https://eval.agore.dev/en)** keeps evaluation non-intrusive and black-box. You write a benchmark once and compare models, agents, skills, and MCP servers side by side.
 
-**[agore-eval](https://eval.agore.dev/en)** is about trust. It provides reproducible benchmarks, trace
-grading, and automated evaluation pipelines so you can measure how an agent behaves in realistic
-scenarios—and catch regressions before they ship.
+Used separately, each tool stands completely on its own. Used together, they connect naturally—and as new engineering gaps emerge, new standalone tools can join the organization without bloating the existing ones.
 
-Used together, they close the loop from building a capability to proving it works. Used separately,
-each remains useful on its own.
+## How we organize things
 
-## How we build
+Every project lives in its own repository and hosts its full documentation on its own subdomain. `agore.dev` stays intentionally minimal: the project showcase, our design principles, and this blog.
 
-Every project lives on its own subdomain with its own documentation, changelog, and roadmap.
-agore.dev is the hub: a map of the ecosystem, not a copy of it. All code is released under
-Apache-2.0, developed in public, and open to contributions of every size.
-
-If you want to follow along or get involved, start at
-[github.com/agore-dev](https://github.com/agore-dev). Browse the repositories, open an issue, or send
-a pull request. The ecosystem grows one focused tool at a time.
+Everything is developed in public under **Apache-2.0**. Browse the repos or say hello at [github.com/agore-dev](https://github.com/agore-dev).

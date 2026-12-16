@@ -44,7 +44,7 @@ export async function OpenSourceCta() {
               variant="outline"
               className="h-11 w-full rounded-full border-white/15 bg-white/[0.03] px-6 text-white hover:border-white/30 hover:bg-white/[0.07] sm:w-auto"
             >
-              <Link href={localePath(locale, '/projects')}>{copy.browse}</Link>
+              <Link href={localePath(locale, '/principles')}>{copy.browse}</Link>
             </Button>
           </div>
 

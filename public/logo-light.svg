@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="160" viewBox="0 0 720 160" role="img" aria-labelledby="title desc">
-<title id="title">Agore</title><desc id="desc">Agore wordmark for light backgrounds.</desc>
-<g transform="translate(12 17) scale(1.24)"><path d="M22 74 L48 22" fill="none" stroke="#68E0B4" stroke-width="15" stroke-linecap="round"/><path d="M56 43 L79 75" fill="none" stroke="#8A8FF0" stroke-width="15" stroke-linecap="round"/><circle cx="49" cy="76" r="7.5" fill="#111318"/><circle cx="22" cy="74" r="2.8" fill="#F7F7F2"/></g>
-<text x="145" y="105" font-family="Inter, Manrope, system-ui, sans-serif" font-size="94" font-weight="750" letter-spacing="-5" fill="#111318">agore</text>
-</svg>

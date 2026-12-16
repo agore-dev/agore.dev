@@ -16,15 +16,13 @@ export function hubFooterProps(dict: Dictionary, locale: Locale): AgoreFooterPro
           href: projectUrl(locale, project),
           external: true,
         })),
-        { label: dict.footer.allProjects, href: localePath(locale, '/projects') },
         { label: dict.footer.githubOrg, href: siteConfig.github, external: true },
       ],
     },
     {
       title: dict.footer.ecosystem,
       links: [
-        { label: dict.footer.aboutAgore, href: `${localePath(locale)}#about` },
-        { label: dict.footer.principles, href: `${localePath(locale)}#principles` },
+        { label: dict.footer.principles, href: localePath(locale, '/principles') },
         { label: dict.footer.faq, href: `${localePath(locale)}#faq` },
         {
           label: dict.footer.license,

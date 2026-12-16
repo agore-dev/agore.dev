@@ -2,6 +2,18 @@
 
 The Agore ecosystem hub and the native shadcn registry publisher.
 
+| URL | Content |
+| --- | --- |
+| `/{lang}` | hub landing page & project showcases |
+| `/{lang}/principles` | design principles & brand philosophy |
+| `/{lang}/blog/...` | blog |
+| `/llms.txt` | LLM index pointing at the product documentation sites |
+| `/r/*.json` | public native shadcn registry |
+| `https://skill.agore.dev/{lang}/docs/...` | agore-skill documentation |
+| `https://eval.agore.dev/{lang}/docs/...` | agore-eval documentation |
+
+Product docs live exclusively on each project's subdomain; `public/_redirects` redirects `/ -> /en` and legacy `/projects` and `/docs` paths to `/#projects`.
+
 ## Stack
 
 - Next.js 16 static export (`output: 'export'`)
@@ -27,7 +39,7 @@ pnpm health       # scheduled live health checks (needs network)
 
 | Path | Purpose |
 | --- | --- |
-| `app/[lang]/` | localized hub pages, blog, docs index |
+| `app/[lang]/` | localized hub pages, principles, blog |
 | `components/agore/` | shared registry sources (header, footer, mark, mermaid, live terminal) |
 | `styles/agore-tokens.css` | single-source brand + semantic tokens |
 | `registry.json` | native shadcn registry manifest |
