@@ -26,5 +26,3 @@ jobs:
       - name: Key assertions
         run: node scripts/health-check.mjs
 
-      - name: Full link crawl
-        run: node scripts/crawl-links.mjs

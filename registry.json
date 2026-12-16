@@ -1,0 +1,123 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "agore",
+  "homepage": "https://agore.dev",
+  "items": [
+    {
+      "name": "agore-tokens",
+      "type": "registry:file",
+      "title": "Agore tokens",
+      "description": "Single-source hex design tokens, typography, container-page and sticky-nav.",
+      "files": [
+        {
+          "path": "styles/agore-tokens.css",
+          "type": "registry:file",
+          "target": "styles/agore-tokens.css"
+        }
+      ]
+    },
+    {
+      "name": "agore-mark",
+      "type": "registry:ui",
+      "title": "Agore mark",
+      "description": "Dependency-free Agore logo mark.",
+      "files": [
+        {
+          "path": "components/agore/agore-mark.tsx",
+          "type": "registry:ui",
+          "target": "components/agore/agore-mark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agore-header",
+      "type": "registry:component",
+      "title": "Agore header",
+      "description": "Props-driven header with scroll styling, mobile panel, product lockup, language switcher and theme toggle.",
+      "dependencies": [
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "@agore/agore-mark"
+      ],
+      "files": [
+        {
+          "path": "components/agore/agore-header.tsx",
+          "type": "registry:component",
+          "target": "components/agore/agore-header.tsx"
+        },
+        {
+          "path": "components/agore/agore-language-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/agore/agore-language-switcher.tsx"
+        },
+        {
+          "path": "components/agore/agore-theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/agore/agore-theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agore-footer",
+      "type": "registry:component",
+      "title": "Agore footer",
+      "description": "Shared footer with passed-in columns and note; token-only colours.",
+      "registryDependencies": [
+        "@agore/agore-mark"
+      ],
+      "files": [
+        {
+          "path": "components/agore/agore-footer.tsx",
+          "type": "registry:component",
+          "target": "components/agore/agore-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agore-mermaid",
+      "type": "registry:component",
+      "title": "Agore Mermaid",
+      "description": "Theme-aware Mermaid renderer reading hex CSS variables with strict security and en/zh errors.",
+      "dependencies": [
+        "mermaid"
+      ],
+      "files": [
+        {
+          "path": "components/agore/agore-mermaid.tsx",
+          "type": "registry:component",
+          "target": "components/agore/agore-mermaid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agore-live-terminal",
+      "type": "registry:component",
+      "title": "Agore live terminal",
+      "description": "Looping CSS-animated terminal card shared by the product sites.",
+      "files": [
+        {
+          "path": "components/agore/agore-live-terminal.tsx",
+          "type": "registry:component",
+          "target": "components/agore/agore-live-terminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agore-shell",
+      "type": "registry:block",
+      "title": "Agore shell",
+      "description": "Composite entry installing tokens, mark, header, footer, Mermaid and live terminal.",
+      "registryDependencies": [
+        "@agore/agore-tokens",
+        "@agore/agore-mark",
+        "@agore/agore-header",
+        "@agore/agore-footer",
+        "@agore/agore-mermaid",
+        "@agore/agore-live-terminal"
+      ],
+      "files": []
+    }
+  ]
+}

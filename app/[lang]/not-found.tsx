@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { ArrowRight, Boxes } from 'lucide-react';
 import { SiteHeader } from '@/components/site/site-header';
-import { SiteFooter } from '@/components/site/site-footer';
+import { AgoreFooter } from '@/components/agore/agore-footer';
+import { hubFooterProps } from '@/lib/footer';
 import { Button } from '@/components/ui/button';
-import { AgoreMark } from '@/components/brand/logo';
+import { AgoreMark } from '@/components/agore/agore-mark';
 import { localePath } from '@/lib/i18n/config';
 import { getI18n } from '@/lib/i18n/dictionaries';
 import { projects, projectUrl } from '@/lib/projects';
@@ -62,7 +63,7 @@ export default async function NotFound() {
           </div>
         </div>
       </main>
-      <SiteFooter dict={dict} locale={locale} />
+      <AgoreFooter {...hubFooterProps(dict, locale)} />
     </>
     </Providers>
   );

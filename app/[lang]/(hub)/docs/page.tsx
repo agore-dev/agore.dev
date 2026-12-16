@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, FlaskConical, Package } from 'lucide-react';
 import { isLocale } from '@/lib/i18n/config';
-import { productConfig, products } from '@/lib/product-config';
+import { productConfig, products } from '@/lib/projects';
 
 export async function generateMetadata({
   params,

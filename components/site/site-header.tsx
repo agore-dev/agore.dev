@@ -9,9 +9,9 @@ import { projects, projectUrl } from '@/lib/projects';
 import { getLocaleFromPath, localePath, locales, localeShortLabels, stripLocale, swapLocalePath } from '@/lib/i18n/config';
 import type { Dictionary } from '@/lib/i18n/en';
 import { siteConfig } from '@/lib/shared';
-import { AgoreHeader } from './agore-header';
-import { AgoreLanguageSwitcher } from './agore-language-switcher';
-import { AgoreThemeToggle } from './agore-theme-toggle';
+import { AgoreHeader } from '@/components/agore/agore-header';
+import { AgoreLanguageSwitcher } from '@/components/agore/agore-language-switcher';
+import { AgoreThemeToggle } from '@/components/agore/agore-theme-toggle';
 
 type HeaderDict = Pick<Dictionary, 'nav' | 'language' | 'theme'>;
 

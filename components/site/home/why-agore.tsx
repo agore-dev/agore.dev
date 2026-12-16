@@ -1,5 +1,5 @@
 import { BookOpen, Layers, ShieldCheck, Users } from 'lucide-react';
-import { AgoreMark } from '@/components/brand/logo';
+import { AgoreMark } from '@/components/agore/agore-mark';
 import { Section, SectionHeading } from '@/components/site/section-heading';
 import { getI18n } from '@/lib/i18n/dictionaries';
 
