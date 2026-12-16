@@ -1,0 +1,30 @@
+[Unit]
+Description=Agore rootless Podman GitHub Actions runner
+
+[Quadlet]
+# Omarchy masks NetworkManager-wait-online, so Quadlet's implicit wait for
+# podman-user-wait-network-online.service stalls for 90s on every start.
+# The runner is an outbound client and retries on failure itself.
+DefaultDependencies=false
+
+[Container]
+Image=localhost/agore-actions-runner:2.339.0
+ContainerName=agore-actions-runner
+EnvironmentFile=%h/.config/agore-runner/runner.env
+Volume=agore-runner-home:/home/runner:U
+UserNS=keep-id
+ReadOnly=true
+Tmpfs=/tmp:rw,size=2g,mode=1777
+DropCapability=ALL
+NoNewPrivileges=true
+PidsLimit=512
+Memory=6g
+ShmSize=1g
+
+[Service]
+Restart=on-failure
+RestartSec=10
+CPUQuota=300%
+
+[Install]
+WantedBy=default.target
