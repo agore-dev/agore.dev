@@ -103,6 +103,7 @@ const registryV2 = [
   'agore-header.json',
   'agore-button.json',
   'agore-input.json',
+  'agore-diagram-renderer.json',
 ];
 
 for (const [name, items] of [

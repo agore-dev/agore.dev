@@ -225,9 +225,15 @@ function verifyShadcnBuild(manifestPath, outputName) {
 const v1 = validateManifest('registry/v1/registry.json', { frozen: true });
 const v2 = validateManifest('registry/registry.json');
 
+// Brand mark & app icon intentionally use fixed brand colour constants so the
+// logo geometry stays identical across light/dark modes and every product site.
+const BRAND_COLOR_EXEMPT = new Set(['registry/agore-mark/agore-mark.tsx']);
+
 for (const item of v2?.items ?? []) {
   for (const file of item.files ?? []) {
-    if (file.path.endsWith('.tsx')) validateNoHardcodedColors(file.path);
+    if (file.path.endsWith('.tsx') && !BRAND_COLOR_EXEMPT.has(file.path)) {
+      validateNoHardcodedColors(file.path);
+    }
   }
 }
 

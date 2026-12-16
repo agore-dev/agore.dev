@@ -10,7 +10,7 @@
       "description": "The Agore logo mark, dependency-free and driven by brand CSS variables.",
       "files": [
         {
-          "path": "registry/agore-mark/agore-mark.tsx",
+          "path": "registry/v1/agore-mark/agore-mark.tsx",
           "type": "registry:ui"
         }
       ]
@@ -51,7 +51,7 @@
       ],
       "files": [
         {
-          "path": "registry/agore-footer/agore-footer.tsx",
+          "path": "registry/v1/agore-footer/agore-footer.tsx",
           "type": "registry:component"
         }
       ]

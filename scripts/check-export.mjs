@@ -81,10 +81,11 @@ check(/^\/\s+\/en\s+302$/m.test(redirects), '_redirects: missing "/ -> /en" rule
 const v1 = existsSync(join(out, 'r/v1')) ? readdirSync(join(out, 'r/v1')) : [];
 const v2 = existsSync(join(out, 'r/v2')) ? readdirSync(join(out, 'r/v2')) : [];
 check(v1.length === 5, `r/v1: expected 5 JSON files, got ${v1.length}`);
-check(v2.length === 8, `r/v2: expected 7 items + registry.json, got ${v2.length}`);
+check(v2.length === 9, `r/v2: expected 8 items + registry.json, got ${v2.length}`);
 
 const v2Names = [
   'agore-button',
+  'agore-diagram-renderer',
   'agore-footer',
   'agore-header',
   'agore-input',
@@ -109,7 +110,7 @@ for (const name of v2Names) {
 const v2Index = join(out, 'r/v2/registry.json');
 check(existsSync(v2Index), 'r/v2/registry.json is missing');
 if (existsSync(v2Index)) {
-  check(readJson(v2Index).items?.length === 7, 'r/v2/registry.json: expected 7 items');
+  check(readJson(v2Index).items?.length === 8, 'r/v2/registry.json: expected 8 items');
 }
 
 const tokenCssPath = join(out, 'tokens/v2.css');

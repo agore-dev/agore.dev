@@ -34,8 +34,6 @@ export function AgoreMark({ className, ...props }: React.ComponentProps<'svg'>) 
 
 /**
  * Official rounded-square Agore App Icon (matches artwork/app-icon.svg).
- * Used alongside HTML text in every navbar, sidebar, and footer lockup so
- * contrast and brand geometry stay identical in both light and dark modes.
  */
 export function AgoreIcon({ className, ...props }: React.ComponentProps<'svg'>) {
   return (

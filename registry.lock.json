@@ -1,6 +1,6 @@
 {
   "registry": "https://agore.dev/r/v2",
-  "installedAt": "2026-12-09",
+  "installedAt": "2026-12-16",
   "source": "hub self-lock: published v2 item bytes vs registry sources",
   "items": [
     {
@@ -9,7 +9,7 @@
       "files": [
         {
           "path": "registry/agore-mark/agore-mark.tsx",
-          "sha256": "a39d0951e7ddbc4c6f2794b01a6ffc43affd6f81872f5bc5f9246b3a289eeee9"
+          "sha256": "1b8cf8d9453b7d01e3e1b3d4030c78c65e4a73ae3a4c53e5d2de6e1866a598c5"
         }
       ]
     },
@@ -34,7 +34,7 @@
       "files": [
         {
           "path": "registry/agore-footer/agore-footer.tsx",
-          "sha256": "33dd48f0cd81ca92240434b4d8027491b6d8daf86cac441a35fe545cc2e9af7f"
+          "sha256": "b6f64c479673c936672887185d65a6382141a1717d1663f2531648e525666782"
         }
       ]
     },
@@ -54,7 +54,7 @@
       "files": [
         {
           "path": "registry/agore-header/agore-header.tsx",
-          "sha256": "ed75534ed2b0f26a5c243afedd2619193f5e466e6ff4b536887752dbad719083"
+          "sha256": "11d414e3a060e0261d3a593dbf557ece9039132b5040d71fa2b68db0ede28ac8"
         },
         {
           "path": "registry/agore-header/agore-language-switcher.tsx",
@@ -62,7 +62,7 @@
         },
         {
           "path": "registry/agore-header/agore-theme-toggle.tsx",
-          "sha256": "975e014874776345c8668c0141880bd1ae0dd6aa8dd702de97b8e6da946439e8"
+          "sha256": "80e8fd58fe78f2c4b12700d0736b98634b7915e94600569c2f26685f69e20d50"
         }
       ]
     },
