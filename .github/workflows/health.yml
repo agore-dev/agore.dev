@@ -1,8 +1,11 @@
 name: health
 
 on:
+  # Scheduled workflows always run on the default branch. Run the live health
+  # probe once a day here; move it to an external uptime cron later to take
+  # GitHub Actions out of the health path entirely.
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +18,7 @@ concurrency:
 jobs:
   health:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
