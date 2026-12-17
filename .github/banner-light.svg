@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">agore.dev — Open-source tools for Agent engineering</title>
+  <desc id="desc">Light hero banner for agore.dev, the Agore ecosystem hub and native shadcn registry.</desc>
+  <defs>
+    <clipPath id="frame">
+      <rect width="1200" height="340" rx="20" />
+    </clipPath>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBFCFF" />
+      <stop offset="55%" stop-color="#F6F9FE" />
+      <stop offset="100%" stop-color="#F1F5FC" />
+    </linearGradient>
+    <linearGradient id="topBar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#68E0B4" />
+      <stop offset="50%" stop-color="#4CC3FF" />
+      <stop offset="100%" stop-color="#8A8FF0" />
+    </linearGradient>
+    <linearGradient id="devGrad" x1="325" y1="140" x2="448" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B6B4B" />
+      <stop offset="100%" stop-color="#5146B8" />
+    </linearGradient>
+    <radialGradient id="glowMint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#68E0B4" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#68E0B4" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#68E0B4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowPeri" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8A8FF0" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#8A8FF0" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#8A8FF0" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowSky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4CC3FF" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#4CC3FF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wireLead" x1="628" y1="170" x2="700" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19A979" stop-opacity="0" />
+      <stop offset="100%" stop-color="#19A979" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="wireMint" x1="712" y1="166" x2="780" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19A979" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#19A979" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="wirePeri" x1="712" y1="170" x2="780" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6569DA" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#6569DA" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="wireSky" x1="712" y1="174" x2="780" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1677FF" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#1677FF" stop-opacity="0.9" />
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#152D4F" stroke-opacity="0.055" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <!-- Base canvas -->
+    <rect width="1200" height="340" fill="url(#bg)" />
+
+    <!-- Architectural grid -->
+    <rect width="1200" height="340" fill="url(#grid)" />
+
+    <!-- Highlighted grid cells -->
+    <rect x="88" y="44" width="44" height="44" fill="#68E0B4" fill-opacity="0.14" />
+    <rect x="264" y="220" width="44" height="44" fill="#4CC3FF" fill-opacity="0.1" />
+    <rect x="528" y="88" width="44" height="44" fill="#8A8FF0" fill-opacity="0.12" />
+    <rect x="660" y="220" width="44" height="44" fill="#68E0B4" fill-opacity="0.12" />
+    <rect x="748" y="44" width="44" height="44" fill="#8A8FF0" fill-opacity="0.1" />
+    <rect x="1100" y="264" width="44" height="44" fill="#4CC3FF" fill-opacity="0.1" />
+
+    <!-- Ambient glows -->
+    <ellipse cx="220" cy="40" rx="360" ry="240" fill="url(#glowMint)" />
+    <ellipse cx="1010" cy="175" rx="340" ry="260" fill="url(#glowPeri)" />
+    <ellipse cx="620" cy="340" rx="300" ry="180" fill="url(#glowSky)" />
+
+    <!-- Signature top gradient accent bar -->
+    <rect width="1200" height="4" fill="url(#topBar)" />
+
+    <!-- Left hero content -->
+    <!-- Eyebrow pill -->
+    <rect x="72" y="48" width="234" height="28" rx="14" fill="#E7FBF3" stroke="#9EE4C8" stroke-width="1" />
+    <circle cx="89" cy="62" r="3.5" fill="#0B6B4B" />
+    <text x="103" y="66" fill="#0B6B4B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">OPEN SOURCE · APACHE-2.0</text>
+
+    <!-- Official Agore App Icon (80x80) -->
+    <g transform="translate(72 100)">
+      <rect x="-3" y="-3" width="86" height="86" rx="21" fill="#152D4F" fill-opacity="0.06" />
+      <rect width="80" height="80" rx="18" fill="#111318" />
+      <rect x="1" y="1" width="78" height="78" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" />
+      <g transform="translate(11.7 11.7) scale(0.566)">
+        <path d="M22 74 L48 22" fill="none" stroke="#68E0B4" stroke-width="15" stroke-linecap="round" />
+        <path d="M56 43 L79 75" fill="none" stroke="#8A8FF0" stroke-width="15" stroke-linecap="round" />
+        <circle cx="49" cy="76" r="7.5" fill="#F7F7F2" />
+        <circle cx="22" cy="74" r="2.8" fill="#F7F7F2" />
+      </g>
+    </g>
+
+    <!-- Wordmark -->
+    <text x="172" y="159" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-2.2">
+      <tspan fill="#152D4F">agore</tspan><tspan fill="url(#devGrad)">.dev</tspan>
+    </text>
+
+    <!-- Tagline -->
+    <text x="72" y="218" fill="#1D3557" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="-0.3">
+      Open-source tools for Agent engineering.
+    </text>
+
+    <!-- Sub-caption -->
+    <text x="72" y="248" fill="#5C7191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">
+      Ecosystem hub, design principles, blog &amp; native shadcn UI registry.
+    </text>
+
+    <!-- Bottom micro-chips -->
+    <circle cx="77" cy="291" r="3" fill="#0B6B4B" />
+    <text x="89" y="295" fill="#4E6485" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Standalone CLIs</text>
+
+    <circle cx="209" cy="291" r="3" fill="#5146B8" />
+    <text x="221" y="295" fill="#4E6485" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Zero lock-in</text>
+
+    <circle cx="321" cy="291" r="3" fill="#1677FF" />
+    <text x="333" y="295" fill="#4E6485" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Bilingual EN / 中文</text>
+
+    <!-- Right side: Ecosystem Hub Schematic -->
+    <!-- Subtle lead-in beam -->
+    <line x1="628" y1="170" x2="695" y2="170" stroke="url(#wireLead)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+    <!-- Hub anchor node -->
+    <circle cx="705" cy="170" r="18" fill="#68E0B4" fill-opacity="0.18" />
+    <circle cx="705" cy="170" r="9.5" fill="#FFFFFF" stroke="url(#topBar)" stroke-width="2" />
+    <circle cx="705" cy="170" r="3.2" fill="#0B6B4B" />
+
+    <!-- Connector curves -->
+    <path d="M 715 166 C 750 166, 742 84, 780 84" fill="none" stroke="url(#wireMint)" stroke-width="1.75" />
+    <line x1="715" y1="170" x2="780" y2="170" stroke="url(#wirePeri)" stroke-width="1.75" />
+    <path d="M 715 174 C 750 174, 742 256, 780 256" fill="none" stroke="url(#wireSky)" stroke-width="1.75" />
+
+    <!-- Card 1: skill.agore.dev -->
+    <g transform="translate(780 48)">
+      <rect width="350" height="72" rx="13" fill="#FFFFFF" fill-opacity="0.96" stroke="#D8E3F2" stroke-width="1" />
+      <rect x="14" y="18" width="3.5" height="36" rx="1.75" fill="#19A979" />
+      <text x="30" y="33" fill="#152D4F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="600">skill.agore.dev</text>
+      <rect x="276" y="16" width="58" height="22" rx="11" fill="#E7FBF3" stroke="#9EE4C8" stroke-width="0.9" />
+      <text x="305" y="31" text-anchor="middle" fill="#0B6B4B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1">SKILL</text>
+      <text x="30" y="54" fill="#5C7191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5">Agent Skills CLI · inspect, lint &amp; release</text>
+    </g>
+    <circle cx="780" cy="84" r="3.5" fill="#19A979" />
+
+    <!-- Card 2: eval.agore.dev -->
+    <g transform="translate(780 134)">
+      <rect width="350" height="72" rx="13" fill="#FFFFFF" fill-opacity="0.96" stroke="#D8E3F2" stroke-width="1" />
+      <rect x="14" y="18" width="3.5" height="36" rx="1.75" fill="#6569DA" />
+      <text x="30" y="33" fill="#152D4F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="600">eval.agore.dev</text>
+      <rect x="280" y="16" width="54" height="22" rx="11" fill="#EEF0FF" stroke="#C4C7FA" stroke-width="0.9" />
+      <text x="307" y="31" text-anchor="middle" fill="#5146B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1">EVAL</text>
+      <text x="30" y="54" fill="#5C7191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5">Black-box Agent &amp; MCP evaluation matrix</text>
+    </g>
+    <circle cx="780" cy="170" r="3.5" fill="#6569DA" />
+
+    <!-- Card 3: agore.dev/r/*.json -->
+    <g transform="translate(780 220)">
+      <rect width="350" height="72" rx="13" fill="#FFFFFF" fill-opacity="0.96" stroke="#D8E3F2" stroke-width="1" />
+      <rect x="14" y="18" width="3.5" height="36" rx="1.75" fill="#1677FF" />
+      <text x="30" y="33" fill="#152D4F" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="600">agore.dev/r/*.json</text>
+      <rect x="256" y="16" width="78" height="22" rx="11" fill="#EAF4FF" stroke="#AED4FF" stroke-width="0.9" />
+      <text x="295" y="31" text-anchor="middle" fill="#0F5FC6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.9">REGISTRY</text>
+      <text x="30" y="54" fill="#5C7191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5">Native shadcn shared UI &amp; brand tokens</text>
+    </g>
+    <circle cx="780" cy="256" r="3.5" fill="#1677FF" />
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="0.5" y="0.5" width="1199" height="339" rx="19.5" fill="none" stroke="#D7E2F1" stroke-width="1" />
+</svg>
