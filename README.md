@@ -38,13 +38,6 @@
 
 **`agore.dev`** is the official ecosystem hub for **Agore** — a collection of small, standalone open-source CLIs engineered for clear, reproducible Agent workflows. It serves the bilingual landing portal, design principles, and engineering blog while delegating full product documentation to each project's dedicated subdomain. The same static deployment also publishes Agore's native **shadcn UI registry** (`/r/*.json`), keeping shared brand tokens and shell components consistent across every Agore site.
 
-## Key Features
-
-- **Ecosystem Front Door** — Introduces every standalone Agore project, its clear boundary, and its release ethos in one unified bilingual (`en` / `zh`) hub.
-- **Design Principles & Engineering Blog** — Documents how Agore builds software—restrained scope, cohesive craft, and daily dogfooding—powered by Fumadocs MDX with RSS feeds.
-- **Native shadcn UI Registry** — Publishes shared brand tokens, navigation shell, Mermaid renderer, and terminal preview components directly at `/r/*.json` for zero-drift reuse across subdomains.
-- **Static, Fast & AI-Ready** — Exported as plain static files on Cloudflare Pages with automated daily live health checks and a root [`llms.txt`](https://agore.dev/llms.txt) index for AI agents.
-
 ## Documentation & Community
 
 Visit **[agore.dev](https://agore.dev/en)** to explore the ecosystem, design principles, blog, and product documentation portals:
