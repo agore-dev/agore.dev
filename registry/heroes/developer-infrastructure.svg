@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Developer infrastructure and shared foundations</title>
+  <desc id="desc">Engineering effectiveness, developer experience and open-source organization engineering connect to a shared modular foundation.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#2A2732" stroke-width="1" stroke-opacity=".55"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#0A0A0C"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <g font-family="ui-monospace, monospace" font-size="14" letter-spacing="2">
+    <text x="64" y="72" fill="#A1A1AA">DEVELOPER INFRASTRUCTURE / XAC LABS</text>
+    <text x="1020" y="72" fill="#A78BFA">FIG. 02</text>
+    <text x="64" y="566" fill="#A1A1AA">DOGFOODING / BUILD ON WHAT WE SHARE</text>
+    <text x="926" y="566" fill="#A1A1AA">SHARED FOUNDATIONS</text>
+  </g>
+  <path d="M64 112H1136M64 520H1136" stroke="#2A2732"/>
+  <g font-family="ui-monospace, monospace" font-size="12" letter-spacing="1" fill="#F8FAFC">
+    <text x="98" y="205">ENGINEERING</text>
+    <text x="98" y="315">EXPERIENCE</text>
+    <text x="98" y="425">OPEN SOURCE</text>
+  </g>
+  <g fill="#141319" stroke="#A1A1AA" stroke-width="1.25">
+    <rect x="80" y="160" width="230" height="70"/>
+    <rect x="80" y="270" width="230" height="70"/>
+    <rect x="80" y="380" width="230" height="70"/>
+  </g>
+  <g fill="none" stroke="#A1A1AA" stroke-width="1.25" stroke-opacity=".75">
+    <path d="M310 195H416L500 270"/>
+    <path d="M310 305H500"/>
+    <path d="M310 415H416L500 340"/>
+    <path d="M500 190V410"/>
+    <path d="M500 270H622M500 305H622M500 340H622"/>
+  </g>
+  <g fill="#8B5CF6">
+    <rect x="92" y="187" width="8" height="16"/>
+    <rect x="92" y="297" width="8" height="16"/>
+    <rect x="92" y="407" width="8" height="16"/>
+    <circle cx="416" cy="195" r="5"/>
+    <circle cx="416" cy="415" r="5"/>
+    <circle cx="500" cy="270" r="6"/>
+    <circle cx="500" cy="305" r="6"/>
+    <circle cx="500" cy="340" r="6"/>
+  </g>
+  <rect x="622" y="150" width="450" height="310" fill="#141319" stroke="#A1A1AA" stroke-width="1.25"/>
+  <text x="654" y="184" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.5">CONTROL PLANE / DECLARATIVE API</text>
+  <g fill="none" stroke="#A1A1AA" stroke-width="1.25">
+    <rect x="654" y="210" width="386" height="54"/>
+    <rect x="654" y="282" width="386" height="54"/>
+    <rect x="654" y="354" width="386" height="54"/>
+    <path d="M680 237H830M680 309H830M680 381H830"/>
+  </g>
+  <g fill="#8B5CF6">
+    <rect x="974" y="225" width="38" height="24"/>
+    <rect x="956" y="297" width="56" height="24"/>
+    <rect x="938" y="369" width="74" height="24"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="10" letter-spacing="1" fill="#A1A1AA">
+    <text x="654" y="438">MEASURE → ANALYZE → IMPROVE</text>
+  </g>
+  <path d="M1072 195H1110V435H1072" fill="none" stroke="#8B5CF6" stroke-width="1.5"/>
+  <circle cx="1110" cy="315" r="5" fill="#8B5CF6"/>
+</svg>

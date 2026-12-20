@@ -30,6 +30,47 @@
       ]
     },
     {
+      "name": "agore-brand",
+      "type": "registry:file",
+      "title": "Agore brand and project directory",
+      "description": "Framework-neutral Agore SVG logos and stable project identity, documentation and source links.",
+      "files": [
+        {
+          "path": "public/symbol.svg",
+          "type": "registry:file",
+          "target": "assets/agore/symbol.svg"
+        },
+        {
+          "path": "public/app-icon.svg",
+          "type": "registry:file",
+          "target": "assets/agore/app-icon.svg"
+        },
+        {
+          "path": "registry/agore-projects.json",
+          "type": "registry:file",
+          "target": "src/data/agore-projects.json"
+        }
+      ]
+    },
+    {
+      "name": "xac-article-heroes",
+      "type": "registry:file",
+      "title": "XaC article hero artwork",
+      "description": "Original SVG hero artwork shared with the XaC Labs article and home pages.",
+      "files": [
+        {
+          "path": "registry/heroes/control-sprawling.svg",
+          "type": "registry:file",
+          "target": "src/assets/ai-eat-world.svg"
+        },
+        {
+          "path": "registry/heroes/developer-infrastructure.svg",
+          "type": "registry:file",
+          "target": "src/assets/developer-infrastructure.svg"
+        }
+      ]
+    },
+    {
       "name": "agore-header",
       "type": "registry:component",
       "title": "Agore header",

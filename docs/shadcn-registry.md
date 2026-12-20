@@ -10,6 +10,9 @@ no lockfile based verification.
 - `styles/agore-tokens.css` — hex tokens, typography, `.container-page`,
   `.sticky-nav`
 - `registry.json` — manifest pointing directly at those paths
+- `public/symbol.svg` and `public/app-icon.svg` — the official logo assets
+- `registry/agore-projects.json` — stable project identities and canonical links
+- `registry/heroes/*.svg` — original article hero artwork shared with XaC Labs
 
 ## Items
 
@@ -17,6 +20,8 @@ no lockfile based verification.
 | --- | --- |
 | `agore-tokens` | tokens and layout classes |
 | `agore-mark` | logo mark |
+| `agore-brand` | official SVG logos + stable project directory |
+| `xac-article-heroes` | original XaC Labs article hero SVG files |
 | `agore-header` | header + language switcher + theme toggle |
 | `agore-footer` | shared footer |
 | `agore-mermaid` | theme-aware Mermaid renderer (`securityLevel: 'strict'`) |

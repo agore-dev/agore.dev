@@ -1,0 +1,31 @@
+{
+  "name": "Agore",
+  "title": "Agore for Agentic Engineering",
+  "website": {
+    "en": "https://agore.dev/",
+    "zh": "https://agore.dev/zh"
+  },
+  "github": "https://github.com/agore-dev",
+  "projects": [
+    {
+      "id": "agore-skill",
+      "productTag": "SKILL",
+      "docs": {
+        "en": "https://skill.agore.dev/en",
+        "zh": "https://skill.agore.dev/zh"
+      },
+      "docsHost": "skill.agore.dev",
+      "github": "https://github.com/agore-dev/agore-skill"
+    },
+    {
+      "id": "agore-eval",
+      "productTag": "EVAL",
+      "docs": {
+        "en": "https://eval.agore.dev/en",
+        "zh": "https://eval.agore.dev/zh"
+      },
+      "docsHost": "eval.agore.dev",
+      "github": "https://github.com/agore-dev/agore-eval"
+    }
+  ]
+}

@@ -119,7 +119,7 @@ const registryFiles = existsSync(registryDir)
   ? readdirSync(registryDir).filter((name) => name.endsWith('.json'))
   : [];
 check(registryFiles.length > 0, 'out/r/*.json is missing; did shadcn build run?');
-for (const name of ['agore-tokens', 'agore-mark', 'agore-header', 'agore-footer', 'agore-mermaid', 'agore-live-terminal', 'agore-shell']) {
+for (const name of ['agore-tokens', 'agore-mark', 'agore-brand', 'xac-article-heroes', 'agore-header', 'agore-footer', 'agore-mermaid', 'agore-live-terminal', 'agore-shell']) {
   const file = path.join(registryDir, `${name}.json`);
   check(existsSync(file), `out/r/${name}.json is missing`);
   if (!existsSync(file)) continue;
