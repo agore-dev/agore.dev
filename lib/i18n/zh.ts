@@ -276,7 +276,7 @@ const zh: Widen<Dictionary> = {
       '根据主题使用对应的明暗 SVG，不要自行给资产改色。',
       '不旋转、重绘、描边或重新排列标记。',
     ],
-    graphicEyebrow: '05 / 图形语言',
+    graphicEyebrow: '04 / 图形语言',
     graphicTitle: '让连接清晰可见。',
     graphicDescription:
       '节点、细线与精密网格表达独立工具如何协作。装饰永远不能替代真实的工程证据。',
@@ -298,19 +298,19 @@ const zh: Widen<Dictionary> = {
     lockupLabel: 'Symbol + 文字 + 产品名 SVG',
     downloadSymbol: '下载 Symbol',
     downloadLockup: '下载锁定版',
-    colorEyebrow: '04 / 色彩系统',
+    colorEyebrow: '03 / 色彩系统',
     colorTitle: '一个底座，两种信号。',
     colorDescription:
       '薄荷绿表达构建与交付，雾紫标记评测与证据。墨色与纸白负责维持清晰、稳定的阅读秩序。',
     colorLabels: ['薄荷绿', '雾紫', '墨色', '纸白'],
-    typeEyebrow: '07 / 字体与构造',
+    typeEyebrow: '05 / 字体与构造',
     typeTitle: '编辑式清晰，工程级精确。',
     typeDescription:
       'Inter 用于产品名称与界面，Noto Serif 承担编辑标题，JetBrains Mono 让命令和元信息保持精确。',
     displaySample: 'Agore for Agentic Engineering',
     sansLabel: 'Inter / 产品与界面',
     monoLabel: 'JetBrains Mono / 代码与元信息',
-    registryEyebrow: '08 / Registry',
+    registryEyebrow: '06 / Registry',
     registryTitle: '从单一事实来源安装。',
     registryDescription:
       'Registry 发布与本页完全一致的 SVG 和稳定项目链接。消费方安装文件后，即可在离线环境中完成构建。',

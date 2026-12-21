@@ -1,13 +1,17 @@
+import { Download } from 'lucide-react';
+
 export function LogoGuides({
   clearSpaceLabel,
   minimumLabel,
   symbolMinimum,
   lockupMinimum,
+  downloadLabel,
 }: {
   clearSpaceLabel: string;
   minimumLabel: string;
   symbolMinimum: string;
   lockupMinimum: string;
+  downloadLabel: string;
 }) {
   return (
     <div className="border border-border bg-card">
@@ -30,6 +34,10 @@ export function LogoGuides({
           <p className="mt-1 font-mono text-[10px] text-foreground">{lockupMinimum}</p>
         </div>
       </div>
+      <a href="/brand/agore-symbol.svg" download className="inline-flex items-center gap-2 border-t border-border px-5 py-3 text-xs font-medium transition-colors hover:bg-muted">
+        <Download className="size-3.5" />
+        {downloadLabel}
+      </a>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight, Download, FileCode2 } from 'lucide-react';
+import { ArrowUpRight, FileCode2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { AgoreLogo } from '@/components/brand/logo';
 import { LogoGuides } from '@/components/brand/logo-guides';
 import { LockupGuides } from '@/components/brand/lockup-guides';
 import { GraphicLanguage } from '@/components/brand/graphic-language';
@@ -30,10 +29,6 @@ export default async function BrandPage({ params }: { params: PageParams }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const copy = getDictionaryFor(lang).brandPage;
-  const products = directory.projects.map((project) => ({
-    name: `${directory.name} ${project.productTag}`,
-    ...project,
-  }));
   const colors = [
     { name: copy.colorLabels[0], hex: '#68E0B4', text: '#111318' },
     { name: copy.colorLabels[1], hex: '#8A8FF0', text: '#111318' },
@@ -107,11 +102,12 @@ export default async function BrandPage({ params }: { params: PageParams }) {
                 minimumLabel={copy.minimumLabel}
                 symbolMinimum={copy.symbolMinimum}
                 lockupMinimum={copy.lockupMinimum}
+                downloadLabel={copy.downloadSymbol}
               />
               <div className="mt-6 space-y-6">
-                <LockupGuides title="AGORE" src="/brand/agore-lockup.svg" width={350} />
-                <LockupGuides title="AGORE | SKILL" src="/brand/agore-skill-lockup.svg" width={570} divider />
-                <LockupGuides title="AGORE | EVAL" src="/brand/agore-eval-lockup.svg" width={570} divider />
+                <LockupGuides title="AGORE" src="/brand/agore-lockup.svg" width={350} downloadHref="/brand/agore-lockup.svg" downloadLabel={copy.downloadLockup} />
+                <LockupGuides title="AGORE | SKILL" src="/brand/agore-skill-lockup.svg" width={570} divider downloadHref="/brand/agore-skill-lockup.svg" downloadLabel={copy.downloadLockup} />
+                <LockupGuides title="AGORE | EVAL" src="/brand/agore-eval-lockup.svg" width={570} divider downloadHref="/brand/agore-eval-lockup.svg" downloadLabel={copy.downloadLockup} />
               </div>
             </div>
             <div className="lg:col-span-4">
@@ -126,65 +122,6 @@ export default async function BrandPage({ params }: { params: PageParams }) {
               </ul>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="container-page py-16 md:py-24" aria-labelledby="brand-assets">
-        <p className="eyebrow">{copy.assetsEyebrow}</p>
-        <h2 id="brand-assets" className="h2-display mt-5">{copy.assetsTitle}</h2>
-        <p className="lede mt-5">{copy.assetsDescription}</p>
-
-        <div className="mt-12 space-y-6">
-          <article className="grid border border-border bg-[#f7f7f2] text-[#111318] lg:grid-cols-12">
-            <div className="flex flex-col justify-between border-b border-[#111318]/10 p-7 lg:col-span-4 lg:border-r lg:border-b-0">
-              <div>
-                <AgoreLogo href={null} />
-                <p className="mt-6 font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">{copy.symbolLabel}</p>
-                <img className="mx-auto mt-10 size-28" src={`/brand/${directory.symbol}`} alt="Agore symbol" />
-              </div>
-              <Button asChild variant="outline" size="sm" className="mt-10 w-fit rounded-full border-[#111318]/15 text-[#111318] hover:bg-[#111318]/5">
-                <a href={`/brand/${directory.symbol}`} download>
-                  <Download className="size-3.5" />
-                  {copy.downloadSymbol}
-                </a>
-              </Button>
-            </div>
-            <div className="flex flex-col justify-between p-7 lg:col-span-8">
-              <div>
-                <p className="font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">{copy.lockupLabel}</p>
-                <img className="mt-10 h-20 w-auto max-w-full sm:h-24" src={`/brand/${directory.lockup}`} alt="Agore lockup" />
-              </div>
-              <Button asChild variant="outline" size="sm" className="mt-10 w-fit rounded-full border-[#111318]/15 text-[#111318] hover:bg-[#111318]/5">
-                <a href={`/brand/${directory.lockup}`} download>
-                  <Download className="size-3.5" />
-                  {copy.downloadLockup}
-                </a>
-              </Button>
-            </div>
-          </article>
-
-          {products.map((product) => (
-            <article key={product.id} className="border border-border bg-card">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
-                <AgoreLogo href={null} brandProduct={product.productTag} brandProductClassName={product.productTag === 'EVAL' ? 'text-brand-periwinkle' : 'text-brand-mint'} />
-                <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground">SVG / ORIGINAL</span>
-              </div>
-              <div className="flex flex-col justify-between bg-[#f7f7f2] p-7 text-[#111318]">
-                <div>
-                  <p className="font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">{copy.lockupLabel}</p>
-                  <div className="mt-10 overflow-x-auto">
-                    <img className="h-20 w-auto max-w-full sm:h-24" src={`/brand/${product.lockup}`} alt={`${product.name} lockup`} />
-                  </div>
-                </div>
-                <Button asChild variant="outline" size="sm" className="mt-10 w-fit rounded-full border-[#111318]/15 text-[#111318] hover:bg-[#111318]/5">
-                  <a href={`/brand/${product.lockup}`} download>
-                    <Download className="size-3.5" />
-                    {copy.downloadLockup}
-                  </a>
-                </Button>
-              </div>
-            </article>
-          ))}
         </div>
       </section>
 
@@ -227,27 +164,6 @@ export default async function BrandPage({ params }: { params: PageParams }) {
           <div className="mt-12">
             <GraphicLanguage items={copy.graphicItems} />
           </div>
-        </div>
-      </section>
-
-      <section className="container-page py-16 md:py-24" aria-labelledby="brand-practice">
-        <p className="eyebrow">{copy.practiceEyebrow}</p>
-        <h2 id="brand-practice" className="h2-display mt-5 max-w-4xl">{copy.practiceTitle}</h2>
-        <p className="lede mt-5">{copy.practiceDescription}</p>
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          {products.map((product) => (
-            <article key={product.id} className="border border-border bg-card p-7">
-              <AgoreLogo href={null} brandProduct={product.productTag} brandProductClassName={product.productTag === 'EVAL' ? 'text-brand-periwinkle' : 'text-brand-mint'} />
-              <h3 className="mt-8 text-2xl font-semibold tracking-[-0.025em]">{product.slogan[lang]}</h3>
-              <p className="mt-3 font-mono text-[10px] tracking-[0.08em] text-muted-foreground">{product.docsHost}</p>
-              <Button asChild variant="outline" size="sm" className="mt-7 rounded-full">
-                <a href={product.docs[lang]}>
-                  {copy.practiceCta}
-                  <ArrowUpRight className="size-3.5" />
-                </a>
-              </Button>
-            </article>
-          ))}
         </div>
       </section>
 

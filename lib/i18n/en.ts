@@ -291,7 +291,7 @@ const en = {
       'Use light and dark SVG variants instead of recoloring the asset.',
       'Do not rotate, redraw, outline or rearrange the mark.',
     ],
-    graphicEyebrow: '05 / Graphic language',
+    graphicEyebrow: '04 / Graphic language',
     graphicTitle: 'Connections made visible.',
     graphicDescription:
       'Nodes, fine lines and measured grids express how independent tools work together. Decoration never substitutes for engineering evidence.',
@@ -313,19 +313,19 @@ const en = {
     lockupLabel: 'Symbol + text + project SVG',
     downloadSymbol: 'Download symbol',
     downloadLockup: 'Download lockup',
-    colorEyebrow: '04 / Color system',
+    colorEyebrow: '03 / Color system',
     colorTitle: 'One foundation, two signals.',
     colorDescription:
       'Mint expresses construction and delivery. Periwinkle marks evaluation and evidence. Ink and paper keep the system readable.',
     colorLabels: ['Mint', 'Periwinkle', 'Ink', 'Paper'],
-    typeEyebrow: '07 / Typography & construction',
+    typeEyebrow: '05 / Typography & construction',
     typeTitle: 'Editorial clarity, engineering precision.',
     typeDescription:
       'Inter carries product names and interfaces. Noto Serif supports editorial headlines. JetBrains Mono keeps commands and metadata exact.',
     displaySample: 'Agore for Agentic Engineering',
     sansLabel: 'Inter / Product & interface',
     monoLabel: 'JetBrains Mono / Code & metadata',
-    registryEyebrow: '08 / Registry',
+    registryEyebrow: '06 / Registry',
     registryTitle: 'Install the source of truth.',
     registryDescription:
       'The registry publishes the same SVG assets and stable project links used by this page. Consumers install the files and keep their builds offline.',

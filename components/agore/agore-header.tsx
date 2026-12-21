@@ -49,7 +49,7 @@ export function AgoreHeader({
       brandName={brandName.toUpperCase()}
       brandProduct={product?.label}
       brandProductClassName={product?.className}
-      markClassName="size-7"
+      markClassName="size-8"
     />
   );
 

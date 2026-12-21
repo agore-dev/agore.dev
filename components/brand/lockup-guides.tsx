@@ -1,13 +1,19 @@
+import { Download } from 'lucide-react';
+
 export function LockupGuides({
   title,
   src,
   width,
   divider = false,
+  downloadHref,
+  downloadLabel,
 }: {
   title: string;
   src: string;
   width: number;
   divider?: boolean;
+  downloadHref?: string;
+  downloadLabel?: string;
 }) {
   const clearX = (25 / width) * 100;
   const dividerX = (350 / width) * 100;
@@ -55,6 +61,12 @@ export function LockupGuides({
       <figcaption className="border-t border-border px-5 py-3 font-mono text-[9px] tracking-[0.08em] text-muted-foreground">
         CLEAR SPACE 25 · BASELINE 92.5 · CENTER 75 · CAP HEIGHT 59
       </figcaption>
+      {downloadHref && downloadLabel ? (
+        <a href={downloadHref} download className="inline-flex items-center gap-2 border-t border-border px-5 py-3 text-xs font-medium transition-colors hover:bg-muted">
+          <Download className="size-3.5" />
+          {downloadLabel}
+        </a>
+      ) : null}
     </figure>
   );
 }

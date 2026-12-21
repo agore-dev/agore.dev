@@ -21,14 +21,14 @@ export function AgoreLogo({
   wordClassName?: string;
   href?: string | null;
 }) {
-  const heightClass = markClassName?.startsWith('size-') ? markClassName.replace('size-', 'h-') : (markClassName ?? 'h-8');
+  const height = markClassName?.startsWith('size-') ? `${Number(markClassName.slice(5)) * 0.25}rem` : '2rem';
   const product = brandProduct?.toLowerCase();
   const suffix = product ? `-${product}` : '';
   const alt = `${brandName}${brandProduct ? ` ${brandProduct}` : ''}`;
   const inner = (
-    <span className={cn('inline-flex items-center', className)}>
-      <img className={cn('block w-auto dark:hidden', heightClass)} src={`/brand/agore${suffix}-lockup.svg`} alt={alt} />
-      <img className={cn('hidden w-auto dark:block', heightClass)} src={`/brand/agore${suffix}-lockup-dark.svg`} alt={alt} />
+    <span className={cn('inline-flex items-center leading-none', className)}>
+      <img className="block w-auto dark:hidden" style={{ height }} src={`/brand/agore${suffix}-lockup.svg`} alt={alt} />
+      <img className="hidden w-auto dark:block" style={{ height }} src={`/brand/agore${suffix}-lockup-dark.svg`} alt={alt} />
     </span>
   );
 
