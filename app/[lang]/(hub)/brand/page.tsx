@@ -27,19 +27,10 @@ export default async function BrandPage({ params }: { params: PageParams }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const copy = getDictionaryFor(lang).brandPage;
-  const brands = [
-    {
-      name: directory.name,
-      productTag: '',
-      symbol: directory.symbol,
-      lockup: directory.lockup,
-      accent: '#68E0B4',
-    },
-    ...directory.projects.map((project) => ({
-      name: `${directory.name} ${project.productTag}`,
-      ...project,
-    })),
-  ];
+  const products = directory.projects.map((project) => ({
+    name: `${directory.name} ${project.productTag}`,
+    ...project,
+  }));
   const colors = [
     { name: copy.colorLabels[0], hex: '#68E0B4', text: '#111318' },
     { name: copy.colorLabels[1], hex: '#8A8FF0', text: '#111318' },
@@ -88,39 +79,53 @@ export default async function BrandPage({ params }: { params: PageParams }) {
         <p className="lede mt-5">{copy.assetsDescription}</p>
 
         <div className="mt-12 space-y-6">
-          {brands.map((brand) => (
-            <article key={brand.name} className="border border-border bg-card">
+          <article className="grid border border-border bg-[#f7f7f2] text-[#111318] lg:grid-cols-12">
+            <div className="flex flex-col justify-between border-b border-[#111318]/10 p-7 lg:col-span-4 lg:border-r lg:border-b-0">
+              <div>
+                <AgoreLogo href={null} />
+                <p className="mt-6 font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">{copy.symbolLabel}</p>
+                <img className="mx-auto mt-10 size-28" src={`/brand/${directory.symbol}`} alt="Agore symbol" />
+              </div>
+              <Button asChild variant="outline" size="sm" className="mt-10 w-fit rounded-full border-[#111318]/15 text-[#111318] hover:bg-[#111318]/5">
+                <a href={`/brand/${directory.symbol}`} download>
+                  <Download className="size-3.5" />
+                  {copy.downloadSymbol}
+                </a>
+              </Button>
+            </div>
+            <div className="flex flex-col justify-between p-7 lg:col-span-8">
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">{copy.lockupLabel}</p>
+                <img className="mt-10 h-20 w-auto max-w-full sm:h-24" src={`/brand/${directory.lockup}`} alt="Agore lockup" />
+              </div>
+              <Button asChild variant="outline" size="sm" className="mt-10 w-fit rounded-full border-[#111318]/15 text-[#111318] hover:bg-[#111318]/5">
+                <a href={`/brand/${directory.lockup}`} download>
+                  <Download className="size-3.5" />
+                  {copy.downloadLockup}
+                </a>
+              </Button>
+            </div>
+          </article>
+
+          {products.map((product) => (
+            <article key={product.id} className="border border-border bg-card">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
-                <AgoreLogo href={null} brandProduct={brand.productTag || undefined} brandProductClassName={brand.productTag === 'EVAL' ? 'text-brand-periwinkle' : 'text-brand-mint'} />
+                <AgoreLogo href={null} brandProduct={product.productTag} brandProductClassName={product.productTag === 'EVAL' ? 'text-brand-periwinkle' : 'text-brand-mint'} />
                 <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground">SVG / ORIGINAL</span>
               </div>
-              <div className="grid lg:grid-cols-12">
-                <div className="flex flex-col justify-between border-b border-border bg-[#f7f7f2] p-7 text-[#111318] lg:col-span-3 lg:border-r lg:border-b-0">
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">{copy.symbolLabel}</p>
-                    <img className="mx-auto mt-10 size-24" src={`/brand/${brand.symbol}`} alt={`${brand.name} symbol`} />
+              <div className="flex flex-col justify-between bg-[#f7f7f2] p-7 text-[#111318]">
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">{copy.lockupLabel}</p>
+                  <div className="mt-10 overflow-x-auto">
+                    <img className="h-20 w-auto max-w-full sm:h-24" src={`/brand/${product.lockup}`} alt={`${product.name} lockup`} />
                   </div>
-                  <Button asChild variant="outline" size="sm" className="mt-10 w-fit rounded-full border-[#111318]/15 text-[#111318] hover:bg-[#111318]/5">
-                    <a href={`/brand/${brand.symbol}`} download>
-                      <Download className="size-3.5" />
-                      {copy.downloadSymbol}
-                    </a>
-                  </Button>
                 </div>
-                <div className="flex flex-col justify-between bg-[#f7f7f2] p-7 text-[#111318] lg:col-span-9">
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">{copy.lockupLabel}</p>
-                    <div className="mt-10 overflow-x-auto">
-                      <img className="h-auto w-full min-w-[18rem] max-w-[30rem]" src={`/brand/${brand.lockup}`} alt={`${brand.name} lockup`} />
-                    </div>
-                  </div>
-                  <Button asChild variant="outline" size="sm" className="mt-10 w-fit rounded-full border-[#111318]/15 text-[#111318] hover:bg-[#111318]/5">
-                    <a href={`/brand/${brand.lockup}`} download>
-                      <Download className="size-3.5" />
-                      {copy.downloadLockup}
-                    </a>
-                  </Button>
-                </div>
+                <Button asChild variant="outline" size="sm" className="mt-10 w-fit rounded-full border-[#111318]/15 text-[#111318] hover:bg-[#111318]/5">
+                  <a href={`/brand/${product.lockup}`} download>
+                    <Download className="size-3.5" />
+                    {copy.downloadLockup}
+                  </a>
+                </Button>
               </div>
             </article>
           ))}

@@ -1,3 +1,5 @@
+import brandDirectory from '@/registry/agore-projects.json';
+
 interface FaqItem {
   question: string;
   answer: string;
@@ -59,8 +61,7 @@ const en = {
       titleAccent: 'Agent engineering.',
       titleAfter: '',
       titleBreakAfterAccent: false,
-      description:
-        'Small, standalone CLIs built to keep Agent engineering clear and reproducible. Adopt any single tool without lock-in, or combine them across your workflow.',
+      description: `${brandDirectory.description.en} Adopt any single tool without lock-in, or combine them across your workflow.`,
       explore: 'Explore projects',
       github: 'GitHub',
       chips: ['Single binaries', 'Zero lock-in', 'Apache-2.0'],
@@ -267,8 +268,8 @@ const en = {
     assetsEyebrow: '01 / Asset library',
     assetsTitle: 'Symbols and lockups.',
     assetsDescription:
-      'Each product has a standalone Symbol SVG and a complete Symbol + Agore + product lockup. Download the original files instead of recreating them.',
-    symbolLabel: 'Symbol SVG',
+      'Every project shares one Symbol SVG. Product identities are expressed through complete Symbol + Agore + product lockups. Download the original files instead of recreating them.',
+    symbolLabel: 'Shared symbol SVG',
     lockupLabel: 'Symbol + text + project SVG',
     downloadSymbol: 'Download symbol',
     downloadLockup: 'Download lockup',

@@ -6,56 +6,56 @@ const output = path.resolve('public/brand');
 mkdirSync(output, { recursive: true });
 
 const mark = (accent) => `
-  <path d="M22 74 L48 22" fill="none" stroke="#68E0B4" stroke-width="15" stroke-linecap="round"/>
-  <path d="M56 43 L79 75" fill="none" stroke="#8A8FF0" stroke-width="15" stroke-linecap="round"/>
-  <circle cx="49" cy="76" r="7.5" fill="currentColor"/>
-  <circle cx="22" cy="74" r="2.8" fill="${accent}"/>`;
+    <path d="M22 74 L48 22" fill="none" stroke="#68E0B4" stroke-width="15" stroke-linecap="round"/>
+    <path d="M56 43 L79 75" fill="none" stroke="#8A8FF0" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="49" cy="76" r="7.5" fill="currentColor"/>
+    <circle cx="22" cy="74" r="2.8" fill="${accent}"/>`;
 
-const document = (title, description, content, width = 100, height = 100) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
+const document = (title, description, content, width = 150, height = 150) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
 <title id="title">${title}</title>
-<desc id="desc">${description}</desc>${content}
+<desc id="desc">${description}. All elements use the same canvas with 25% clear space.</desc>
+${content}
 </svg>
 `;
 
-function symbol(name, accent) {
-  return document(
-    `${name} symbol`,
-    'The official Agore connected A mark with the product accent.',
-    mark(accent),
-  );
-}
-
 function lockup(name, productTag, accent) {
   const product = productTag
-    ? `<path d="M226 34V66" stroke="currentColor" stroke-opacity=".24"/>
-  <text x="248" y="61" fill="${accent}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="650" letter-spacing="2.5">${productTag}</text>`
+    ? `<path d="M251 59V91" stroke="currentColor" stroke-opacity=".24"/>
+  <text x="273" y="86" fill="${accent}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="650" letter-spacing="2.5">${productTag}</text>`
     : '';
-  const content = `${mark(accent)}
-  <text x="118" y="65" fill="currentColor" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="-1.8">Agore</text>
+  const content = `  <g transform="translate(25 25)">${mark(accent)}
+  </g>
+  <text x="143" y="90" fill="currentColor" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="-1.8">Agore</text>
   ${product}`;
   return document(
     `${name} lockup`,
-    `The official ${name} symbol and text lockup.`,
+    `The official ${name} symbol and text lockup`,
     content,
-    productTag ? 380 : 250,
+    productTag ? 430 : 300,
   );
 }
 
+writeFileSync(
+  path.join(output, 'agore-symbol.svg'),
+  document('Agore symbol', 'The shared Agore symbol used by every project', `  <g transform="translate(25 25)">${mark('#68E0B4')}
+  </g>`),
+);
+
 const brands = [
-  { name: 'Agore', slug: 'agore', accent: '#68E0B4' },
+  { name: 'Agore', slug: 'agore', productTag: '', accent: '#68E0B4' },
   ...directory.projects.map((project) => ({
     name: `Agore ${project.productTag}`,
     slug: `agore-${project.productTag.toLowerCase()}`,
+    productTag: project.productTag,
     accent: project.accent,
   })),
 ];
 
 for (const brand of brands) {
-  writeFileSync(path.join(output, `${brand.slug}-symbol.svg`), symbol(brand.name, brand.accent));
   writeFileSync(
     path.join(output, `${brand.slug}-lockup.svg`),
-    lockup(brand.name, brand.slug === 'agore' ? '' : brand.name.split(' ')[1], brand.accent),
+    lockup(brand.name, brand.productTag, brand.accent),
   );
 }
 
-console.log(`[brand] wrote ${brands.length * 2} SVG assets to public/brand`);
+console.log(`[brand] wrote ${brands.length + 1} SVG assets to public/brand`);

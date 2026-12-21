@@ -13,7 +13,9 @@ no lockfile based verification.
 - `public/symbol.svg` and `public/app-icon.svg` — the official logo assets
 - `registry/agore-projects.json` — stable project identities and canonical links
 - `public/brand/*.svg` — generated brand symbols and product lockups
-- `scripts/generate-brand-assets.mjs` — single generator for all brand SVG variants
+- `scripts/generate-brand-assets.mjs` — single generator for the shared symbol and product lockups
+
+All brand assets use a 150-unit-high canvas with 25 units of clear space. Every project references the same `agore-symbol.svg`; only the lockups differ.
 
 ## Items
 

@@ -3,6 +3,10 @@
   "title": "Agore for Agentic Engineering",
   "symbol": "agore-symbol.svg",
   "lockup": "agore-lockup.svg",
+  "description": {
+    "en": "Small, standalone CLIs built to keep Agent engineering clear and reproducible.",
+    "zh": "小而独立的开源命令行工具，让 Agent 的构建、验证与交付清晰可复现。"
+  },
   "website": {
     "en": "https://agore.dev/",
     "zh": "https://agore.dev/zh"
@@ -13,7 +17,7 @@
       "id": "agore-skill",
       "productTag": "SKILL",
       "accent": "#68E0B4",
-      "symbol": "agore-skill-symbol.svg",
+      "symbol": "agore-symbol.svg",
       "lockup": "agore-skill-lockup.svg",
       "docs": {
         "en": "https://skill.agore.dev/en",
@@ -26,7 +30,7 @@
       "id": "agore-eval",
       "productTag": "EVAL",
       "accent": "#8A8FF0",
-      "symbol": "agore-eval-symbol.svg",
+      "symbol": "agore-symbol.svg",
       "lockup": "agore-eval-lockup.svg",
       "docs": {
         "en": "https://eval.agore.dev/en",

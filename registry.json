@@ -46,19 +46,9 @@
           "target": "assets/agore/lockup.svg"
         },
         {
-          "path": "public/brand/agore-skill-symbol.svg",
-          "type": "registry:file",
-          "target": "assets/agore/skill-symbol.svg"
-        },
-        {
           "path": "public/brand/agore-skill-lockup.svg",
           "type": "registry:file",
           "target": "assets/agore/skill-lockup.svg"
-        },
-        {
-          "path": "public/brand/agore-eval-symbol.svg",
-          "type": "registry:file",
-          "target": "assets/agore/eval-symbol.svg"
         },
         {
           "path": "public/brand/agore-eval-lockup.svg",

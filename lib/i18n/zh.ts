@@ -1,3 +1,4 @@
+import brandDirectory from '@/registry/agore-projects.json';
 import type { Widen } from './config';
 import type { Dictionary } from './en';
 
@@ -56,8 +57,7 @@ const zh: Widen<Dictionary> = {
       titleAccent: 'Agent 工程',
       titleAfter: ' 的开源工具。',
       titleBreakAfterAccent: true,
-      description:
-        '小而独立的开源命令行工具，让 Agent 的构建、验证与交付清晰可复现。按需选用单个工具，或自由组合进你的工作流。',
+      description: `${brandDirectory.description.zh}按需选用单个工具，或自由组合进你的工作流。`,
       explore: '查看项目',
       github: 'GitHub',
       chips: ['单文件二进制', '无框架绑定', 'Apache-2.0'],
@@ -253,8 +253,8 @@ const zh: Widen<Dictionary> = {
     assetsEyebrow: '01 / 资产库',
     assetsTitle: 'Symbol 与产品锁定版。',
     assetsDescription:
-      '每个产品都有独立的 Symbol SVG，以及完整的 Symbol + Agore + 产品名锁定版。请直接下载原始文件，不要重新绘制。',
-    symbolLabel: 'Symbol SVG',
+      '所有项目共享同一份 Symbol SVG，产品识别通过完整的 Symbol + Agore + 产品名锁定版表达。请直接下载原始文件，不要重新绘制。',
+    symbolLabel: '共享 Symbol SVG',
     lockupLabel: 'Symbol + 文字 + 产品名 SVG',
     downloadSymbol: '下载 Symbol',
     downloadLockup: '下载锁定版',
