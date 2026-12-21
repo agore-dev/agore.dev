@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const locale of locales) {
     push('/', locale, { changeFrequency: 'weekly', priority: 1 });
     push('/principles', locale, { priority: 0.9 });
+    push('/brand', locale, { priority: 0.8 });
     push('/blog', locale, { priority: 0.8 });
 
     for (const post of getPosts(locale)) {

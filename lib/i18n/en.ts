@@ -12,6 +12,7 @@ const en = {
   },
   nav: {
     principles: 'Principles',
+    brand: 'Brand',
     blog: 'Blog',
     viewProjects: 'Projects',
     exploreProjects: 'Explore projects',
@@ -252,6 +253,44 @@ const en = {
     notesLabel: 'agore / blog',
     rssTitle: 'Agore Blog',
     rssDescription: 'Design notes, release updates, and essays from Agore.',
+  },
+  brandPage: {
+    metaTitle: 'Agore Brand System',
+    metaDescription:
+      'Official Agore symbols, product lockups, colors, typography and shadcn registry assets for Agore, SKILL and EVAL.',
+    eyebrow: 'Agore / Brand system',
+    titleBefore: 'One mark. ',
+    titleAccent: 'Clear product boundaries.',
+    description:
+      'A shared symbol connects every Agore tool. Product tags and accents create clear identities without redrawing the mark.',
+    heroNote: 'Open assets. Consistent by design.',
+    assetsEyebrow: '01 / Asset library',
+    assetsTitle: 'Symbols and lockups.',
+    assetsDescription:
+      'Each product has a standalone Symbol SVG and a complete Symbol + Agore + product lockup. Download the original files instead of recreating them.',
+    symbolLabel: 'Symbol SVG',
+    lockupLabel: 'Symbol + text + project SVG',
+    downloadSymbol: 'Download symbol',
+    downloadLockup: 'Download lockup',
+    colorEyebrow: '02 / Color system',
+    colorTitle: 'One foundation, two signals.',
+    colorDescription:
+      'Mint expresses construction and delivery. Periwinkle marks evaluation and evidence. Ink and paper keep the system readable.',
+    colorLabels: ['Mint', 'Periwinkle', 'Ink', 'Paper'],
+    typeEyebrow: '03 / Typography & construction',
+    typeTitle: 'Editorial clarity, engineering precision.',
+    typeDescription:
+      'Inter carries product names and interfaces. Noto Serif supports editorial headlines. JetBrains Mono keeps commands and metadata exact.',
+    displaySample: 'Agore for Agentic Engineering',
+    sansLabel: 'Inter / Product & interface',
+    monoLabel: 'JetBrains Mono / Code & metadata',
+    registryEyebrow: '04 / Registry',
+    registryTitle: 'Install the source of truth.',
+    registryDescription:
+      'The registry publishes the same SVG assets and stable project links used by this page. Consumers install the files and keep their builds offline.',
+    registryCommand: 'pnpm dlx shadcn@latest add @agore/agore-brand --overwrite',
+    registryNote: 'Symbols, lockups and project directory · framework-neutral',
+    registryCta: 'Registry documentation',
   },
   notFound: {
     eyebrow: '404',

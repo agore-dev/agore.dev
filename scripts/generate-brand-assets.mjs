@@ -1,0 +1,61 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+
+const directory = JSON.parse(readFileSync(path.resolve('registry/agore-projects.json'), 'utf8'));
+const output = path.resolve('public/brand');
+mkdirSync(output, { recursive: true });
+
+const mark = (accent) => `
+  <path d="M22 74 L48 22" fill="none" stroke="#68E0B4" stroke-width="15" stroke-linecap="round"/>
+  <path d="M56 43 L79 75" fill="none" stroke="#8A8FF0" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="49" cy="76" r="7.5" fill="currentColor"/>
+  <circle cx="22" cy="74" r="2.8" fill="${accent}"/>`;
+
+const document = (title, description, content, width = 100, height = 100) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
+<title id="title">${title}</title>
+<desc id="desc">${description}</desc>${content}
+</svg>
+`;
+
+function symbol(name, accent) {
+  return document(
+    `${name} symbol`,
+    'The official Agore connected A mark with the product accent.',
+    mark(accent),
+  );
+}
+
+function lockup(name, productTag, accent) {
+  const product = productTag
+    ? `<path d="M226 34V66" stroke="currentColor" stroke-opacity=".24"/>
+  <text x="248" y="61" fill="${accent}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="650" letter-spacing="2.5">${productTag}</text>`
+    : '';
+  const content = `${mark(accent)}
+  <text x="118" y="65" fill="currentColor" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="-1.8">Agore</text>
+  ${product}`;
+  return document(
+    `${name} lockup`,
+    `The official ${name} symbol and text lockup.`,
+    content,
+    productTag ? 380 : 250,
+  );
+}
+
+const brands = [
+  { name: 'Agore', slug: 'agore', accent: '#68E0B4' },
+  ...directory.projects.map((project) => ({
+    name: `Agore ${project.productTag}`,
+    slug: `agore-${project.productTag.toLowerCase()}`,
+    accent: project.accent,
+  })),
+];
+
+for (const brand of brands) {
+  writeFileSync(path.join(output, `${brand.slug}-symbol.svg`), symbol(brand.name, brand.accent));
+  writeFileSync(
+    path.join(output, `${brand.slug}-lockup.svg`),
+    lockup(brand.name, brand.slug === 'agore' ? '' : brand.name.split(' ')[1], brand.accent),
+  );
+}
+
+console.log(`[brand] wrote ${brands.length * 2} SVG assets to public/brand`);

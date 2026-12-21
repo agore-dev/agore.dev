@@ -1,6 +1,8 @@
 {
   "name": "Agore",
   "title": "Agore for Agentic Engineering",
+  "symbol": "agore-symbol.svg",
+  "lockup": "agore-lockup.svg",
   "website": {
     "en": "https://agore.dev/",
     "zh": "https://agore.dev/zh"
@@ -10,6 +12,9 @@
     {
       "id": "agore-skill",
       "productTag": "SKILL",
+      "accent": "#68E0B4",
+      "symbol": "agore-skill-symbol.svg",
+      "lockup": "agore-skill-lockup.svg",
       "docs": {
         "en": "https://skill.agore.dev/en",
         "zh": "https://skill.agore.dev/zh"
@@ -20,6 +25,9 @@
     {
       "id": "agore-eval",
       "productTag": "EVAL",
+      "accent": "#8A8FF0",
+      "symbol": "agore-eval-symbol.svg",
+      "lockup": "agore-eval-lockup.svg",
       "docs": {
         "en": "https://eval.agore.dev/en",
         "zh": "https://eval.agore.dev/zh"

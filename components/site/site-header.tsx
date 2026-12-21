@@ -23,6 +23,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
 
   const navItems = [
     { label: dict.nav.principles, href: localePath(locale, '/principles') },
+    { label: dict.nav.brand, href: localePath(locale, '/brand') },
     { label: dict.nav.blog, href: localePath(locale, '/blog') },
   ].map((item) => {
     const target = stripLocale(item.href);
@@ -88,6 +89,9 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
             </Link>
             <Link href={localePath(locale, '/principles')} className="hover:text-foreground">
               {dict.nav.principles}
+            </Link>
+            <Link href={localePath(locale, '/brand')} className="hover:text-foreground">
+              {dict.nav.brand}
             </Link>
             <Link href={localePath(locale, '/blog')} className="hover:text-foreground">
               {dict.nav.blog}

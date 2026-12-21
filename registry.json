@@ -36,9 +36,34 @@
       "description": "Framework-neutral Agore SVG logos and stable project identity, documentation and source links.",
       "files": [
         {
-          "path": "public/symbol.svg",
+          "path": "public/brand/agore-symbol.svg",
           "type": "registry:file",
           "target": "assets/agore/symbol.svg"
+        },
+        {
+          "path": "public/brand/agore-lockup.svg",
+          "type": "registry:file",
+          "target": "assets/agore/lockup.svg"
+        },
+        {
+          "path": "public/brand/agore-skill-symbol.svg",
+          "type": "registry:file",
+          "target": "assets/agore/skill-symbol.svg"
+        },
+        {
+          "path": "public/brand/agore-skill-lockup.svg",
+          "type": "registry:file",
+          "target": "assets/agore/skill-lockup.svg"
+        },
+        {
+          "path": "public/brand/agore-eval-symbol.svg",
+          "type": "registry:file",
+          "target": "assets/agore/eval-symbol.svg"
+        },
+        {
+          "path": "public/brand/agore-eval-lockup.svg",
+          "type": "registry:file",
+          "target": "assets/agore/eval-lockup.svg"
         },
         {
           "path": "public/app-icon.svg",
@@ -49,24 +74,6 @@
           "path": "registry/agore-projects.json",
           "type": "registry:file",
           "target": "src/data/agore-projects.json"
-        }
-      ]
-    },
-    {
-      "name": "xac-article-heroes",
-      "type": "registry:file",
-      "title": "XaC article hero artwork",
-      "description": "Original SVG hero artwork shared with the XaC Labs article and home pages.",
-      "files": [
-        {
-          "path": "registry/heroes/control-sprawling.svg",
-          "type": "registry:file",
-          "target": "src/assets/ai-eat-world.svg"
-        },
-        {
-          "path": "registry/heroes/developer-infrastructure.svg",
-          "type": "registry:file",
-          "target": "src/assets/developer-infrastructure.svg"
         }
       ]
     },

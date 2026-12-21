@@ -23,6 +23,7 @@ export function hubFooterProps(dict: Dictionary, locale: Locale): AgoreFooterPro
       title: dict.footer.ecosystem,
       links: [
         { label: dict.footer.principles, href: localePath(locale, '/principles') },
+        { label: dict.nav.brand, href: localePath(locale, '/brand') },
         { label: dict.footer.faq, href: `${localePath(locale)}#faq` },
         {
           label: dict.footer.license,
