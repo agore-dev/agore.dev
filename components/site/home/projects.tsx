@@ -47,12 +47,12 @@ export async function Projects() {
           return (
             <BlurFade key={project.name} delay={0.04 + index * 0.06}>
               <article className="group overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-foreground/15">
-                <div className="flex flex-col items-center justify-center gap-4 border-b border-border px-6 py-6 text-center">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-6 py-6">
                   <AgoreLogo
                     href={null}
                     brandProduct={project.productTag}
                     brandProductClassName={accent.text}
-                    markClassName="size-12"
+                    markClassName="size-6"
                   />
                   <span className="rounded-full border border-border bg-muted/50 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                     {project.license}

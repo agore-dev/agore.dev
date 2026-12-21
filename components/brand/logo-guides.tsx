@@ -18,12 +18,10 @@ export function LogoGuides({
       <div className="border-b border-border bg-[#f7f7f2] p-6 sm:p-10">
         <div className="relative mx-auto aspect-square max-w-[34rem] text-[#111318]">
           <img className="block h-full w-full" src="/brand/agore-symbol.svg" alt="Agore symbol construction" />
-          <span className="pointer-events-none absolute inset-[16.6667%] border border-dashed border-[#8A8FF0]/65" aria-hidden="true" />
           <span className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-[#111318]/15" aria-hidden="true" />
           <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-[#111318]/15" aria-hidden="true" />
-          <span className="absolute top-[2%] left-[2%] font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">25</span>
-          <span className="absolute top-[2%] right-[2%] font-mono text-[10px] tracking-[0.12em] text-[#111318]/55">150</span>
-          <span className="absolute right-[18%] bottom-[18%] font-mono text-[10px] tracking-[0.12em] text-[#111318]/45">100</span>
+          <span className="absolute top-[2%] left-[2%] font-mono text-[10px] tracking-[0.12em] text-[#111318]/45">CONTENT</span>
+          <span className="absolute right-[2%] bottom-[2%] font-mono text-[10px] tracking-[0.12em] text-[#111318]/45">CENTER</span>
         </div>
       </div>
       <div className="grid gap-4 p-5 sm:grid-cols-3 sm:p-6">

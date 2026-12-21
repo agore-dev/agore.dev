@@ -105,9 +105,9 @@ export default async function BrandPage({ params }: { params: PageParams }) {
                 downloadLabel={copy.downloadSymbol}
               />
               <div className="mt-6 space-y-6">
-                <LockupGuides title="AGORE" src="/brand/agore-lockup.svg" width={350} downloadHref="/brand/agore-lockup.svg" downloadLabel={copy.downloadLockup} />
-                <LockupGuides title="AGORE | SKILL" src="/brand/agore-skill-lockup.svg" width={570} divider downloadHref="/brand/agore-skill-lockup.svg" downloadLabel={copy.downloadLockup} />
-                <LockupGuides title="AGORE | EVAL" src="/brand/agore-eval-lockup.svg" width={570} divider downloadHref="/brand/agore-eval-lockup.svg" downloadLabel={copy.downloadLockup} />
+                <LockupGuides title="AGORE" src="/brand/agore-lockup.svg" width={273.8156} downloadHref="/brand/agore-lockup.svg" downloadLabel={copy.downloadLockup} />
+                <LockupGuides title="AGORE | SKILL" src="/brand/agore-skill-lockup.svg" width={489.175} divider downloadHref="/brand/agore-skill-lockup.svg" downloadLabel={copy.downloadLockup} />
+                <LockupGuides title="AGORE | EVAL" src="/brand/agore-eval-lockup.svg" width={489.175} divider downloadHref="/brand/agore-eval-lockup.svg" downloadLabel={copy.downloadLockup} />
               </div>
             </div>
             <div className="lg:col-span-4">

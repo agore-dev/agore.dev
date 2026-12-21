@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44.2 45 59.8 61.5" role="img" aria-labelledby="title desc">
 <title id="title">Agore symbol</title>
-<desc id="desc">The shared Agore symbol used by every project. All elements use the same canvas with 25% clear space.</desc>
+<desc id="desc">The shared Agore symbol used by every project. Content is tightly cropped without built-in padding.</desc>
   <g transform="translate(25 23)">
     <path d="M22 74 L48 22" fill="none" stroke="#68E0B4" stroke-width="15" stroke-linecap="round"/>
     <path d="M56 43 L79 75" fill="none" stroke="#8A8FF0" stroke-width="15" stroke-linecap="round"/>

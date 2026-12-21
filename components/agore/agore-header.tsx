@@ -46,10 +46,10 @@ export function AgoreHeader({
   const brand = (
     <AgoreLogo
       href={null}
-      brandName={brandName.toUpperCase()}
+      brandName={brandName}
       brandProduct={product?.label}
       brandProductClassName={product?.className}
-      markClassName="size-12"
+      markClassName="size-6"
     />
   );
 

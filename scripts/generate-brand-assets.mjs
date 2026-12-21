@@ -11,9 +11,9 @@ const mark = (accent, ink) => `
     <circle cx="49" cy="76" r="7.5" fill="${ink}"/>
     <circle cx="22" cy="74" r="2.8" fill="${accent}"/>`;
 
-const document = (title, description, content, width = 150, height = 150) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
+const document = (title, description, content, viewBox) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-labelledby="title desc">
 <title id="title">${title}</title>
-<desc id="desc">${description}. All elements use the same canvas with 25% clear space.</desc>
+<desc id="desc">${description}. Content is tightly cropped without built-in padding.</desc>
 ${content}
 </svg>
 `;
@@ -25,20 +25,20 @@ function lockup(name, productTag, accent, ink) {
     : '';
   const content = `  <g transform="translate(25 23)">${mark(accent, ink)}
   </g>
-  <text x="143" y="92.5" fill="${ink}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="1.5">AGORE</text>
+  <text x="143" y="92.5" fill="${ink}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="1.5">agore</text>
   ${product}`;
   return document(
     `${name} lockup`,
     `The official ${name} symbol and uppercase text lockup`,
     content,
-    productTag ? 570 : 350,
+    productTag ? '44.2 45 489.175 61.5' : '44.2 45 273.8156 61.5',
   );
 }
 
 writeFileSync(
   path.join(output, 'agore-symbol.svg'),
   document('Agore symbol', 'The shared Agore symbol used by every project', `  <g transform="translate(25 23)">${mark('#68E0B4', '#1A1D24')}
-  </g>`),
+  </g>`, '44.2 45 59.8 61.5'),
 );
 
 const brands = [

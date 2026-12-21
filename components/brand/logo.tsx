@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 export { AgoreIcon, AgoreMark };
 
 export function AgoreLogo({
-  brandName = 'AGORE',
+  brandName = 'agore',
   brandProduct,
   brandProductClassName: _brandProductClassName,
   className,
@@ -21,7 +21,7 @@ export function AgoreLogo({
   wordClassName?: string;
   href?: string | null;
 }) {
-  const height = markClassName?.startsWith('size-') ? `${Number(markClassName.slice(5)) * 0.25}rem` : '3rem';
+  const height = markClassName?.startsWith('size-') ? `${Number(markClassName.slice(5)) * 0.25}rem` : '1.5rem';
   const product = brandProduct?.toLowerCase();
   const suffix = product ? `-${product}` : '';
   const alt = `${brandName}${brandProduct ? ` ${brandProduct}` : ''}`;

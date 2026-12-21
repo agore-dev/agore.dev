@@ -24,7 +24,7 @@ export function AgoreFooter({
         <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           <div className="max-w-sm">
             <Link href={homeHref} aria-label="Agore home" className="inline-flex items-center rounded-md transition-opacity hover:opacity-80">
-              <AgoreLogo href={null} brandName={productName.toUpperCase()} brandProduct={product ?? undefined} markClassName="size-12" />
+              <AgoreLogo href={null} brandName={productName} brandProduct={product ?? undefined} markClassName="size-6" />
             </Link>
             {blurb ? <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{blurb}</p> : null}
           </div>
