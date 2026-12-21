@@ -18,14 +18,14 @@ ${content}
 </svg>
 `;
 
-function lockup(name, productTag, accent) {
+function lockup(name, productTag, accent, accentInk = accent) {
   const product = productTag
     ? `<path d="M251 59V91" stroke="currentColor" stroke-opacity=".24"/>
-  <text x="273" y="86" fill="${accent}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="3.5">${productTag}</text>`
+  <text x="273" y="86" fill="var(--agore-accent, ${accentInk})" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="3.5">${productTag}</text>`
     : '';
   const content = `  <g transform="translate(25 25)">${mark(accent)}
   </g>
-  <text x="143" y="90" fill="currentColor" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="-1.8">agore</text>
+  <text x="143" y="90" fill="currentColor" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="-1.8">Agore</text>
   ${product}`;
   return document(
     `${name} lockup`,
@@ -48,13 +48,14 @@ const brands = [
     slug: `agore-${project.productTag.toLowerCase()}`,
     productTag: project.productTag,
     accent: project.accent,
+    accentInk: project.accentInk,
   })),
 ];
 
 for (const brand of brands) {
   writeFileSync(
     path.join(output, `${brand.slug}-lockup.svg`),
-    lockup(brand.name, brand.productTag, brand.accent),
+    lockup(brand.name, brand.productTag, brand.accent, brand.accentInk),
   );
 }
 

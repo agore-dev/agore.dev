@@ -8,7 +8,7 @@ export { AgoreIcon, AgoreMark };
  * Unified Icon + HTML text brand lockup shared across all Agore sites.
  */
 export function AgoreLogo({
-  brandName = 'agore',
+  brandName = 'Agore',
   brandProduct,
   brandProductClassName,
   className,
