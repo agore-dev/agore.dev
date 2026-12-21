@@ -21,7 +21,7 @@ export function AgoreLogo({
   wordClassName?: string;
   href?: string | null;
 }) {
-  const height = markClassName?.startsWith('size-') ? `${Number(markClassName.slice(5)) * 0.25}rem` : '2rem';
+  const height = markClassName?.startsWith('size-') ? `${Number(markClassName.slice(5)) * 0.25}rem` : '3rem';
   const product = brandProduct?.toLowerCase();
   const suffix = product ? `-${product}` : '';
   const alt = `${brandName}${brandProduct ? ` ${brandProduct}` : ''}`;
