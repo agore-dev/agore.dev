@@ -16,7 +16,7 @@ export function LogoGuides({
   return (
     <div className="border border-border bg-card">
       <div className="border-b border-border bg-[#f7f7f2] p-6 sm:p-10">
-        <div className="relative mx-auto aspect-square max-w-[34rem] text-[#111318]">
+        <div className="relative mx-auto aspect-[72/69] max-w-[34rem] text-[#111318]">
           <img className="block h-full w-full" src="/brand/agore-symbol.svg" alt="Agore symbol construction" />
           <span className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-[#111318]/15" aria-hidden="true" />
           <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-[#111318]/15" aria-hidden="true" />
