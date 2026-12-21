@@ -21,7 +21,6 @@
         "zh": "像发布软件一样发布 Agent Skills。"
       },
       "accent": "#68E0B4",
-      "accentInk": "#0B6B4B",
       "symbol": "agore-symbol.svg",
       "lockup": "agore-skill-lockup.svg",
       "docs": {
@@ -39,7 +38,6 @@
         "zh": "无侵入的黑盒 Agent 评测。"
       },
       "accent": "#8A8FF0",
-      "accentInk": "#5146B8",
       "symbol": "agore-symbol.svg",
       "lockup": "agore-eval-lockup.svg",
       "docs": {

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import Link from 'next/link';
-import { AgoreIcon } from '@/components/agore/agore-mark';
+import { AgoreLogo } from '@/components/brand/logo';
 
 export interface AgoreFooterLink { label: string; href: string; external?: boolean }
 export interface AgoreFooterProps extends React.ComponentProps<'footer'> {
@@ -23,17 +23,8 @@ export function AgoreFooter({
       <div className="container-page py-12 md:py-14">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           <div className="max-w-sm">
-            <Link href={homeHref} aria-label="Agore home" className="inline-flex items-center gap-2.5 rounded-md transition-opacity hover:opacity-80">
-              <AgoreIcon className="size-7" />
-              <span className="inline-flex items-center gap-2.5">
-                <span className="text-[1.25rem] leading-none font-semibold tracking-[-0.045em] -translate-y-[0.5px]">agore</span>
-                {product ? (
-                  <>
-                    <span aria-hidden className="h-3.5 w-px bg-foreground/20" />
-                    <span className="text-[0.72rem] leading-none font-bold tracking-[0.2em] translate-y-[0.5px] text-primary">{product}</span>
-                  </>
-                ) : null}
-              </span>
+            <Link href={homeHref} aria-label="Agore home" className="inline-flex items-center rounded-md transition-opacity hover:opacity-80">
+              <AgoreLogo href={null} brandName={productName.toUpperCase()} brandProduct={product ?? undefined} markClassName="size-7" />
             </Link>
             {blurb ? <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{blurb}</p> : null}
           </div>

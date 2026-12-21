@@ -46,14 +46,29 @@
           "target": "assets/agore/lockup.svg"
         },
         {
+          "path": "public/brand/agore-lockup-dark.svg",
+          "type": "registry:file",
+          "target": "assets/agore/lockup-dark.svg"
+        },
+        {
           "path": "public/brand/agore-skill-lockup.svg",
           "type": "registry:file",
           "target": "assets/agore/skill-lockup.svg"
         },
         {
+          "path": "public/brand/agore-skill-lockup-dark.svg",
+          "type": "registry:file",
+          "target": "assets/agore/skill-lockup-dark.svg"
+        },
+        {
           "path": "public/brand/agore-eval-lockup.svg",
           "type": "registry:file",
           "target": "assets/agore/eval-lockup.svg"
+        },
+        {
+          "path": "public/brand/agore-eval-lockup-dark.svg",
+          "type": "registry:file",
+          "target": "assets/agore/eval-lockup-dark.svg"
         },
         {
           "path": "public/app-icon.svg",

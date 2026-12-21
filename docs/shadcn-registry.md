@@ -15,7 +15,7 @@ no lockfile based verification.
 - `public/brand/*.svg` — generated brand symbols and product lockups
 - `scripts/generate-brand-assets.mjs` — single generator for the shared symbol and product lockups
 
-All brand assets use a 150-unit-high canvas with 25 units of clear space. Every project references the same `agore-symbol.svg`; only the lockups differ. Product text uses `accentInk` on light surfaces and `accent` on dark surfaces. Inline SVG consumers can set `--agore-accent` for their current theme.
+All brand assets use a 150-unit-high canvas with 25 units of clear space. Every project references the same `agore-symbol.svg`; only the lockups differ. Uppercase `AGORE` uses bold lettering, product names use medium lettering, and the divider matches cap height. Light lockups use `#1A1D24` text and dark lockups use `#F7F7F2` text so SVG references remain readable in both themes.
 
 ## Items
 
