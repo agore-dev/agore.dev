@@ -89,6 +89,9 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
             <Link href={localePath(locale, '/principles')} className="hover:text-foreground">
               {dict.nav.principles}
             </Link>
+            <Link href={localePath(locale, '/brand')} className="hover:text-foreground">
+              {dict.nav.brand}
+            </Link>
             <Link href={localePath(locale, '/blog')} className="hover:text-foreground">
               {dict.nav.blog}
             </Link>

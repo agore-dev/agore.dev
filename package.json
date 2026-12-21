@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "shadcn build -o public/r && next build",
+    "build": "node scripts/generate-brand-assets.mjs && shadcn build -o public/r && next build",
+    "brand:assets": "node scripts/generate-brand-assets.mjs",
     "start": "npx serve out",
     "preview": "npx serve out",
     "typecheck": "next typegen && tsc --noEmit",

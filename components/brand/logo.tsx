@@ -4,16 +4,13 @@ import { cn } from '@/lib/utils';
 
 export { AgoreIcon, AgoreMark };
 
-/**
- * Unified Icon + HTML text brand lockup shared across all Agore sites.
- */
 export function AgoreLogo({
-  brandName = 'agore',
+  brandName = 'AGORE',
   brandProduct,
-  brandProductClassName,
+  brandProductClassName: _brandProductClassName,
   className,
   markClassName,
-  wordClassName,
+  wordClassName: _wordClassName,
   href = '/',
 }: {
   brandName?: string;
@@ -24,32 +21,14 @@ export function AgoreLogo({
   wordClassName?: string;
   href?: string | null;
 }) {
+  const height = markClassName?.startsWith('size-') ? `${Number(markClassName.slice(5)) * 0.25}rem` : '1.5rem';
+  const product = brandProduct?.toLowerCase();
+  const suffix = product ? `-${product}` : '';
+  const alt = `${brandName}${brandProduct ? ` ${brandProduct}` : ''}`;
   const inner = (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <AgoreIcon className={cn('size-7', markClassName)} />
-      <span className="inline-flex items-center gap-2.5">
-        <span
-          className={cn(
-            'text-[1.25rem] leading-none font-semibold tracking-[-0.045em] -translate-y-[0.5px]',
-            wordClassName,
-          )}
-        >
-          {brandName}
-        </span>
-        {brandProduct ? (
-          <>
-            <span aria-hidden className="h-3.5 w-px bg-foreground/20" />
-            <span
-              className={cn(
-                'text-[0.72rem] leading-none font-bold tracking-[0.2em] translate-y-[0.5px]',
-                brandProductClassName ?? 'text-muted-foreground',
-              )}
-            >
-              {brandProduct}
-            </span>
-          </>
-        ) : null}
-      </span>
+    <span className={cn('inline-flex items-center leading-none', className)}>
+      <img className="block w-auto dark:hidden" style={{ height }} src={`/brand/agore${suffix}-lockup.svg`} alt={alt} />
+      <img className="hidden w-auto dark:block" style={{ height }} src={`/brand/agore${suffix}-lockup-dark.svg`} alt={alt} />
     </span>
   );
 

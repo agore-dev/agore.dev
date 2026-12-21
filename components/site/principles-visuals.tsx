@@ -33,7 +33,7 @@ export function OriginVisual({
 
       <div className="relative z-10 flex flex-col items-center text-center">
         <div className="flex size-28 items-center justify-center rounded-3xl border border-white/12 bg-white/[0.04] backdrop-blur-md">
-          <AgoreMark className="size-16" />
+          <AgoreMark className="size-16" forceDark />
         </div>
         <p className="mt-6 font-mono text-[11px] tracking-[0.22em] text-brand-mint uppercase">
           {pronounce}

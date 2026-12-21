@@ -21,11 +21,134 @@
       "type": "registry:ui",
       "title": "Agore mark",
       "description": "Dependency-free Agore logo mark.",
+      "registryDependencies": [
+        "@agore/agore-brand"
+      ],
       "files": [
         {
           "path": "components/agore/agore-mark.tsx",
           "type": "registry:ui",
           "target": "components/agore/agore-mark.tsx"
+        },
+        {
+          "path": "public/brand/agore-symbol.svg",
+          "type": "registry:file",
+          "target": "public/brand/agore-symbol.svg"
+        },
+        {
+          "path": "public/brand/agore-symbol-dark.svg",
+          "type": "registry:file",
+          "target": "public/brand/agore-symbol-dark.svg"
+        },
+        {
+          "path": "public/app-icon.svg",
+          "type": "registry:file",
+          "target": "public/app-icon.svg"
+        }
+      ]
+    },
+    {
+      "name": "agore-brand",
+      "type": "registry:file",
+      "title": "Agore brand and project directory",
+      "description": "Framework-neutral Agore SVG logos and stable project identity, documentation and source links.",
+      "files": [
+        {
+          "path": "public/brand/agore-symbol.svg",
+          "type": "registry:file",
+          "target": "assets/agore/agore-symbol.svg"
+        },
+        {
+          "path": "public/brand/agore-symbol-dark.svg",
+          "type": "registry:file",
+          "target": "assets/agore/agore-symbol-dark.svg"
+        },
+        {
+          "path": "public/brand/agore-lockup.svg",
+          "type": "registry:file",
+          "target": "assets/agore/agore-lockup.svg"
+        },
+        {
+          "path": "public/brand/agore-lockup-dark.svg",
+          "type": "registry:file",
+          "target": "assets/agore/agore-lockup-dark.svg"
+        },
+        {
+          "path": "public/brand/agore-skill-lockup.svg",
+          "type": "registry:file",
+          "target": "assets/agore/agore-skill-lockup.svg"
+        },
+        {
+          "path": "public/brand/agore-skill-lockup-dark.svg",
+          "type": "registry:file",
+          "target": "assets/agore/agore-skill-lockup-dark.svg"
+        },
+        {
+          "path": "public/brand/agore-eval-lockup.svg",
+          "type": "registry:file",
+          "target": "assets/agore/agore-eval-lockup.svg"
+        },
+        {
+          "path": "public/brand/agore-eval-lockup-dark.svg",
+          "type": "registry:file",
+          "target": "assets/agore/agore-eval-lockup-dark.svg"
+        },
+        {
+          "path": "public/app-icon.svg",
+          "type": "registry:file",
+          "target": "assets/agore/app-icon.svg"
+        },
+        {
+          "path": "registry/agore-projects.json",
+          "type": "registry:file",
+          "target": "src/data/agore-projects.json"
+        }
+      ]
+    },
+    {
+      "name": "agore-logo",
+      "type": "registry:component",
+      "title": "Agore logo",
+      "description": "Theme-aware Agore symbol and product lockup component.",
+      "registryDependencies": [
+        "@agore/agore-brand",
+        "@agore/agore-mark"
+      ],
+      "files": [
+        {
+          "path": "components/brand/logo.tsx",
+          "type": "registry:component",
+          "target": "components/brand/logo.tsx"
+        },
+        {
+          "path": "public/brand/agore-lockup.svg",
+          "type": "registry:file",
+          "target": "public/brand/agore-lockup.svg"
+        },
+        {
+          "path": "public/brand/agore-lockup-dark.svg",
+          "type": "registry:file",
+          "target": "public/brand/agore-lockup-dark.svg"
+        },
+        {
+          "path": "public/brand/agore-skill-lockup.svg",
+          "type": "registry:file",
+          "target": "public/brand/agore-skill-lockup.svg"
+        },
+        {
+          "path": "public/brand/agore-skill-lockup-dark.svg",
+          "type": "registry:file",
+          "target": "public/brand/agore-skill-lockup-dark.svg"
+        },
+        {
+          "path": "public/brand/agore-eval-lockup.svg",
+          "type": "registry:file",
+          "target": "public/brand/agore-eval-lockup.svg"
+        },
+        {
+          "path": "public/brand/agore-eval-lockup-dark.svg",
+          "type": "registry:file",
+          "target": "public/brand/agore-eval-lockup-dark.svg"
         }
       ]
     },
@@ -39,7 +162,7 @@
         "next-themes"
       ],
       "registryDependencies": [
-        "@agore/agore-mark"
+        "@agore/agore-logo"
       ],
       "files": [
         {
@@ -65,7 +188,7 @@
       "title": "Agore footer",
       "description": "Shared footer with passed-in columns and note; token-only colours.",
       "registryDependencies": [
-        "@agore/agore-mark"
+        "@agore/agore-logo"
       ],
       "files": [
         {
@@ -108,10 +231,12 @@
       "name": "agore-shell",
       "type": "registry:block",
       "title": "Agore shell",
-      "description": "Composite entry installing tokens, mark, header, footer, Mermaid and live terminal.",
+      "description": "Composite entry installing tokens, brand assets, logo, mark, header, footer, Mermaid and live terminal.",
       "registryDependencies": [
         "@agore/agore-tokens",
+        "@agore/agore-brand",
         "@agore/agore-mark",
+        "@agore/agore-logo",
         "@agore/agore-header",
         "@agore/agore-footer",
         "@agore/agore-mermaid",

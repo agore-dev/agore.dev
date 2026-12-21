@@ -47,29 +47,27 @@ export async function Projects() {
           return (
             <BlurFade key={project.name} delay={0.04 + index * 0.06}>
               <article className="group overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-foreground/15">
-                <div className="grid lg:grid-cols-12">
+                <div className="grid grid-cols-1 lg:grid-cols-12">
                   {/* Editorial / copy column */}
                   <div
                     className={cn(
-                      'flex flex-col justify-between p-7 sm:p-9 lg:col-span-5 lg:p-11',
+                      'flex min-w-0 flex-col justify-between p-7 sm:p-9 lg:col-span-5 lg:p-11',
                       reversed && 'lg:order-2',
                     )}
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="mb-10 flex flex-wrap items-center justify-between gap-3 sm:mb-12">
                         <AgoreLogo
                           href={null}
                           brandProduct={project.productTag}
                           brandProductClassName={accent.text}
                           markClassName="size-6"
-                          wordClassName="text-[1.15rem]"
                         />
                         <span className="rounded-full border border-border bg-muted/50 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                           {project.license}
                         </span>
                       </div>
-
-                      <h3 className="mt-7 text-[1.55rem] leading-[1.15] font-semibold tracking-[-0.035em] text-foreground md:text-[1.85rem]">
+                      <h3 className="text-[1.55rem] leading-[1.15] font-semibold tracking-[-0.035em] text-foreground md:text-[1.85rem]">
                         {project.headline[locale]}
                       </h3>
 
@@ -100,7 +98,7 @@ export async function Projects() {
                     </div>
 
                     <div className="mt-8 pt-6 border-t border-border">
-                      <p className="truncate rounded-xl border border-border bg-muted/45 px-3.5 py-2.5 font-mono text-[11.5px] text-foreground/85">
+                      <p className="rounded-xl border border-border bg-muted/45 px-3.5 py-2.5 font-mono text-[11.5px] break-words text-foreground/85">
                         <span className="mr-2 select-none text-muted-foreground">$</span>
                         {project.install}
                       </p>
@@ -130,7 +128,7 @@ export async function Projects() {
                   {/* Immersive visual showcase column */}
                   <div
                     className={cn(
-                      'relative flex flex-col justify-between overflow-hidden border-t border-border bg-[#0a0f17] p-6 text-white sm:p-8 lg:col-span-7 lg:border-t-0 lg:p-11',
+                      'relative flex min-w-0 flex-col justify-between overflow-hidden border-t border-border bg-[#0a0f17] p-6 text-white sm:p-8 lg:col-span-7 lg:border-t-0 lg:p-11',
                       reversed ? 'lg:order-1 lg:border-r' : 'lg:border-l',
                     )}
                   >
@@ -142,7 +140,7 @@ export async function Projects() {
                     />
                     <div className="surface-grid pointer-events-none absolute inset-0 opacity-[0.14]" />
 
-                    <div className="relative flex items-center justify-between text-[11px] font-mono text-white/45">
+                    <div className="relative flex items-center justify-between text-[11px] font-mono text-white/55">
                       <span className="inline-flex items-center gap-2">
                         <span className={cn('size-2 rounded-full', accent.dot)} />
                         {project.label[locale]}
@@ -157,7 +155,7 @@ export async function Projects() {
                           <span className="size-2.5 rounded-full bg-white/15" />
                           <span className="size-2.5 rounded-full bg-white/15" />
                         </div>
-                        <span className="font-mono text-[10.5px] text-white/45">
+                        <span className="font-mono text-[10.5px] text-white/55">
                           {project.preview.title}
                         </span>
                         <span className="w-8" />
@@ -173,11 +171,11 @@ export async function Projects() {
                             <p
                               key={`${project.name}-line-${lineIdx}`}
                               className={cn(
-                                'whitespace-pre',
+                                'whitespace-pre-wrap break-words sm:whitespace-pre sm:break-normal',
                                 line.tone === 'accent'
                                   ? accent.darkText
                                   : line.tone === 'muted'
-                                    ? 'text-white/45'
+                                    ? 'text-white/55'
                                     : 'text-white/75',
                               )}
                             >
@@ -188,7 +186,7 @@ export async function Projects() {
                       </div>
                     </div>
 
-                    <div className="relative flex items-center justify-between border-t border-white/8 pt-4 font-mono text-[11px] text-white/45">
+                    <div className="relative flex items-center justify-between border-t border-white/8 pt-4 font-mono text-[11px] text-white/55">
                       <span>{project.domain}</span>
                       <a
                         href={href}
