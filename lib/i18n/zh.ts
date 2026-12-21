@@ -10,7 +10,7 @@ const zh: Widen<Dictionary> = {
   },
   nav: {
     principles: '设计原则',
-    brand: '品牌',
+    brand: '品牌视觉',
     blog: '博客',
     viewProjects: '查看项目',
     exploreProjects: '浏览项目',
@@ -57,7 +57,7 @@ const zh: Widen<Dictionary> = {
       titleAccent: 'Agent 工程',
       titleAfter: ' 的开源工具。',
       titleBreakAfterAccent: true,
-      description: `${brandDirectory.description.zh}按需选用单个工具，或自由组合进你的工作流。`,
+      description: `${brandDirectory.slogan.zh}按需选用单个工具，或自由组合进你的工作流。`,
       explore: '查看项目',
       github: 'GitHub',
       chips: ['单文件二进制', '无框架绑定', 'Apache-2.0'],
@@ -250,7 +250,45 @@ const zh: Widen<Dictionary> = {
     description:
       '共同的 Symbol 连接每一件 Agore 工具。产品标签与产品色建立清晰的识别，而不需要重新绘制标记。',
     heroNote: '开放资产，一致设计。',
-    assetsEyebrow: '01 / 资产库',
+    positionEyebrow: '01 / 设计立场',
+    positionTitle: '共享基石，清晰产品。',
+    positionDescription:
+      '品牌是一套开放构建工具的系统。稳定的标记建立信任，产品边界保持清晰，公开发布的资产让每个消费方保持一致。',
+    principles: [
+      { title: '一个共享标记', text: '所有项目使用相同的连接 A 形，不为单个产品重新绘制。' },
+      { title: '用锁定版区分产品', text: '产品名与产品色承担识别，核心 Symbol 始终保持不变。' },
+      { title: '单一事实来源', text: '网站、Registry 和下游项目消费同一套生成资产。' },
+    ],
+    logoEyebrow: '02 / Logo 构造',
+    logoTitle: '精确的几何，克制的留白。',
+    logoDescription:
+      'Symbol 与所有 Lockup 共用 150 单位高画布，四周保留 25 单位净空，避免标记受到周围内容干扰。',
+    clearSpaceLabel: '净空 = Symbol 尺寸的 25%',
+    minimumLabel: '最小数字尺寸',
+    symbolMinimum: 'Symbol：24 × 24 px',
+    lockupMinimum: 'Lockup：宽度 120 px',
+    rulesTitle: '保持原始构造',
+    rules: [
+      '保持原始比例与净空。',
+      '所有产品使用同一个 Symbol。',
+      '不改变薄荷绿与雾紫描边。',
+      '不旋转、重绘、描边或重新排列标记。',
+    ],
+    graphicEyebrow: '05 / 图形语言',
+    graphicTitle: '让连接清晰可见。',
+    graphicDescription:
+      '节点、细线与精密网格表达独立工具如何协作。装饰永远不能替代真实的工程证据。',
+    graphicItems: [
+      { title: '节点', text: '小节点代表工具、检查与可复现的证据。' },
+      { title: '连接', text: '细线表达依赖关系，不制造视觉噪音。' },
+      { title: '结构', text: '精密网格让产品界面保持对齐与可审查。' },
+    ],
+    practiceEyebrow: '06 / 实际应用',
+    practiceTitle: '一套系统，连接真实产品。',
+    practiceDescription:
+      '同一个 Symbol、产品锁定版和 Slogan 连接生态总览与每一个独立项目站点。',
+    practiceCta: '打开项目',
+    assetsEyebrow: '03 / 资产库',
     assetsTitle: 'Symbol 与产品锁定版。',
     assetsDescription:
       '所有项目共享同一份 Symbol SVG，产品识别通过完整的 Symbol + Agore + 产品名锁定版表达。请直接下载原始文件，不要重新绘制。',
@@ -258,19 +296,19 @@ const zh: Widen<Dictionary> = {
     lockupLabel: 'Symbol + 文字 + 产品名 SVG',
     downloadSymbol: '下载 Symbol',
     downloadLockup: '下载锁定版',
-    colorEyebrow: '02 / 色彩系统',
+    colorEyebrow: '04 / 色彩系统',
     colorTitle: '一个底座，两种信号。',
     colorDescription:
       '薄荷绿表达构建与交付，雾紫标记评测与证据。墨色与纸白负责维持清晰、稳定的阅读秩序。',
     colorLabels: ['薄荷绿', '雾紫', '墨色', '纸白'],
-    typeEyebrow: '03 / 字体与构造',
+    typeEyebrow: '07 / 字体与构造',
     typeTitle: '编辑式清晰，工程级精确。',
     typeDescription:
       'Inter 用于产品名称与界面，Noto Serif 承担编辑标题，JetBrains Mono 让命令和元信息保持精确。',
     displaySample: 'Agore for Agentic Engineering',
     sansLabel: 'Inter / 产品与界面',
     monoLabel: 'JetBrains Mono / 代码与元信息',
-    registryEyebrow: '04 / Registry',
+    registryEyebrow: '08 / Registry',
     registryTitle: '从单一事实来源安装。',
     registryDescription:
       'Registry 发布与本页完全一致的 SVG 和稳定项目链接。消费方安装文件后，即可在离线环境中完成构建。',

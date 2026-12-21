@@ -23,7 +23,6 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
 
   const navItems = [
     { label: dict.nav.principles, href: localePath(locale, '/principles') },
-    { label: dict.nav.brand, href: localePath(locale, '/brand') },
     { label: dict.nav.blog, href: localePath(locale, '/blog') },
   ].map((item) => {
     const target = stripLocale(item.href);

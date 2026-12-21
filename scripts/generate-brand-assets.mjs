@@ -21,17 +21,17 @@ ${content}
 function lockup(name, productTag, accent) {
   const product = productTag
     ? `<path d="M251 59V91" stroke="currentColor" stroke-opacity=".24"/>
-  <text x="273" y="86" fill="${accent}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="650" letter-spacing="2.5">${productTag}</text>`
+  <text x="273" y="86" fill="${accent}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="3.5">${productTag}</text>`
     : '';
   const content = `  <g transform="translate(25 25)">${mark(accent)}
   </g>
-  <text x="143" y="90" fill="currentColor" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="-1.8">Agore</text>
+  <text x="143" y="90" fill="currentColor" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="-1.8">agore</text>
   ${product}`;
   return document(
     `${name} lockup`,
     `The official ${name} symbol and text lockup`,
     content,
-    productTag ? 430 : 300,
+    productTag ? 480 : 300,
   );
 }
 

@@ -14,7 +14,7 @@ const en = {
   },
   nav: {
     principles: 'Principles',
-    brand: 'Brand',
+    brand: 'Brand visuals',
     blog: 'Blog',
     viewProjects: 'Projects',
     exploreProjects: 'Explore projects',
@@ -61,7 +61,7 @@ const en = {
       titleAccent: 'Agent engineering.',
       titleAfter: '',
       titleBreakAfterAccent: false,
-      description: `${brandDirectory.description.en} Adopt any single tool without lock-in, or combine them across your workflow.`,
+      description: `${brandDirectory.slogan.en} Adopt any single tool without lock-in, or combine them across your workflow.`,
       explore: 'Explore projects',
       github: 'GitHub',
       chips: ['Single binaries', 'Zero lock-in', 'Apache-2.0'],
@@ -265,7 +265,45 @@ const en = {
     description:
       'A shared symbol connects every Agore tool. Product tags and accents create clear identities without redrawing the mark.',
     heroNote: 'Open assets. Consistent by design.',
-    assetsEyebrow: '01 / Asset library',
+    positionEyebrow: '01 / Design position',
+    positionTitle: 'Shared foundations, distinct products.',
+    positionDescription:
+      'The identity is a system for building tools in the open. A stable mark creates trust, product boundaries preserve clarity, and published assets keep every consumer aligned.',
+    principles: [
+      { title: 'One shared mark', text: 'Every project uses the same connected A. Never redraw it for an individual tool.' },
+      { title: 'Boundaries through lockups', text: 'Product names and accents carry identity while the core symbol stays unchanged.' },
+      { title: 'A single source of truth', text: 'The website, registry and downstream projects consume the same generated assets.' },
+    ],
+    logoEyebrow: '02 / Logo construction',
+    logoTitle: 'Measured geometry, intentional space.',
+    logoDescription:
+      'The symbol and every lockup share a 150-unit-high canvas. Twenty-five units of clear space protect the mark from surrounding content.',
+    clearSpaceLabel: 'Clear space = 25% of the symbol size',
+    minimumLabel: 'Minimum digital size',
+    symbolMinimum: 'Symbol: 24 × 24 px',
+    lockupMinimum: 'Lockup: 120 px wide',
+    rulesTitle: 'Preserve the construction',
+    rules: [
+      'Keep the original proportions and clear space.',
+      'Use the shared symbol for every product.',
+      'Keep mint and periwinkle strokes unchanged.',
+      'Do not rotate, redraw, outline or rearrange the mark.',
+    ],
+    graphicEyebrow: '05 / Graphic language',
+    graphicTitle: 'Connections made visible.',
+    graphicDescription:
+      'Nodes, fine lines and measured grids express how independent tools work together. Decoration never substitutes for engineering evidence.',
+    graphicItems: [
+      { title: 'Nodes', text: 'Small points represent tools, checks and reproducible evidence.' },
+      { title: 'Connections', text: 'Fine lines show dependencies without creating visual noise.' },
+      { title: 'Structure', text: 'Measured grids keep product surfaces aligned and reviewable.' },
+    ],
+    practiceEyebrow: '06 / In practice',
+    practiceTitle: 'One system, working across real products.',
+    practiceDescription:
+      'The same symbol, lockups and slogan connect the ecosystem overview with each standalone project site.',
+    practiceCta: 'Open project',
+    assetsEyebrow: '03 / Asset library',
     assetsTitle: 'Symbols and lockups.',
     assetsDescription:
       'Every project shares one Symbol SVG. Product identities are expressed through complete Symbol + Agore + product lockups. Download the original files instead of recreating them.',
@@ -273,19 +311,19 @@ const en = {
     lockupLabel: 'Symbol + text + project SVG',
     downloadSymbol: 'Download symbol',
     downloadLockup: 'Download lockup',
-    colorEyebrow: '02 / Color system',
+    colorEyebrow: '04 / Color system',
     colorTitle: 'One foundation, two signals.',
     colorDescription:
       'Mint expresses construction and delivery. Periwinkle marks evaluation and evidence. Ink and paper keep the system readable.',
     colorLabels: ['Mint', 'Periwinkle', 'Ink', 'Paper'],
-    typeEyebrow: '03 / Typography & construction',
+    typeEyebrow: '07 / Typography & construction',
     typeTitle: 'Editorial clarity, engineering precision.',
     typeDescription:
       'Inter carries product names and interfaces. Noto Serif supports editorial headlines. JetBrains Mono keeps commands and metadata exact.',
     displaySample: 'Agore for Agentic Engineering',
     sansLabel: 'Inter / Product & interface',
     monoLabel: 'JetBrains Mono / Code & metadata',
-    registryEyebrow: '04 / Registry',
+    registryEyebrow: '08 / Registry',
     registryTitle: 'Install the source of truth.',
     registryDescription:
       'The registry publishes the same SVG assets and stable project links used by this page. Consumers install the files and keep their builds offline.',

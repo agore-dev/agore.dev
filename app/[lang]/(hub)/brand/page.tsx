@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { ArrowUpRight, Download, FileCode2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { AgoreLogo } from '@/components/brand/logo';
+import { LogoGuides } from '@/components/brand/logo-guides';
+import { GraphicLanguage } from '@/components/brand/graphic-language';
 import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
 import { Button } from '@/components/ui/button';
 import { isLocale } from '@/lib/i18n/config';
@@ -68,6 +70,54 @@ export default async function BrandPage({ params }: { params: PageParams }) {
                 <span className="border border-[#111318]/15 px-2.5 py-1">SKILL</span>
                 <span className="border border-[#111318]/15 px-2.5 py-1">EVAL</span>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-16 md:py-24" aria-labelledby="brand-position">
+        <p className="eyebrow">{copy.positionEyebrow}</p>
+        <h2 id="brand-position" className="h2-display mt-5 max-w-4xl">{copy.positionTitle}</h2>
+        <p className="lede mt-5">{copy.positionDescription}</p>
+        <div className="mt-12 grid border-t border-border sm:grid-cols-3">
+          {copy.principles.map((principle, index) => (
+            <article key={principle.title} className="border-b border-border py-7 sm:border-b-0 sm:px-7 sm:not-last:border-r sm:first:pl-0 sm:last:pr-0">
+              <span className="font-mono text-xs text-brand-mint">0{index + 1}</span>
+              <h3 className="mt-5 text-xl font-semibold">{principle.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{principle.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-muted/25 py-16 md:py-24" aria-labelledby="logo-construction">
+        <div className="container-page">
+          <p className="eyebrow">{copy.logoEyebrow}</p>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <h2 id="logo-construction" className="h2-display mt-5">{copy.logoTitle}</h2>
+            </div>
+            <p className="lede lg:col-span-5">{copy.logoDescription}</p>
+          </div>
+          <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-8">
+              <LogoGuides
+                clearSpaceLabel={copy.clearSpaceLabel}
+                minimumLabel={copy.minimumLabel}
+                symbolMinimum={copy.symbolMinimum}
+                lockupMinimum={copy.lockupMinimum}
+              />
+            </div>
+            <div className="lg:col-span-4">
+              <h3 className="text-lg font-semibold">{copy.rulesTitle}</h3>
+              <ul className="mt-5 space-y-4">
+                {copy.rules.map((rule, index) => (
+                  <li key={rule} className="flex gap-3 text-sm leading-7 text-muted-foreground">
+                    <span className="mt-2 size-1.5 shrink-0 bg-brand-mint" aria-hidden="true" />
+                    <span><span className="mr-2 font-mono text-[10px] text-muted-foreground/60">0{index + 1}</span>{rule}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -160,6 +210,38 @@ export default async function BrandPage({ params }: { params: PageParams }) {
             <p className="border-b border-border p-5 font-sans text-sm sm:border-r sm:border-b-0">{copy.sansLabel}</p>
             <p className="p-5 font-mono text-sm">{copy.monoLabel}</p>
           </div>
+        </div>
+      </section>
+
+      <section className="border-y border-white/5 bg-[#0a0f17] py-16 text-[#f4f7fb] md:py-24" aria-labelledby="graphic-language">
+        <div className="container-page">
+          <p className="eyebrow text-white/45">{copy.graphicEyebrow}</p>
+          <h2 id="graphic-language" className="h2-display mt-5">{copy.graphicTitle}</h2>
+          <p className="mt-5 max-w-2xl leading-7 text-white/55">{copy.graphicDescription}</p>
+          <div className="mt-12">
+            <GraphicLanguage items={copy.graphicItems} />
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-16 md:py-24" aria-labelledby="brand-practice">
+        <p className="eyebrow">{copy.practiceEyebrow}</p>
+        <h2 id="brand-practice" className="h2-display mt-5 max-w-4xl">{copy.practiceTitle}</h2>
+        <p className="lede mt-5">{copy.practiceDescription}</p>
+        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          {products.map((product) => (
+            <article key={product.id} className="border border-border bg-card p-7">
+              <AgoreLogo href={null} brandProduct={product.productTag} brandProductClassName={product.productTag === 'EVAL' ? 'text-brand-periwinkle' : 'text-brand-mint'} />
+              <h3 className="mt-8 text-2xl font-semibold tracking-[-0.025em]">{product.slogan[lang]}</h3>
+              <p className="mt-3 font-mono text-[10px] tracking-[0.08em] text-muted-foreground">{product.docsHost}</p>
+              <Button asChild variant="outline" size="sm" className="mt-7 rounded-full">
+                <a href={product.docs[lang]}>
+                  {copy.practiceCta}
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              </Button>
+            </article>
+          ))}
         </div>
       </section>
 

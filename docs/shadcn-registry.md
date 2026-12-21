@@ -11,7 +11,7 @@ no lockfile based verification.
   `.sticky-nav`
 - `registry.json` — manifest pointing directly at those paths
 - `public/symbol.svg` and `public/app-icon.svg` — the official logo assets
-- `registry/agore-projects.json` — stable project identities and canonical links
+- `registry/agore-projects.json` — stable project identities, localized slogans and canonical links
 - `public/brand/*.svg` — generated brand symbols and product lockups
 - `scripts/generate-brand-assets.mjs` — single generator for the shared symbol and product lockups
 
