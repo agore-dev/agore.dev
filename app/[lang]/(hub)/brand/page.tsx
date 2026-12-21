@@ -3,6 +3,7 @@ import { ArrowUpRight, Download, FileCode2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { AgoreLogo } from '@/components/brand/logo';
 import { LogoGuides } from '@/components/brand/logo-guides';
+import { LockupGuides } from '@/components/brand/lockup-guides';
 import { GraphicLanguage } from '@/components/brand/graphic-language';
 import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
 import { Button } from '@/components/ui/button';
@@ -107,6 +108,11 @@ export default async function BrandPage({ params }: { params: PageParams }) {
                 symbolMinimum={copy.symbolMinimum}
                 lockupMinimum={copy.lockupMinimum}
               />
+              <div className="mt-6 space-y-6">
+                <LockupGuides title="AGORE" src="/brand/agore-lockup.svg" width={350} />
+                <LockupGuides title="AGORE | SKILL" src="/brand/agore-skill-lockup.svg" width={570} divider />
+                <LockupGuides title="AGORE | EVAL" src="/brand/agore-eval-lockup.svg" width={570} divider />
+              </div>
             </div>
             <div className="lg:col-span-4">
               <h3 className="text-lg font-semibold">{copy.rulesTitle}</h3>

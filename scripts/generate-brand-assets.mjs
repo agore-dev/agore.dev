@@ -20,24 +20,24 @@ ${content}
 
 function lockup(name, productTag, accent, ink) {
   const product = productTag
-    ? `<path d="M350 50V100" stroke="${ink}" stroke-opacity=".28" stroke-width="2"/>
-  <text x="382" y="100" fill="${accent}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="500" letter-spacing="4">${productTag}</text>`
+    ? `<path d="M350 45.5V104.5" stroke="${ink}" stroke-opacity=".28" stroke-width="2"/>
+  <text x="382" y="92.5" fill="${accent}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="500" letter-spacing="4">${productTag}</text>`
     : '';
-  const content = `  <g transform="translate(25 25)">${mark(accent, ink)}
+  const content = `  <g transform="translate(25 23)">${mark(accent, ink)}
   </g>
-  <text x="143" y="100" fill="${ink}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="1.5">AGORE</text>
+  <text x="143" y="92.5" fill="${ink}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="1.5">AGORE</text>
   ${product}`;
   return document(
     `${name} lockup`,
     `The official ${name} symbol and uppercase text lockup`,
     content,
-    productTag ? 630 : 300,
+    productTag ? 570 : 350,
   );
 }
 
 writeFileSync(
   path.join(output, 'agore-symbol.svg'),
-  document('Agore symbol', 'The shared Agore symbol used by every project', `  <g transform="translate(25 25)">${mark('#68E0B4', '#1A1D24')}
+  document('Agore symbol', 'The shared Agore symbol used by every project', `  <g transform="translate(25 23)">${mark('#68E0B4', '#1A1D24')}
   </g>`),
 );
 
