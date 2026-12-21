@@ -17,7 +17,7 @@ export interface AgoreHeaderProps {
 
 /** Props-driven Agore header with scroll styling and a mobile panel. */
 export function AgoreHeader({
-  homeHref = '/', brandName = 'agore', product, brandLabel = 'Agore home',
+  homeHref = '/', brandName = 'AGORE', product, brandLabel = 'Agore home',
   navLabel = 'Main', navItems = [], actions, cta, menuLabel = 'Open menu',
   children, mobileFooter, className,
 }: AgoreHeaderProps) {

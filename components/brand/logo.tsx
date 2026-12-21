@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 export { AgoreIcon, AgoreMark };
 
 export function AgoreLogo({
-  brandName = 'agore',
+  brandName = 'AGORE',
   brandProduct,
   brandProductClassName: _brandProductClassName,
   className,

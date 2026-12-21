@@ -287,7 +287,7 @@ const en = {
       'Keep the original proportions and clear space.',
       'Use the shared symbol for every product.',
       'Keep mint and periwinkle strokes unchanged.',
-      'Keep the original lettering proportions, weights and cap-height dividers.',
+      'Set AGORE in bold and product names in Medium, with cap-height dividers.',
       'Use light and dark SVG variants instead of recoloring the asset.',
       'Do not rotate, redraw, outline or rearrange the mark.',
     ],

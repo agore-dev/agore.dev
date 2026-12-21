@@ -25,20 +25,20 @@ function lockup(name, productTag, accent, ink) {
     : '';
   const content = `  <g transform="translate(25 23)">${mark(accent, ink)}
   </g>
-  <text x="143" y="92.5" fill="${ink}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="1.5">agore</text>
+  <text x="143" y="92.5" fill="${ink}" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="1.5">AGORE</text>
   ${product}`;
   return document(
     `${name} lockup`,
     `The official ${name} symbol and uppercase text lockup`,
     content,
-    productTag ? '44.2 45 489.175 61.5' : '44.2 45 273.8156 61.5',
+    productTag ? '39.5 37.5 493.875 69' : '39.5 37.5 278.5 69',
   );
 }
 
 writeFileSync(
   path.join(output, 'agore-symbol.svg'),
   document('Agore symbol', 'The shared Agore symbol used by every project', `  <g transform="translate(25 23)">${mark('#68E0B4', '#1A1D24')}
-  </g>`, '44.2 45 59.8 61.5'),
+  </g>`, '39.5 37.5 72 69'),
 );
 
 const brands = [
