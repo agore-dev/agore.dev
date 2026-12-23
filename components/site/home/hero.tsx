@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
 import { Button } from '@/components/ui/button';
 import { GitHubIcon } from '@/components/brand/social-icons';
 import { getI18n } from '@/lib/i18n/dictionaries';
@@ -13,37 +12,27 @@ export async function Hero() {
 
   return (
     <section>
-      <div className="noise relative overflow-hidden border-b border-white/5 bg-[#0a0f17] text-[#f4f7fb]">
-        <AnimatedGridPattern
-          className="text-white/[0.09]"
-          maxOpacity={0.2}
-          numSquares={44}
-          width={52}
-          height={52}
-          duration={6}
-        />
-        <div className="pointer-events-none absolute -top-48 left-1/2 h-[520px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(104,224,180,0.22),rgba(104,224,180,0.04),transparent)]" />
-        <div className="pointer-events-none absolute -right-40 top-1/3 size-[480px] rounded-full bg-[radial-gradient(closest-side,rgba(138,143,240,0.18),transparent)]" />
-        <div className="pointer-events-none absolute -bottom-40 -left-24 size-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(76,195,255,0.12),transparent)]" />
-
-        <div className="relative container-page pt-14 pb-6 md:pt-24 md:pb-9">
+      <div data-surface="dark" className="relative overflow-hidden border-b-2 border-brand-mint bg-[#0a0f17] text-[#f4f7fb]">
+        <div className="surface-grid pointer-events-none absolute inset-0 opacity-10" aria-hidden="true" />
+        <div className="relative container-page pt-14 pb-8 md:pt-24 md:pb-12">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.045] py-1 pr-3 pl-1 text-[11px] text-white/60">
-              <span className="rounded-full bg-brand-mint px-2 py-0.5 text-[9px] font-semibold tracking-wide text-[#06251a] uppercase">
+            <div className="inline-flex items-center gap-2 border border-brand-mint bg-white/[0.04] py-1 pr-3 pl-1 text-[11px] text-white/65">
+              <span className="bg-brand-mint px-2 py-0.5 text-[9px] font-semibold tracking-wide text-[#111318] uppercase">
                 {hero.badge}
               </span>
               <ShieldCheck className="size-3 text-brand-mint" />
               {hero.badgeSub}
             </div>
 
-            <h1 className="display mt-7 max-w-4xl text-white">
+            <h1 className="display display-hero mt-8 max-w-4xl text-white">
               {hero.titleBefore}
-              <span className="gradient-text whitespace-nowrap">{hero.titleAccent}</span>
+              {locale === 'en' ? <br className="hidden md:block" /> : null}
+              <span className="text-brand-mint">{hero.titleAccent}</span>
               {hero.titleBreakAfterAccent ? <br /> : null}
-              <span className="whitespace-nowrap">{hero.titleAfter}</span>
+              <span>{hero.titleAfter}</span>
             </h1>
 
-            <p className="mt-6 max-w-3xl text-[1.02rem] leading-relaxed text-white/55 md:text-[1.15rem]">
+            <p className="mt-6 max-w-3xl text-[1.02rem] leading-relaxed text-white/65 md:text-[1.15rem]">
               {hero.description}
             </p>
 
@@ -52,7 +41,7 @@ export async function Hero() {
                 asChild
                 size="lg"
                 variant="brand"
-                className="h-11 w-full rounded-full px-6 sm:w-auto"
+                className="h-11 w-full px-6 sm:w-auto"
               >
                 <Link href={`${localePath(locale)}#projects`}>
                   {hero.explore}
@@ -63,7 +52,7 @@ export async function Hero() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="h-11 w-full rounded-full border-white/15 bg-white/[0.03] px-6 text-white hover:border-white/30 hover:bg-white/[0.07] sm:w-auto"
+                className="h-11 w-full border-white/25 bg-white/[0.03] px-6 text-white hover:border-brand-mint hover:bg-white/[0.07] sm:w-auto"
               >
                 <Link href={siteConfig.github} target="_blank" rel="noreferrer">
                   <GitHubIcon className="size-4" />
@@ -73,16 +62,16 @@ export async function Hero() {
               </Button>
             </div>
 
-            <p className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-white/30">
+            <p className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-white/65">
               {hero.chips.map((chip, index) => (
                 <span key={chip} className="inline-flex items-center gap-1.5">
                   <span
                     className={
                       index === 0
-                        ? 'size-1.5 rounded-full bg-brand-mint'
+                        ? 'size-1.5 bg-brand-mint'
                         : index === 1
-                          ? 'size-1.5 rounded-full bg-brand-periwinkle'
-                          : 'size-1.5 rounded-full bg-[#4cc3ff]'
+                          ? 'size-1.5 bg-brand-periwinkle'
+                          : 'size-1.5 bg-[#4cc3ff]'
                     }
                   />
                   {chip}
@@ -94,7 +83,7 @@ export async function Hero() {
       </div>
 
       <div className="container-page">
-        <div className="grid grid-cols-2 border-b border-border md:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 border-2 border-foreground/15 bg-card shadow-[7px_7px_0_var(--brand-periwinkle)] md:mt-10 md:grid-cols-4">
           {hero.highlights.map((item, i) => (
             <div
               key={item.title}
@@ -106,13 +95,13 @@ export async function Hero() {
                 (i === 3 ? ' md:border-l' : '')
               }
             >
-              <p className="font-mono text-[10px] tracking-[0.14em] text-brand-periwinkle uppercase">
+              <p className="font-mono text-[10px] tracking-[0.14em] text-brand-periwinkle-ink uppercase dark:text-brand-periwinkle">
                 {item.kicker}
               </p>
               <p className="mt-1.5 font-display text-[1.05rem] font-semibold tracking-[-0.02em] text-foreground">
                 {item.title}
               </p>
-              <p className="mt-1 font-mono text-[11px] text-muted-foreground/80">{item.hint}</p>
+              <p className="mt-1 font-mono text-[11px] text-muted-foreground">{item.hint}</p>
             </div>
           ))}
         </div>

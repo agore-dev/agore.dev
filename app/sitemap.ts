@@ -1,5 +1,4 @@
 import type { MetadataRoute } from 'next';
-import { getPosts } from '@/lib/blog';
 import { localePath, locales } from '@/lib/i18n/config';
 import { siteUrl } from '@/lib/shared';
 
@@ -36,15 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     push('/', locale, { changeFrequency: 'weekly', priority: 1 });
     push('/principles', locale, { priority: 0.9 });
     push('/brand', locale, { priority: 0.8 });
-    push('/blog', locale, { priority: 0.8 });
-
-    for (const post of getPosts(locale)) {
-      push(`/blog/${post.slugs[0]}`, locale, {
-        lastModified: new Date(post.data.date),
-        changeFrequency: 'yearly',
-        priority: 0.6,
-      });
-    }
+    push('/about', locale, { priority: 0.7 });
   }
 
   return Array.from(new Map(entries.map((entry) => [entry.url, entry])).values());

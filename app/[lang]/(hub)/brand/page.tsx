@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight, FileCode2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import { BlurFade } from '@/components/magicui/blur-fade';
 import { LogoGuides } from '@/components/brand/logo-guides';
 import { LockupGuides } from '@/components/brand/lockup-guides';
 import { GraphicLanguage } from '@/components/brand/graphic-language';
-import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
 import { Button } from '@/components/ui/button';
 import { isLocale } from '@/lib/i18n/config';
 import { getDictionaryFor } from '@/lib/i18n/dictionaries';
@@ -38,33 +38,34 @@ export default async function BrandPage({ params }: { params: PageParams }) {
 
   return (
     <div>
-      <section className="noise relative overflow-hidden border-b border-white/5 bg-[#0a0f17] text-[#f4f7fb]">
-        <AnimatedGridPattern className="text-white/[0.08]" maxOpacity={0.16} numSquares={32} width={56} height={56} duration={7} />
-        <div className="pointer-events-none absolute -top-44 right-0 size-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(104,224,180,0.15),rgba(138,143,240,0.07),transparent)]" />
-        <div className="relative container-page grid items-center gap-12 py-20 md:py-28 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <span className="inline-flex rounded-full border border-white/12 bg-white/[0.045] px-3.5 py-1 font-mono text-[11px] tracking-[0.14em] text-brand-mint uppercase">
+      <section data-surface="dark" className="relative overflow-hidden border-b-2 border-brand-mint bg-[#0a0f17] text-[#f4f7fb]">
+        <div className="surface-grid pointer-events-none absolute inset-0 opacity-10" aria-hidden="true" />
+        <div className="relative container-page grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="min-w-0">
+            <span className="inline-flex border border-brand-mint bg-brand-mint px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#111318] uppercase shadow-[4px_4px_0_#8a8ff0]">
               {copy.eyebrow}
             </span>
-            <h1 className="display mt-7 text-white">
+            <h1 className="display mt-8 text-white">
               {copy.titleBefore}
-              <span className="gradient-text">{copy.titleAccent}</span>
+              <span className="text-brand-mint">{copy.titleAccent}</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-[1.02rem] leading-[1.8] text-white/60 md:text-[1.12rem]">
+            <p className="mt-6 max-w-2xl text-[1.02rem] leading-[1.8] text-white/65 md:text-[1.12rem]">
               {copy.description}
             </p>
-            <p className="mt-8 font-mono text-[11px] tracking-[0.12em] text-white/45">{copy.heroNote}</p>
+            <p className="mt-8 border-l-2 border-brand-periwinkle pl-4 font-mono text-[11px] tracking-[0.12em] text-white/50">{copy.heroNote}</p>
           </div>
-          <div className="lg:col-span-5">
-            <div className="border border-white/15 bg-[#f7f7f2] p-8 text-[#111318] shadow-[10px_10px_0_rgba(138,143,240,0.55)]">
-              <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-[#111318]/55">
-                <span>PRIMARY LOCKUP</span>
-                <span>SVG / 01</span>
+          <div className="min-w-0 pb-2 pr-1">
+            <div className="border-2 border-[#111318] bg-[#f7f7f2] text-[#111318] shadow-[10px_10px_0_#68e0b4]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111318] px-5 py-3 font-mono text-[10px] tracking-[0.14em] text-[#555961]">
+                <span lang="en">PRIMARY LOCKUP</span>
+                <span lang="en">SVG / 01</span>
               </div>
-              <img className="mt-12 w-full" src="/brand/agore-lockup.svg" alt="Agore" />
-              <div className="mt-12 flex gap-3 font-mono text-[10px] tracking-[0.12em] text-[#111318]/60">
-                <span className="border border-[#111318]/15 px-2.5 py-1">SKILL</span>
-                <span className="border border-[#111318]/15 px-2.5 py-1">EVAL</span>
+              <div className="px-7 py-10 sm:px-9">
+                <img className="w-full" src="/brand/agore-lockup.svg" alt="Agore" />
+                <div className="mt-10 flex flex-wrap gap-3 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#111318]">
+                  <span lang="en" className="border border-[#111318] bg-brand-mint px-2.5 py-1">SKILL</span>
+                  <span lang="en" className="border border-[#111318] bg-brand-periwinkle px-2.5 py-1">EVAL</span>
+                </div>
               </div>
             </div>
           </div>
@@ -72,36 +73,39 @@ export default async function BrandPage({ params }: { params: PageParams }) {
       </section>
 
       <section className="container-page py-16 md:py-24" aria-labelledby="brand-position">
-        <p className="eyebrow">{copy.positionEyebrow}</p>
+        <p className="eyebrow border-l-4 border-brand-mint pl-3">{copy.positionEyebrow}</p>
         <h2 id="brand-position" className="h2-display mt-5 max-w-4xl">{copy.positionTitle}</h2>
         <p className="lede mt-5">{copy.positionDescription}</p>
-        <div className="mt-12 grid border-t border-border sm:grid-cols-3">
-          {copy.principles.map((principle, index) => (
-            <article key={principle.title} className="border-b border-border py-7 sm:border-b-0 sm:px-7 sm:not-last:border-r sm:first:pl-0 sm:last:pr-0">
-              <span className="font-mono text-xs text-brand-mint">0{index + 1}</span>
-              <h3 className="mt-5 text-xl font-semibold">{principle.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{principle.text}</p>
-            </article>
-          ))}
-        </div>
+        <BlurFade className="mt-12">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-px border border-foreground/25 bg-border shadow-[7px_7px_0_var(--brand-periwinkle)]">
+            {copy.principles.map((principle, index) => (
+              <article key={principle.title} className="bg-card p-6 sm:p-7">
+                <span className="inline-flex min-w-8 justify-center border border-brand-mint bg-brand-mint px-1.5 py-1 font-mono text-xs font-semibold text-[#111318]">0{index + 1}</span>
+                <h3 className="mt-6 text-xl font-semibold">{principle.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{principle.text}</p>
+              </article>
+            ))}
+          </div>
+        </BlurFade>
       </section>
 
-      <section className="border-y border-border bg-muted/25 py-16 md:py-24" aria-labelledby="logo-construction">
+      <section className="border-y border-border bg-muted/30 py-16 md:py-24" aria-labelledby="logo-construction">
         <div className="container-page">
-          <p className="eyebrow">{copy.logoEyebrow}</p>
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
+          <p className="eyebrow border-l-4 border-brand-periwinkle pl-3">{copy.logoEyebrow}</p>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+            <div className="min-w-0">
               <h2 id="logo-construction" className="h2-display mt-5">{copy.logoTitle}</h2>
             </div>
-            <p className="lede lg:col-span-5">{copy.logoDescription}</p>
+            <p className="lede min-w-0">{copy.logoDescription}</p>
           </div>
-          <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-8">
+          <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
+            <div className="min-w-0">
               <LogoGuides
                 clearSpaceLabel={copy.clearSpaceLabel}
                 minimumLabel={copy.minimumLabel}
                 symbolMinimum={copy.symbolMinimum}
                 lockupMinimum={copy.lockupMinimum}
+                symbolAlt={copy.symbolAlt}
                 downloadLabel={copy.downloadSymbol}
               />
               <div className="mt-6 space-y-6">
@@ -110,13 +114,13 @@ export default async function BrandPage({ params }: { params: PageParams }) {
                 <LockupGuides title="AGORE | EVAL" src="/brand/agore-eval-lockup.svg" width={476.529} divider downloadHref="/brand/agore-eval-lockup.svg" downloadLabel={copy.downloadLockup} />
               </div>
             </div>
-            <div className="lg:col-span-4">
-              <h3 className="text-lg font-semibold">{copy.rulesTitle}</h3>
+            <div className="min-w-0 border border-foreground/25 bg-card p-6 shadow-[6px_6px_0_var(--brand-mint)]">
+              <h3 className="border-b border-border pb-5 text-lg font-semibold">{copy.rulesTitle}</h3>
               <ul className="mt-5 space-y-4">
                 {copy.rules.map((rule, index) => (
                   <li key={rule} className="flex gap-3 text-sm leading-7 text-muted-foreground">
                     <span className="mt-2 size-1.5 shrink-0 bg-brand-mint" aria-hidden="true" />
-                    <span><span className="mr-2 font-mono text-[10px] text-muted-foreground/60">0{index + 1}</span>{rule}</span>
+                    <span><span className="mr-2 font-mono text-[10px] text-muted-foreground">0{index + 1}</span>{rule}</span>
                   </li>
                 ))}
               </ul>
@@ -125,65 +129,67 @@ export default async function BrandPage({ params }: { params: PageParams }) {
         </div>
       </section>
 
-      <section className="border-y border-border bg-[#0a0f17] py-16 text-[#f4f7fb] md:py-24">
+      <section data-surface="dark" className="border-y-2 border-brand-periwinkle bg-[#0a0f17] py-16 text-[#f4f7fb] md:py-24">
         <div className="container-page">
-          <p className="eyebrow text-white/45">{copy.colorEyebrow}</p>
+          <p className="eyebrow border-l-4 border-brand-mint pl-3 text-white/55">{copy.colorEyebrow}</p>
           <h2 className="h2-display mt-5">{copy.colorTitle}</h2>
-          <p className="mt-5 max-w-2xl leading-7 text-white/55">{copy.colorDescription}</p>
-          <div className="mt-10 grid border border-white/15 sm:grid-cols-2 lg:grid-cols-4">
-            {colors.map((color) => (
-              <div key={color.name} className="flex min-h-52 flex-col justify-between border-white/15 p-5 not-last:border-b sm:not-last:border-r sm:not-last:border-b-0 lg:not-last:border-r lg:not-last:border-b-0" style={{ backgroundColor: color.hex, color: color.text }}>
-                <span className="font-mono text-xs">{color.hex}</span>
-                <span className="text-xl font-semibold">{color.name}</span>
-              </div>
-            ))}
-          </div>
+          <p className="mt-5 max-w-2xl leading-7 text-white/60">{copy.colorDescription}</p>
+          <BlurFade className="mt-10">
+            <div className="grid gap-px border-2 border-white/70 bg-white/70 shadow-[8px_8px_0_#8a8ff0] sm:grid-cols-2 lg:grid-cols-4">
+              {colors.map((color) => (
+                <div key={color.name} className="flex min-h-56 flex-col justify-between p-5" style={{ backgroundColor: color.hex, color: color.text }}>
+                  <span className="w-fit border border-current px-2 py-1 font-mono text-xs">{color.hex}</span>
+                  <span className="text-xl font-semibold">{color.name}</span>
+                </div>
+              ))}
+            </div>
+          </BlurFade>
         </div>
       </section>
 
       <section className="container-page py-16 md:py-24">
-        <p className="eyebrow">{copy.typeEyebrow}</p>
+        <p className="eyebrow border-l-4 border-brand-periwinkle pl-3">{copy.typeEyebrow}</p>
         <h2 className="h2-display mt-5 max-w-4xl">{copy.typeTitle}</h2>
         <p className="lede mt-5">{copy.typeDescription}</p>
-        <div className="mt-12 border border-border bg-card">
+        <div className="mt-12 border border-foreground/30 bg-card shadow-[8px_8px_0_var(--brand-periwinkle)]">
           <div className="border-b border-border p-7 sm:p-10">
-            <p className="font-display text-[clamp(2.1rem,5vw,4.5rem)] leading-tight font-semibold tracking-[-0.035em]">{copy.displaySample}</p>
+            <p lang="en" className="font-display text-[clamp(2.1rem,5vw,4.5rem)] leading-tight font-semibold tracking-[-0.035em]">{copy.displaySample}</p>
           </div>
-          <div className="grid sm:grid-cols-2">
-            <p className="border-b border-border p-5 font-sans text-sm sm:border-r sm:border-b-0">{copy.sansLabel}</p>
-            <p className="p-5 font-mono text-sm">{copy.monoLabel}</p>
+          <div className="grid gap-px bg-border sm:grid-cols-2">
+            <p className="bg-card p-5 font-sans text-sm">{copy.sansLabel}</p>
+            <p className="bg-card p-5 font-mono text-sm">{copy.monoLabel}</p>
           </div>
         </div>
       </section>
 
-      <section className="border-y border-white/5 bg-[#0a0f17] py-16 text-[#f4f7fb] md:py-24" aria-labelledby="graphic-language">
+      <section data-surface="dark" className="border-y-2 border-brand-mint bg-[#0a0f17] py-16 text-[#f4f7fb] md:py-24" aria-labelledby="graphic-language">
         <div className="container-page">
-          <p className="eyebrow text-white/45">{copy.graphicEyebrow}</p>
+          <p className="eyebrow border-l-4 border-brand-periwinkle pl-3 text-white/55">{copy.graphicEyebrow}</p>
           <h2 id="graphic-language" className="h2-display mt-5">{copy.graphicTitle}</h2>
           <p className="mt-5 max-w-2xl leading-7 text-white/55">{copy.graphicDescription}</p>
-          <div className="mt-12">
+          <BlurFade className="mt-12">
             <GraphicLanguage items={copy.graphicItems} />
-          </div>
+          </BlurFade>
         </div>
       </section>
 
       <section className="border-t border-border bg-muted/30 py-16 md:py-20">
-        <div className="container-page grid items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <p className="eyebrow">{copy.registryEyebrow}</p>
+        <div className="container-page grid items-end gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <div className="min-w-0">
+            <p className="eyebrow border-l-4 border-brand-mint pl-3">{copy.registryEyebrow}</p>
             <h2 className="h2-display mt-5">{copy.registryTitle}</h2>
             <p className="lede mt-5">{copy.registryDescription}</p>
-            <div className="mt-8 overflow-x-auto border border-border bg-[#0a0f17] p-5 font-mono text-xs text-brand-mint">
-              <span className="mr-2 select-none text-white/45">$</span>{copy.registryCommand}
+            <div className="mt-8 overflow-x-auto border border-foreground/30 bg-[#0a0f17] p-5 font-mono text-xs whitespace-pre-wrap break-words text-brand-mint shadow-[6px_6px_0_var(--brand-mint)]">
+              <span className="mr-2 select-none text-white/65">$</span>{copy.registryCommand}
             </div>
-            <p className="mt-4 font-mono text-[10px] tracking-[0.08em] text-muted-foreground">{copy.registryNote}</p>
+            <p className="mt-5 font-mono text-[10px] tracking-[0.08em] text-muted-foreground">{copy.registryNote}</p>
           </div>
-          <div className="lg:col-span-4 lg:text-right">
-            <Button asChild size="lg" className="rounded-full">
+          <div className="min-w-0 lg:text-right">
+            <Button asChild size="lg" className="h-auto min-h-12 max-w-full min-w-0 shrink flex-wrap whitespace-normal break-words rounded-none border border-brand-mint bg-brand-mint px-5 py-3 text-center font-mono leading-snug text-[#111318] shadow-[5px_5px_0_#8a8ff0] transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-mint hover:shadow-[7px_7px_0_#8a8ff0] active:translate-x-0 active:translate-y-0 active:shadow-[3px_3px_0_#8a8ff0]">
               <a href="https://github.com/agore-dev/agore.dev/blob/main/docs/shadcn-registry.md" target="_blank" rel="noreferrer">
-                <FileCode2 className="size-4" />
-                {copy.registryCta}
-                <ArrowUpRight className="size-4" />
+                <FileCode2 className="size-4 shrink-0" />
+                <span className="min-w-0 break-words">{copy.registryCta}</span>
+                <ArrowUpRight className="size-4 shrink-0" />
               </a>
             </Button>
           </div>

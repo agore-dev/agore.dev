@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, GitFork, Heart, KeyRound, Layers, ShieldCheck } from 'lucide-react';
-import { Meteors } from '@/components/magicui/meteors';
+import { BlurFade } from '@/components/magicui/blur-fade';
 import { Button } from '@/components/ui/button';
 import { GitHubIcon } from '@/components/brand/social-icons';
 import { localePath } from '@/lib/i18n/config';
@@ -13,25 +13,23 @@ export async function OpenSourceCta() {
   const icons = [ShieldCheck, Layers, KeyRound, GitFork, Heart];
 
   return (
-    <section className="relative overflow-hidden border-t border-white/5 bg-[#0a0f17] text-white">
-      <Meteors number={18} className="absolute inset-0 overflow-hidden" />
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(104,224,180,0.16),transparent)]" />
-      <div className="surface-grid pointer-events-none absolute inset-0 opacity-[0.12] [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]" />
-
-      <div className="relative container-page py-20 text-center md:py-24">
-        <div className="relative mx-auto max-w-2xl">
-          <p className="eyebrow justify-center text-white/40">{copy.eyebrow}</p>
-          <h2 className="h2-display mt-4 text-white">
+    <section data-surface="dark" className="border-t-2 border-brand-periwinkle bg-[#0a0f17] text-white">
+      <div className="container-page py-20 text-center md:py-24">
+        <BlurFade className="mx-auto max-w-2xl" delay={0.04}>
+          <p className="eyebrow justify-center border border-brand-mint bg-brand-mint px-3 py-1.5 text-[#111318] shadow-[4px_4px_0_#8a8ff0]">
+            {copy.eyebrow}
+          </p>
+          <h2 className="h2-display mt-6 text-white">
             {copy.titleBefore}
             <br />
-            <span className="gradient-text">{copy.titleAccent}</span>
+            <span className="text-brand-mint">{copy.titleAccent}</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-[0.95rem] leading-relaxed text-white/50">
+          <p className="mx-auto mt-5 max-w-xl text-[0.95rem] leading-relaxed text-white/60">
             {copy.description}
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild size="lg" variant="brand" className="h-11 w-full rounded-full px-6 sm:w-auto">
+            <Button asChild size="lg" variant="brand" className="h-11 w-full px-6 sm:w-auto">
               <Link href={siteConfig.github} target="_blank" rel="noreferrer">
                 <GitHubIcon className="size-4" />
                 {copy.githubOrg}
@@ -42,13 +40,13 @@ export async function OpenSourceCta() {
               asChild
               size="lg"
               variant="outline"
-              className="h-11 w-full rounded-full border-white/15 bg-white/[0.03] px-6 text-white hover:border-white/30 hover:bg-white/[0.07] sm:w-auto"
+              className="h-11 w-full border-white/25 bg-white/[0.03] px-6 text-white hover:border-brand-mint hover:bg-white/[0.07] sm:w-auto"
             >
               <Link href={localePath(locale, '/principles')}>{copy.browse}</Link>
             </Button>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[11px] text-white/35">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[11px] text-white/65">
             {copy.chips.map((chip, index) => {
               const Icon = icons[index] ?? ShieldCheck;
               return (
@@ -59,7 +57,7 @@ export async function OpenSourceCta() {
               );
             })}
           </div>
-        </div>
+        </BlurFade>
       </div>
     </section>
   );

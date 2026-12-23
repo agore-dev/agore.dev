@@ -1,13 +1,37 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/jetbrains-mono';
-import '@fontsource/noto-serif/700.css';
+import localFont from 'next/font/local';
 import '@fontsource/noto-serif-sc/700.css';
 import '../global.css';
 import { htmlLang, isLocale, localePath, locales, type Locale } from '@/lib/i18n/config';
 import { getDictionaryFor } from '@/lib/i18n/dictionaries';
 import { siteConfig } from '@/lib/shared';
+
+const inter = localFont({
+  src: '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+  weight: '100 900',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-inter',
+});
+
+const jetbrainsMono = localFont({
+  src: '../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
+  weight: '100 800',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
+});
+
+const notoSerif = localFont({
+  src: '../../node_modules/@fontsource/noto-serif/files/noto-serif-latin-700-normal.woff2',
+  weight: '700',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-noto-serif',
+});
+
+const fontVariables = [inter.variable, jetbrainsMono.variable, notoSerif.variable].join(' ');
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -59,7 +83,6 @@ export async function generateMetadata({
         zh: localePath('zh'),
         'x-default': localePath('en'),
       },
-      types: { 'application/rss+xml': localePath(lang, '/blog/rss.xml') },
     },
     icons: {
       icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
@@ -86,7 +109,7 @@ export async function generateMetadata({
       title: dict.meta.title,
       description: dict.meta.description,
       images: ['/og.png'],
-      creator: '@agoredev',
+      creator: '@yufeiminds',
     },
     robots: {
       index: true,
@@ -116,7 +139,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={htmlLang[locale]} suppressHydrationWarning>
+    <html lang={htmlLang[locale]} className={fontVariables} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col font-sans">
         {children}
         <script

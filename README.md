@@ -28,7 +28,7 @@
 
 <p><strong>Open-source tools for Agent engineering — clear boundaries, zero framework lock-in.</strong></p>
 
-[Website](https://agore.dev/en) · [Principles](https://agore.dev/en/principles) · [Blog](https://agore.dev/en/blog) · [agore-skill Docs](https://skill.agore.dev/en/docs) · [agore-eval Docs](https://eval.agore.dev/en/docs) · [X @yufeiminds](https://x.com/yufeiminds)
+[Website](https://agore.dev/en) · [Principles](https://agore.dev/en/principles) · [About](https://agore.dev/en/about) · [agore-skill Docs](https://skill.agore.dev/en/docs) · [agore-eval Docs](https://eval.agore.dev/en/docs) · [X @yufeiminds](https://x.com/yufeiminds)
 
 </div>
 
@@ -36,17 +36,17 @@
 
 ## Overview
 
-**`agore.dev`** is the official ecosystem hub for **Agore** — a collection of small, standalone open-source CLIs engineered for clear, reproducible Agent workflows. It serves the bilingual landing portal, design principles, and engineering blog while delegating full product documentation to each project's dedicated subdomain. The same static deployment also publishes Agore's native **shadcn UI registry** (`/r/*.json`), keeping shared brand tokens and shell components consistent across every Agore site.
+**`agore.dev`** is the official ecosystem hub for **Agore** — a collection of small, standalone open-source CLIs engineered for clear, reproducible Agent workflows. It serves the bilingual landing portal, design principles, brand assets, and organization information while delegating full product documentation to each project's dedicated subdomain. The same static deployment also publishes Agore's native **shadcn UI registry** (`/r/*.json`), keeping shared brand tokens and shell components consistent across every Agore site.
 
 ## Documentation & Community
 
-Visit **[agore.dev](https://agore.dev/en)** to explore the ecosystem, design principles, blog, and product documentation portals:
+Visit **[agore.dev](https://agore.dev/en)** to explore the ecosystem, design principles, brand assets, and product documentation portals:
 
 | Resource | Description |
 | --- | --- |
 | [agore.dev](https://agore.dev/en) | Official bilingual hub landing page and project showcase |
 | [Design Principles](https://agore.dev/en/principles) | Origin, boundary philosophy, craft standards, and dogfooding ethos |
-| [Engineering Blog](https://agore.dev/en/blog) | Design notes, release updates, and essays (with RSS) |
+| [About](https://agore.dev/en/about) | XaC Labs and official contact channels |
 | [agore-skill Docs](https://skill.agore.dev/en/docs) | Documentation and CLI reference for Agent Skill lifecycle tooling |
 | [agore-eval Docs](https://eval.agore.dev/en/docs) | Documentation for non-intrusive, black-box Agent & MCP evaluation |
 | [shadcn Registry](https://agore.dev/r/registry.json) | Public native shadcn manifest for shared Agore UI components |

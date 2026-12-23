@@ -22,6 +22,7 @@ export function hubFooterProps(dict: Dictionary, locale: Locale): AgoreFooterPro
     {
       title: dict.footer.ecosystem,
       links: [
+        { label: dict.nav.about, href: localePath(locale, '/about') },
         { label: dict.footer.principles, href: localePath(locale, '/principles') },
         { label: dict.nav.brand, href: localePath(locale, '/brand') },
         { label: dict.footer.faq, href: `${localePath(locale)}#faq` },
@@ -33,17 +34,11 @@ export function hubFooterProps(dict: Dictionary, locale: Locale): AgoreFooterPro
       ],
     },
     {
-      title: dict.footer.writing,
-      links: [
-        { label: dict.footer.blog, href: localePath(locale, '/blog') },
-        { label: dict.footer.rss, href: localePath(locale, '/blog/rss.xml') },
-      ],
-    },
-    {
       title: dict.footer.community,
       links: [
         { label: dict.footer.github, href: siteConfig.github, external: true },
         { label: dict.footer.x, href: siteConfig.x, external: true },
+        { label: dict.footer.discord, href: siteConfig.discord, external: true },
         { label: dict.footer.contribute, href: siteConfig.github, external: true },
       ],
     },
@@ -53,6 +48,7 @@ export function hubFooterProps(dict: Dictionary, locale: Locale): AgoreFooterPro
     productName: 'Agore',
     description: dict.footer.description,
     homeHref: localePath(locale),
+    homeLabel: dict.nav.home,
     note: `${dict.footer.apache} · ${dict.footer.builtInOpen}`,
     columns,
   };

@@ -10,7 +10,6 @@ export function localeAlternates(locale: Locale, path = '/'): Metadata['alternat
       zh: localePath('zh', clean || '/'),
       'x-default': localePath('en', clean || '/'),
     },
-    types: { 'application/rss+xml': localePath(locale, '/blog/rss.xml') },
   };
 }
 
