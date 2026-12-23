@@ -28,7 +28,7 @@
 
 <p><strong>面向 Agent 工程的开源工具——清晰边界，无框架绑定。</strong></p>
 
-[官网](https://agore.dev/zh) · [设计原则](https://agore.dev/zh/principles) · [工程博客](https://agore.dev/zh/blog) · [agore-skill 文档](https://skill.agore.dev/zh/docs) · [agore-eval 文档](https://eval.agore.dev/zh/docs) · [X @yufeiminds](https://x.com/yufeiminds)
+[官网](https://agore.dev/zh) · [设计原则](https://agore.dev/zh/principles) · [关于](https://agore.dev/zh/about) · [agore-skill 文档](https://skill.agore.dev/zh/docs) · [agore-eval 文档](https://eval.agore.dev/zh/docs) · [X @yufeiminds](https://x.com/yufeiminds)
 
 </div>
 
@@ -46,7 +46,7 @@
 | --- | --- |
 | [agore.dev](https://agore.dev/zh) | 中英双语生态主页与项目展示 |
 | [设计原则](https://agore.dev/zh/principles) | 品牌起源、克制与边界理念、工程品味与自用验证哲学 |
-| [工程博客](https://agore.dev/zh/blog) | 设计笔记、版本动态与工程思考（支持 RSS） |
+| [关于](https://agore.dev/zh/about) | XaC Labs 与官方联系方式 |
 | [agore-skill 文档](https://skill.agore.dev/zh/docs) | Agent Skill 生命周期 CLI 的完整文档与命令参考 |
 | [agore-eval 文档](https://eval.agore.dev/zh/docs) | 无侵入、黑盒 Agent 与 MCP 评测框架文档 |
 | [shadcn 注册表](https://agore.dev/r/registry.json) | 公开的原生 shadcn 清单，供 Agore 共享 UI 组件复用 |

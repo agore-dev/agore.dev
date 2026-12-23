@@ -18,22 +18,25 @@ export default async function NotFound() {
   return (
     <Providers>
     <>
+      <a href="#main-content" className="skip-link">{dict.nav.skipToContent}</a>
       <SiteHeader dict={{ nav: dict.nav, language: dict.language, theme: dict.theme }} />
-      <main className="flex flex-1 items-center justify-center px-5 py-24">
-        <div className="mx-auto max-w-lg text-center">
-          <AgoreMark className="mx-auto size-16 opacity-70" />
+      <main id="main-content" tabIndex={-1} className="relative flex flex-1 items-center justify-center overflow-hidden bg-muted/20 px-5 py-24">
+        <div className="relative mx-auto max-w-lg text-center">
+          <div className="mx-auto flex size-20 items-center justify-center border border-foreground/20 bg-card shadow-[5px_5px_0_var(--brand-mint)]">
+            <AgoreMark className="size-14 opacity-80" />
+          </div>
           <p className="eyebrow mt-8 justify-center">{copy.eyebrow}</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
             {copy.title}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-2">
-            <Button asChild className="rounded-full">
+            <Button asChild>
               <Link href={`${localePath(locale)}#projects`}>
                 <Boxes className="size-4" /> {copy.browseProjects}
               </Link>
             </Button>
-            <Button asChild variant="outline" className="rounded-full">
+            <Button asChild variant="outline">
               <Link href={localePath(locale, '/principles')}>
                 {copy.principles} <ArrowRight className="size-4" />
               </Link>
@@ -49,8 +52,8 @@ export default async function NotFound() {
                 {project.domain}
               </Link>
             ))}
-            <Link href={localePath(locale, '/blog')} className="hover:text-foreground">
-              {copy.blog}
+            <Link href={localePath(locale, '/about')} className="hover:text-foreground">
+              {dict.nav.about}
             </Link>
             <Link
               href={siteConfig.github}

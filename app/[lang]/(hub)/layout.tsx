@@ -10,8 +10,9 @@ export default async function HomeLayout({ children }: { children: React.ReactNo
   return (
     <Providers>
       <div className="flex flex-1 flex-col">
+        <a href="#main-content" className="skip-link">{dict.nav.skipToContent}</a>
         <SiteHeader dict={{ nav: dict.nav, language: dict.language, theme: dict.theme }} />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <AgoreFooter {...hubFooterProps(dict, locale)} />
       </div>
     </Providers>

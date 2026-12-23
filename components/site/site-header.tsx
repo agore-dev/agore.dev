@@ -12,6 +12,7 @@ import { siteConfig } from '@/lib/shared';
 import { AgoreHeader } from '@/components/agore/agore-header';
 import { AgoreLanguageSwitcher } from '@/components/agore/agore-language-switcher';
 import { AgoreThemeToggle } from '@/components/agore/agore-theme-toggle';
+import { ProjectNav } from '@/components/site/project-nav';
 
 type HeaderDict = Pick<Dictionary, 'nav' | 'language' | 'theme'>;
 
@@ -23,7 +24,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
 
   const navItems = [
     { label: dict.nav.principles, href: localePath(locale, '/principles') },
-    { label: dict.nav.blog, href: localePath(locale, '/blog') },
+    { label: dict.nav.about, href: localePath(locale, '/about') },
   ].map((item) => {
     const target = stripLocale(item.href);
     return {
@@ -35,9 +36,13 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
   return (
     <AgoreHeader
       homeHref={localePath(locale)}
+      brandLabel={dict.nav.home}
       navLabel={dict.nav.main}
       navItems={navItems}
+      navContent={<ProjectNav locale={locale} label={dict.nav.projects} sitesLabel={dict.nav.projectSites} />}
       menuLabel={dict.nav.openMenu}
+      closeMenuLabel={dict.nav.closeMenu}
+      menuDialogLabel={dict.nav.mobileMenu}
       actions={
         <>
           <Link
@@ -45,7 +50,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
             target="_blank"
             rel="noreferrer"
             aria-label={dict.nav.github}
-            className="hidden size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+            className="hidden size-8 items-center justify-center rounded-none border border-transparent text-muted-foreground transition-colors hover:border-foreground/15 hover:bg-muted hover:text-foreground sm:inline-flex"
           >
             <GitHubIcon className="size-[17px]" />
           </Link>
@@ -55,6 +60,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
               value: l,
               label: localeShortLabels[l],
               href: swapLocalePath(pathname, l),
+              lang: l === 'zh' ? 'zh-CN' : 'en',
               active: l === locale,
             }))}
             onSelect={(value) => {
@@ -65,7 +71,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
         </>
       }
       cta={
-        <Button asChild size="sm" className="hidden h-8 rounded-full px-4 sm:inline-flex">
+        <Button asChild size="sm" className="hidden h-8 px-4 sm:inline-flex">
           <Link href={`${localePath(locale)}#projects`}>
             {dict.nav.viewProjects}
             <ArrowUpRight className="size-3.5" />
@@ -92,30 +98,30 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
             <Link href={localePath(locale, '/brand')} className="hover:text-foreground">
               {dict.nav.brand}
             </Link>
-            <Link href={localePath(locale, '/blog')} className="hover:text-foreground">
-              {dict.nav.blog}
+            <Link href={localePath(locale, '/about')} className="hover:text-foreground">
+              {dict.nav.about}
             </Link>
           </div>
         </>
       }
     >
-      <p className="px-3 pb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+      <p className="border-b border-border px-3 pb-2 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
         {dict.nav.projectSites}
       </p>
       {projects.map((project) => (
         <Link
           key={project.name}
           href={projectUrl(locale, project)}
-          className="flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-muted"
+          className="flex items-start gap-3 rounded-none border border-transparent px-3 py-2.5 transition-colors hover:border-foreground/15 hover:bg-muted"
         >
-          <project.icon className="mt-0.5 size-4 text-brand-mint" />
+          <project.icon className={project.accent === 'mint' ? 'mt-0.5 size-4 text-brand-mint-ink dark:text-brand-mint' : 'mt-0.5 size-4 text-brand-periwinkle-ink dark:text-brand-periwinkle'} />
           <span className="min-w-0">
             <span className="block text-sm font-medium">{project.name}</span>
             <span className="block font-mono text-[10px] text-muted-foreground">
               {project.domain}
             </span>
           </span>
-          <ArrowUpRight className="ml-auto mt-0.5 size-3.5 text-muted-foreground/50" />
+          <ArrowUpRight className="ml-auto mt-0.5 size-3.5 text-muted-foreground/70" />
         </Link>
       ))}
     </AgoreHeader>

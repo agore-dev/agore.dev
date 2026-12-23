@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { AnimatedGridPattern } from '@/components/magicui/animated-grid-pattern';
 import { BlurFade } from '@/components/magicui/blur-fade';
-import { BorderBeam } from '@/components/magicui/border-beam';
 import {
   BoundariesVisual,
   DogfoodVisual,
@@ -52,28 +50,17 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
   return (
     <div>
       {/* Full-bleed dark editorial hero */}
-      <section className="noise relative overflow-hidden border-b border-white/5 bg-[#0a0f17] text-[#f4f7fb]">
-        <AnimatedGridPattern
-          className="text-white/[0.08]"
-          maxOpacity={0.18}
-          numSquares={36}
-          width={56}
-          height={56}
-          duration={6}
-        />
-        <div className="pointer-events-none absolute -top-44 left-1/2 h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(104,224,180,0.20),rgba(138,143,240,0.08),transparent)]" />
-        <div className="pointer-events-none absolute -right-32 bottom-0 size-[380px] rounded-full bg-[radial-gradient(closest-side,rgba(138,143,240,0.16),transparent)]" />
-
-        <div className="relative container-page py-20 md:py-28">
+      <section data-surface="dark" className="border-b-2 border-brand-mint bg-[#0a0f17] text-[#f4f7fb]">
+        <div className="container-page py-20 md:py-28">
           <div className="max-w-4xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.045] px-3.5 py-1 font-mono text-[11px] tracking-[0.14em] text-brand-mint uppercase">
+            <span className="inline-flex border border-brand-mint bg-brand-mint px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#111318] uppercase shadow-[4px_4px_0_#8a8ff0]">
               {copy.eyebrow}
             </span>
-            <h1 className="display mt-7 text-white">
+            <h1 className="display mt-8 text-white">
               {copy.titleBefore}
-              <span className="gradient-text">{copy.titleAccent}</span>
+              <span className="text-brand-mint">{copy.titleAccent}</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-[1.02rem] leading-[1.8] text-white/60 md:text-[1.12rem]">
+            <p className="mt-6 max-w-2xl text-[1.02rem] leading-[1.8] text-white/65 md:text-[1.12rem]">
               {copy.description}
             </p>
 
@@ -83,7 +70,7 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
                 <a
                   key={anchor.href}
                   href={anchor.href}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-white/70 transition-colors hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+                  className="inline-flex items-center gap-2 border border-white/20 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-white/70 transition-colors hover:border-brand-mint hover:bg-brand-mint/10 hover:text-white"
                 >
                   <span className="text-brand-mint">{anchor.num}</span>
                   <span>{anchor.label}</span>
@@ -99,7 +86,7 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14">
           <BlurFade delay={0.04}>
             <div>
-              <p className="eyebrow">{copy.originEyebrow}</p>
+              <p className="eyebrow border-l-4 border-brand-mint pl-3">{copy.originEyebrow}</p>
               <h2 className="h2-display mt-4">{copy.originTitle}</h2>
               {copy.originParagraphs.map((paragraph) => (
                 <p
@@ -120,31 +107,34 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
       {/* 02 · Design Principles — alternating visual story blocks */}
       <section
         id="design-principles"
-        className="border-t border-border bg-muted/20 py-16 md:py-24"
+        className="border-t-2 border-brand-periwinkle bg-[#0a0f17] py-16 text-[#f4f7fb] md:py-24"
       >
         <div className="container-page">
           <div className="max-w-2xl">
-            <p className="eyebrow">{copy.principlesEyebrow}</p>
-            <h2 className="h2-display mt-4">{copy.principlesTitle}</h2>
+            <p className="eyebrow border-l-4 border-brand-periwinkle pl-3 text-white/70">{copy.principlesEyebrow}</p>
+            <h2 className="h2-display mt-4 text-white">{copy.principlesTitle}</h2>
           </div>
 
           <div className="mt-12 space-y-8 md:space-y-12">
             {copy.principles.map((item, index) => {
               const reversed = index % 2 === 1;
+              const accentClass = reversed
+                ? 'border-brand-periwinkle bg-brand-periwinkle'
+                : 'border-brand-mint bg-brand-mint';
+              const accentText = reversed
+                ? 'text-brand-periwinkle-ink dark:text-brand-periwinkle'
+                : 'text-brand-mint-ink dark:text-brand-mint';
               return (
                 <BlurFade key={item.title} delay={0.05 + index * 0.06}>
                   <article
                     id={`principle-${index + 1}`}
-                    className="relative scroll-mt-24 overflow-hidden rounded-3xl border border-border bg-card shadow-sm"
+                    className={cn(
+                      'relative scroll-mt-24 overflow-hidden border-2 border-foreground/20 bg-card text-foreground',
+                      reversed
+                        ? 'shadow-[8px_8px_0_var(--brand-periwinkle)]'
+                        : 'shadow-[8px_8px_0_var(--brand-mint)]',
+                    )}
                   >
-                    <BorderBeam
-                      size={220}
-                      duration={14}
-                      delay={index * 3}
-                      borderRadius={24}
-                      colorFrom={index === 1 ? 'var(--brand-periwinkle)' : 'var(--brand-mint)'}
-                      colorTo={index === 1 ? 'var(--brand-mint)' : 'var(--brand-periwinkle)'}
-                    />
                     <div className="grid lg:grid-cols-12">
                       {/* Concise editorial column */}
                       <div
@@ -155,16 +145,21 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
                       >
                         <div>
                           <div className="flex items-center gap-3">
-                            <span className="font-mono text-[2.2rem] leading-none font-bold tracking-[-0.05em] text-foreground/15">
+                            <span
+                              className={cn(
+                                'inline-flex min-w-11 justify-center border px-2 py-1.5 font-mono text-[13px] leading-none font-semibold tracking-[0.08em] text-[#111318]',
+                                accentClass,
+                              )}
+                            >
                               {String(index + 1).padStart(2, '0')}
                             </span>
-                            <span className="h-px flex-1 bg-border" />
-                            <span className="font-mono text-[10px] tracking-[0.16em] text-[#0b6b4b] uppercase dark:text-brand-mint">
+                            <span className="h-px flex-1 bg-foreground/15" />
+                            <span className={cn('font-mono text-[10px] tracking-[0.16em] uppercase', accentText)}>
                               {item.kicker}
                             </span>
                           </div>
 
-                          <h3 className="mt-6 text-[1.5rem] leading-[1.25] font-semibold tracking-[-0.03em] text-foreground md:text-[1.75rem]">
+                          <h3 className="mt-6 text-[1.5rem] leading-[1.25] font-semibold tracking-[-0.03em] break-words text-foreground md:text-[1.75rem]">
                             {item.title}
                           </h3>
 
@@ -173,11 +168,11 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
                           </p>
                         </div>
 
-                        <div className="mt-7 flex flex-wrap gap-2 border-t border-border pt-6">
+                        <div className="mt-7 flex flex-wrap gap-2 border-t border-foreground/15 pt-6">
                           {item.keywords.map((kw) => (
                             <span
                               key={kw}
-                              className="rounded-full border border-border bg-muted/45 px-3 py-1 font-mono text-[11px] text-foreground/75"
+                              className="border border-foreground/20 bg-muted/45 px-3 py-1 font-mono text-[11px] text-foreground/75"
                             >
                               {kw}
                             </span>
@@ -188,7 +183,7 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
                       {/* Bespoke dark visual canvas */}
                       <div
                         className={cn(
-                          'border-t border-border lg:col-span-7 lg:border-t-0',
+                          'min-w-0 border-t border-foreground/20 lg:col-span-7 lg:border-t-0',
                           reversed ? 'lg:order-1 lg:border-r' : 'lg:border-l',
                         )}
                       >
@@ -202,26 +197,28 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
           </div>
 
           {/* Bottom CTA */}
-          <div className="mt-16 flex flex-col items-start justify-between gap-5 rounded-3xl border border-border bg-card p-7 sm:flex-row sm:items-center md:p-9">
-            <div>
-              <h2 className="text-[1.2rem] font-semibold">{copy.ctaTitle}</h2>
-              <p className="mt-1.5 text-[13px] text-muted-foreground">{copy.ctaText}</p>
+          <BlurFade className="mt-16" delay={0.04}>
+            <div className="flex flex-col items-start justify-between gap-5 border-2 border-foreground/20 bg-card p-7 text-foreground shadow-[7px_7px_0_var(--brand-periwinkle)] sm:flex-row sm:items-center md:p-9">
+              <div>
+                <h2 className="text-[1.2rem] font-semibold">{copy.ctaTitle}</h2>
+                <p className="mt-1.5 text-[13px] text-muted-foreground">{copy.ctaText}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Button asChild>
+                  <Link href={`${localePath(locale)}#projects`}>
+                    {copy.exploreProjects}
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href={siteConfig.github} target="_blank" rel="noreferrer">
+                    {copy.githubOrg}
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Button asChild className="rounded-full">
-                <Link href={`${localePath(locale)}#projects`}>
-                  {copy.exploreProjects}
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" className="rounded-full">
-                <Link href={siteConfig.github} target="_blank" rel="noreferrer">
-                  {copy.githubOrg}
-                  <ArrowUpRight className="size-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
+          </BlurFade>
         </div>
       </section>
     </div>

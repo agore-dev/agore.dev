@@ -8,5 +8,7 @@ export const siteConfig = {
     'Agore is an open-source ecosystem for building and evaluating AI agents. Explore composable tools like agore-skill and agore-eval—engineered to work independently or together under Apache-2.0.',
   url: siteUrl,
   github: 'https://github.com/agore-dev',
-  x: 'https://x.com/agoredev',
+  x: 'https://x.com/yufeiminds',
+  discord: 'https://discord.gg/aGnRDDmqk',
+  xac: 'https://xaclabs.dev',
 };

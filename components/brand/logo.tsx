@@ -12,6 +12,7 @@ export function AgoreLogo({
   markClassName,
   wordClassName: _wordClassName,
   href = '/',
+  homeLabel = 'Agore home',
 }: {
   brandName?: string;
   brandProduct?: string;
@@ -20,6 +21,7 @@ export function AgoreLogo({
   markClassName?: string;
   wordClassName?: string;
   href?: string | null;
+  homeLabel?: string;
 }) {
   const height = markClassName?.startsWith('size-') ? `${Number(markClassName.slice(5)) * 0.25}rem` : '1.5rem';
   const product = brandProduct?.toLowerCase();
@@ -37,8 +39,8 @@ export function AgoreLogo({
   return (
     <Link
       href={href}
-      aria-label="Agore home"
-      className="rounded-md transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      aria-label={homeLabel}
+      className="inline-flex items-center rounded-none transition-opacity hover:opacity-80"
     >
       {inner}
     </Link>

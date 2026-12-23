@@ -2,10 +2,10 @@ type GraphicItem = { title: string; text: string };
 
 export function GraphicLanguage({ items }: { items: GraphicItem[] }) {
   return (
-    <div className="grid border border-white/15 sm:grid-cols-3">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-px border border-white/35 bg-white/20 shadow-[7px_7px_0_#68e0b4]">
       {items.map((item, index) => (
-        <article key={item.title} className="border-white/15 p-6 not-last:border-b sm:not-last:border-r sm:not-last:border-b-0">
-          <div className="relative h-36 overflow-hidden border border-white/10 bg-white/[0.025]">
+        <article key={item.title} className="bg-[#0d121a] p-6">
+          <div className="relative h-36 overflow-hidden border border-white/20 bg-[#0a0f17]">
             {index === 0 ? (
               <svg className="h-full w-full" viewBox="0 0 240 144" aria-hidden="true">
                 <g fill="none" stroke="#A1A1AA" stroke-opacity=".45">
@@ -34,7 +34,7 @@ export function GraphicLanguage({ items }: { items: GraphicItem[] }) {
             )}
           </div>
           <h3 className="mt-6 text-lg font-semibold">{item.title}</h3>
-          <p className="mt-2 text-sm leading-6 text-white/50">{item.text}</p>
+          <p className="mt-2 text-sm leading-6 text-white/65">{item.text}</p>
         </article>
       ))}
     </div>

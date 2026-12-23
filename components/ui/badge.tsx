@@ -4,16 +4,16 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide whitespace-nowrap transition-colors [&>svg]:pointer-events-none [&>svg]:size-3',
+  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-none border px-2.5 py-0.5 text-[0.6875rem] font-medium tracking-wide whitespace-nowrap transition-colors [&>svg]:pointer-events-none [&>svg]:size-3',
   {
     variants: {
       variant: {
         default: 'border-transparent bg-primary text-primary-foreground',
         secondary: 'border-transparent bg-secondary text-secondary-foreground',
-        outline: 'border-border bg-transparent text-muted-foreground',
-        mint: 'border-brand-mint/30 bg-brand-mint/12 text-[#0b6b4b] dark:text-brand-mint',
+        outline: 'border-foreground/20 bg-transparent text-muted-foreground',
+        mint: 'border-brand-mint/40 bg-brand-mint/15 text-[#0b6b4b] dark:text-brand-mint',
         violet:
-          'border-brand-periwinkle/30 bg-brand-periwinkle/12 text-[#5146b8] dark:text-[#b6b9ff]',
+          'border-brand-periwinkle/40 bg-brand-periwinkle/15 text-[#5146b8] dark:text-[#b6b9ff]',
         muted: 'border-transparent bg-muted text-muted-foreground',
       },
     },
