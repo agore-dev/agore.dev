@@ -199,7 +199,7 @@ export function AgoreHeader({
         <div className="fixed inset-0 z-50 md:hidden">
           <div aria-hidden="true" onClick={() => setOpen(false)} className="absolute inset-0 bg-foreground/40 backdrop-blur-sm" />
           <aside ref={drawerRef} id="agore-mobile-menu" role="dialog" aria-modal="true" aria-label={menuDialogLabel} tabIndex={-1}
-            className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col border-l-2 border-brand-mint bg-background shadow-2xl">
+            className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col border-l border-border bg-background shadow-2xl">
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
               <Link href={homeHref} aria-label={brandLabel} onClick={() => setOpen(false)} className="inline-flex items-center rounded-none">{brand}</Link>
               <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label={closeMenuLabel}

@@ -7,7 +7,7 @@ export function AgoreLiveTerminal({ command, rows, summary, title, accent, accen
   return (
     <div
       style={{ '--lt-accent': accent, '--lt-accent-ink': accentInk, '--lt-accent-bright': accentBright } as React.CSSProperties}
-      className="lt overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--lt-accent)_22%,rgba(255,255,255,0.1))] bg-[#0a0f17] text-left shadow-[0_24px_80px_-32px_color-mix(in_srgb,var(--lt-accent)_35%,transparent)]">
+      className="lt overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--lt-accent)_22%,rgba(255,255,255,0.1))] bg-[#111318] text-left shadow-[0_24px_80px_-32px_color-mix(in_srgb,var(--lt-accent)_35%,transparent)]">
       <style>{`
         .lt .lt-type { overflow: hidden; white-space: nowrap; animation: lt-type 7s steps(26) infinite; }
         @keyframes lt-type { 0%,6% { width: 0 } 26%,100% { width: 100% } }

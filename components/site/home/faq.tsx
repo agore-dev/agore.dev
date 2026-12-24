@@ -8,7 +8,7 @@ export async function Faq() {
   const copy = dict.home.faq;
 
   return (
-    <Section id="faq" className="border-t-2 border-border bg-background">
+    <Section id="faq" className="bg-background">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
@@ -19,7 +19,7 @@ export async function Faq() {
         </div>
 
         <BlurFade>
-          <div className="divide-y divide-border border border-foreground/20 bg-card shadow-[6px_6px_0_var(--brand-periwinkle)]">
+          <div className="brand-panel divide-y divide-border">
             {copy.items.map((item) => (
               <details key={item.question} className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[14px] font-medium text-foreground/85 transition-colors hover:bg-muted/40 hover:text-foreground [&::-webkit-details-marker]:hidden">

@@ -30,30 +30,36 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
 
   return (
     <div>
-      <section data-surface="dark" className="relative overflow-hidden border-b-2 border-brand-mint bg-[#0a0f17] text-[#f4f7fb]">
-        <div className="surface-grid pointer-events-none absolute inset-0 opacity-10" aria-hidden="true" />
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="surface-grid pointer-events-none absolute inset-0 opacity-45 [mask-image:linear-gradient(to_bottom,black,transparent_92%)]" aria-hidden="true" />
         <div className="relative container-page py-20 md:py-28">
-          <p className="eyebrow border-l-4 border-brand-mint pl-3 text-white/60">{copy.eyebrow}</p>
-          <h1 className="display mt-7 max-w-5xl text-white">
+          <div className="flex items-center gap-3">
+            <span className="size-1.5 bg-brand-mint" aria-hidden="true" />
+            <p className="eyebrow">{copy.eyebrow}</p>
+          </div>
+          <h1 className="display mt-8 max-w-5xl">
             {copy.titleBefore}
-            <span className="text-brand-mint">{copy.titleAccent}</span>
+            <span className="text-brand-mint-ink">{copy.titleAccent}</span>
           </h1>
-          <p className="mt-7 max-w-3xl text-[1.02rem] leading-[1.8] text-white/65 md:text-[1.12rem]">
+          <p className="mt-7 max-w-3xl text-[1.02rem] leading-8 text-muted-foreground md:text-[1.12rem]">
             {copy.description}
           </p>
         </div>
       </section>
 
-      <section className="container-page py-16 md:py-24" aria-labelledby="about-organization">
-        <p className="eyebrow border-l-4 border-brand-mint pl-3">{copy.organizationEyebrow}</p>
-        <div className="mt-8 grid gap-8 border border-foreground/20 bg-card p-7 shadow-[7px_7px_0_var(--brand-periwinkle)] md:grid-cols-2 md:p-10">
+      <section className="container-page py-20 md:py-28" aria-labelledby="about-organization">
+        <div className="flex items-center gap-3">
+          <span className="h-px w-8 bg-brand-mint" aria-hidden="true" />
+          <p className="eyebrow">{copy.organizationEyebrow}</p>
+        </div>
+        <div className="brand-panel mt-8 grid gap-8 p-7 md:grid-cols-2 md:p-10">
           <div>
             <h2 id="about-organization" className="h2-display">{copy.organizationTitle}</h2>
             <a
               href={siteConfig.xac}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 border border-brand-mint bg-brand-mint px-4 py-2 font-mono text-xs font-semibold text-[#111318] shadow-[3px_3px_0_var(--brand-periwinkle)]"
+              className="mt-7 inline-flex items-center gap-2 border border-brand-mint bg-brand-mint px-4 py-2 font-mono text-xs font-semibold text-[#111318] transition-colors hover:bg-brand-mint/85"
             >
               {copy.websiteLabel}
               <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -63,9 +69,12 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         </div>
       </section>
 
-      <section className="border-y border-border bg-muted/30 py-16 md:py-24" aria-labelledby="about-contact">
+      <section className="border-y border-border bg-secondary/35 py-20 md:py-28" aria-labelledby="about-contact">
         <div className="container-page">
-          <p className="eyebrow border-l-4 border-brand-periwinkle pl-3">{copy.contactEyebrow}</p>
+          <div className="flex items-center gap-3">
+            <span className="h-px w-8 bg-brand-periwinkle" aria-hidden="true" />
+            <p className="eyebrow">{copy.contactEyebrow}</p>
+          </div>
           <h2 id="about-contact" className="h2-display mt-5">{copy.contactTitle}</h2>
           <p className="lede mt-5">{copy.contactDescription}</p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -75,7 +84,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex min-h-44 flex-col justify-between border border-foreground/20 bg-card p-6 shadow-[5px_5px_0_var(--brand-mint)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--brand-mint)]"
+                className="brand-panel group flex min-h-44 flex-col justify-between p-6 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_24px_50px_-40px_rgba(17,19,24,0.35)]"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex size-10 items-center justify-center border border-brand-mint bg-brand-mint-soft text-brand-mint-ink dark:bg-brand-mint dark:text-[#111318]">

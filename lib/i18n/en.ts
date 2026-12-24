@@ -13,7 +13,7 @@ const en = {
       'Small, standalone open-source tools for Agent engineering—clear boundaries, reproducible workflows, all under Apache-2.0.',
   },
   nav: {
-    principles: 'Engineering principles',
+    principles: 'Engineering Principles',
     projects: 'Projects',
     brand: 'Brand visuals',
     about: 'About',
@@ -45,7 +45,7 @@ const en = {
     ecosystem: 'About',
     community: 'Community',
     githubOrg: 'GitHub org',
-    principles: 'Principles',
+    principles: 'Engineering Principles',
     faq: 'FAQ',
     license: 'Apache-2.0 License',
     github: 'GitHub',
@@ -104,15 +104,15 @@ const en = {
       moreTitle: 'More tools join as they mature.',
       moreText:
         'Every project starts from a clear boundary and earns its place here once it ships with its own docs and CI.',
-      readPrinciples: 'Read our principles',
+      readPrinciples: 'Read Engineering Principles',
       followGithub: 'Follow on GitHub',
     },
     principlesTeaser: {
-      eyebrow: 'Principles · 02',
+      eyebrow: 'Engineering Principles · 02',
       title: 'How Agore builds software.',
       description:
         'Restrained scope, consistent craft across every tool, and dogfooding everything in our own daily workflows.',
-      cta: 'Read the principles',
+      cta: 'Read Engineering Principles',
       pillars: [
         {
           title: 'Restrained features, clear boundaries',
@@ -150,7 +150,7 @@ const en = {
         {
           question: 'How do new projects join Agore?',
           answer:
-            'We add a project when it addresses a distinct Agent engineering problem, follows our design principles, and ships with passing CI and its own docs site.',
+            'We add a project when it addresses a distinct Agent engineering problem, follows our engineering principles, and ships with passing CI and its own docs site.',
         },
         {
           question: 'How can I report a bug or contribute?',
@@ -170,17 +170,17 @@ const en = {
       titleBefore: 'Pick a tool,',
       titleAccent: 'try it in minutes.',
       description:
-        'Open any project site above for the quickstart, read our design principles, or browse the repositories on GitHub.',
+        'Open any project site above for the quickstart, read our engineering principles, or browse the repositories on GitHub.',
       githubOrg: 'GitHub org',
-      browse: 'Design principles',
+      browse: 'Engineering Principles',
       chips: ['Apache-2.0', 'Single binaries', 'Zero lock-in', 'CI-ready', 'Open source'],
     },
   },
   principlesPage: {
-    metaTitle: 'Principles',
+    metaTitle: 'Engineering Principles',
     metaDescription:
       'How Agore builds software: our origin, restrained scope with clear boundaries, consistent engineering taste, and eating our own dog food.',
-    eyebrow: 'Design Principles',
+    eyebrow: 'Engineering Principles',
     titleBefore: 'How Agore ',
     titleAccent: 'builds software.',
     description:
@@ -199,7 +199,7 @@ const en = {
     ],
     originPronounce: 'agore /əˌɡɔːr/',
     originTagline: 'open tooling for agent engineering',
-    principlesEyebrow: '02 · Design Principles',
+    principlesEyebrow: '02 · Engineering Principles',
     principlesTitle: 'Three commitments behind everything we ship.',
     principles: [
       {
@@ -316,11 +316,43 @@ const en = {
     sansLabel: 'Inter + Noto Sans SC / Interface & body',
     bodySample: 'Clear boundaries make every build, check and release easier to understand. 清晰的边界，让每一次构建与交付保持可复现。',
     monoLabel: 'JetBrains Mono / Code & metadata',
+    typeZhSpecimenLabel: 'Chinese editorial display · Noto Serif SC',
+    typeEnSpecimenLabel: 'English editorial display · Playfair Display',
+    typeWeightLabel: 'Font weight',
+    typePresetLabel: 'Editorial theme',
+    typeScaleTitle: 'Bilingual type scale',
+    typePresets: [
+      {
+        id: 'manifesto',
+        label: 'Brand manifesto',
+        zhHeadline: '小而独立的开源工具，让 Agent 工程保持清晰与可复现。',
+        enHeadline: 'Small tools, clear boundaries, reproducible engineering.',
+        body: 'Open-source tools should feel considered in every interaction. 清晰的边界，让每一次构建与交付保持可复现。',
+        mono: 'agore.dev / manifesto\n--brand-ink: #111318\n--brand-paper: #F7F7F2',
+      },
+      {
+        id: 'architecture',
+        label: 'Architectural specification',
+        zhHeadline: '精确的几何，让独立工具保持清晰边界。',
+        enHeadline: 'Measured geometry for independent tools.',
+        body: 'Plain files, stable tokens, and explicit interfaces keep every tool easy to inspect. 普通文件与明确接口，让系统始终可审查。',
+        mono: 'pnpm dlx shadcn@latest add @agore/agore-tokens --overwrite\nBASELINE 92.5 · CENTER 72',
+      },
+      {
+        id: 'ecosystem',
+        label: 'Ecosystem boundaries',
+        zhHeadline: '共享一个标记，连接开放的 Agent 工程生态。',
+        enHeadline: 'One shared mark across an open ecosystem.',
+        body: 'Adopt one tool or compose several without framework lock-in. 按需选用单个工具，也可以自由组合，而不绑定框架。',
+        mono: 'pnpm dlx shadcn@latest add @agore/agore-shell --overwrite\nSKILL / BUILD · EVAL / EVIDENCE',
+      },
+    ],
     registryEyebrow: '06 / Registry',
     registryTitle: 'Install the source of truth.',
     registryDescription:
       'The registry publishes the same SVG assets and stable project links used by this page. Consumers install the files and keep their builds offline.',
     registryCommand: 'pnpm dlx shadcn@latest add @agore/agore-brand --overwrite',
+    registryOutput: 'Official asset files written for offline use',
     registryNote: 'Symbols, lockups and project directory · framework-neutral',
     registryCta: 'Registry documentation',
   },
@@ -348,7 +380,7 @@ const en = {
     title: 'Page not found.',
     description: 'That page does not exist or has moved. Head back home or read our principles.',
     browseProjects: 'Explore projects',
-    principles: 'Principles',
+    principles: 'Engineering Principles',
     backHome: 'Back home',
     github: 'GitHub',
   },

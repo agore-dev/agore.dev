@@ -22,7 +22,7 @@ export default async function NotFound() {
       <SiteHeader dict={{ nav: dict.nav, language: dict.language, theme: dict.theme }} />
       <main id="main-content" tabIndex={-1} className="relative flex flex-1 items-center justify-center overflow-hidden bg-muted/20 px-5 py-24">
         <div className="relative mx-auto max-w-lg text-center">
-          <div className="mx-auto flex size-20 items-center justify-center border border-foreground/20 bg-card shadow-[5px_5px_0_var(--brand-mint)]">
+          <div className="brand-panel mx-auto flex size-20 items-center justify-center">
             <AgoreMark className="size-14 opacity-80" />
           </div>
           <p className="eyebrow mt-8 justify-center">{copy.eyebrow}</p>

@@ -25,12 +25,8 @@ export function SectionHeading({
     >
       <div className={cn('max-w-3xl', align === 'center' && 'mx-auto')}>
         {eyebrow && (
-          <p
-            className={cn(
-              'eyebrow mb-4',
-              align === 'center' ? 'justify-center' : 'border-l-4 border-brand-mint pl-3',
-            )}
-          >
+          <p className={cn('eyebrow mb-4', align === 'center' && 'justify-center')}>
+            <span className="h-px w-7 bg-brand-mint" aria-hidden="true" />
             {eyebrow}
           </p>
         )}

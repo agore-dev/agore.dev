@@ -45,7 +45,7 @@ Visit **[agore.dev](https://agore.dev/en)** to explore the ecosystem, design pri
 | Resource | Description |
 | --- | --- |
 | [agore.dev](https://agore.dev/en) | Official bilingual hub landing page and project showcase |
-| [Design Principles](https://agore.dev/en/principles) | Origin, boundary philosophy, craft standards, and dogfooding ethos |
+| [Engineering Principles](https://agore.dev/en/principles) | Origin, boundary philosophy, craft standards, and dogfooding ethos |
 | [About](https://agore.dev/en/about) | XaC Labs and official contact channels |
 | [agore-skill Docs](https://skill.agore.dev/en/docs) | Documentation and CLI reference for Agent Skill lifecycle tooling |
 | [agore-eval Docs](https://eval.agore.dev/en/docs) | Documentation for non-intrusive, black-box Agent & MCP evaluation |

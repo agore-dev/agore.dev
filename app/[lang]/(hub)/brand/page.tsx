@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { ArrowUpRight, FileCode2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { BlurFade } from '@/components/magicui/blur-fade';
-import { ColorCard, LockupShowcase, RegistryCommand } from '@/components/brand/brand-controls';
+import { ColorCard, LockupShowcase } from '@/components/brand/brand-controls';
+import { RegistryTerminal } from '@/components/brand/registry-terminal';
+import { TypographySpecimen } from '@/components/brand/typography-specimen';
 import { LogoGuides } from '@/components/brand/logo-guides';
 import { LockupGuides } from '@/components/brand/lockup-guides';
 import { GraphicLanguage } from '@/components/brand/graphic-language';
@@ -69,6 +71,12 @@ export default async function BrandPage({ params }: { params: PageParams }) {
   const copy = getDictionaryFor(lang).brandPage;
   const colorHex = ['#68E0B4', '#8A8FF0', '#111318', '#F7F7F2'];
   const copyLabels = { copy: copy.copy, copied: copy.copied };
+  const typeScaleRows = [
+    { token: 'DISPLAY / 700', size: '48px', leading: '1.06', tracking: '-0.03em', sample: copy.displaySample, className: 'font-display-en text-3xl leading-[1.06] font-bold tracking-[-0.03em] sm:text-5xl' },
+    { token: 'H2 / 600', size: '32px', leading: '1.20', tracking: '-0.018em', sample: copy.serifSample, className: 'font-display-sc text-2xl leading-[1.2] font-semibold tracking-[-0.018em] sm:text-3xl' },
+    { token: 'BODY / 400', size: '16px', leading: '1.75', tracking: '0em', sample: copy.bodySample, className: 'font-sans text-base leading-7' },
+    { token: 'MONO / 500', size: '13px', leading: '1.75', tracking: '0.02em', sample: 'AGORE / 024 · BASELINE 92.5 · #68E0B4', className: 'font-mono text-[13px] leading-6 tracking-[0.02em]' },
+  ];
 
   return (
     <div data-brand-page="" className="bg-background text-foreground">
@@ -147,9 +155,9 @@ export default async function BrandPage({ params }: { params: PageParams }) {
             </aside>
           </div>
           <div className="mt-6 space-y-6">
-            <LockupGuides title="AGORE" src="/brand/agore-lockup.svg" width={276.451} downloadHref="/brand/agore-lockup.svg" downloadLabel={copy.downloadLockup} />
-            <LockupGuides title="AGORE | SKILL" src="/brand/agore-skill-lockup.svg" width={487.747} divider downloadHref="/brand/agore-skill-lockup.svg" downloadLabel={copy.downloadLockup} />
-            <LockupGuides title="AGORE | EVAL" src="/brand/agore-eval-lockup.svg" width={476.529} divider downloadHref="/brand/agore-eval-lockup.svg" downloadLabel={copy.downloadLockup} />
+            <LockupGuides title="AGORE" src="/brand/agore-lockup.svg" width={282.451} downloadHref="/brand/agore-lockup.svg" downloadLabel={copy.downloadLockup} />
+            <LockupGuides title="AGORE | SKILL" src="/brand/agore-skill-lockup.svg" width={493.747} divider downloadHref="/brand/agore-skill-lockup.svg" downloadLabel={copy.downloadLockup} />
+            <LockupGuides title="AGORE | EVAL" src="/brand/agore-eval-lockup.svg" width={482.529} divider downloadHref="/brand/agore-eval-lockup.svg" downloadLabel={copy.downloadLockup} />
           </div>
         </div>
       </section>
@@ -209,48 +217,18 @@ export default async function BrandPage({ params }: { params: PageParams }) {
       <section className="border-y border-border bg-secondary/35 py-20 md:py-28" aria-labelledby="typography-system">
         <div className="container-page">
           <SectionHeader id="typography-system" eyebrow={copy.typeEyebrow} title={copy.typeTitle} description={copy.typeDescription} accent="periwinkle" />
-          <div className="brand-panel mt-14 overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase sm:px-7">
-              <span lang="en">Bilingual type scale / 04 roles</span>
-              <span lang="en">Self-hosted / 400—700</span>
-            </div>
-            <div className="grid border-b border-border lg:grid-cols-[11rem_minmax(0,1fr)]">
-              <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase lg:flex-col lg:items-start lg:justify-start lg:gap-2 lg:border-r lg:border-b-0 lg:px-6 lg:py-8">
-                <span>01 / Display</span><span>700 / 1.06</span>
-              </div>
-              <div className="min-w-0 p-6 sm:p-8 lg:p-10">
-                <p lang="en" className="font-display-en text-[clamp(2.35rem,5vw,4.75rem)] leading-[1.06] font-bold tracking-[-0.035em]">{copy.displaySample}</p>
-                <p lang="en" className="mt-6 font-mono text-[9px] tracking-[0.1em] text-brand-periwinkle-ink uppercase">Playfair Display / English editorial display / 600 + 700</p>
-              </div>
-            </div>
-            <div className="grid border-b border-border lg:grid-cols-[11rem_minmax(0,1fr)]">
-              <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase lg:flex-col lg:items-start lg:justify-start lg:gap-2 lg:border-r lg:border-b-0 lg:px-6 lg:py-8">
-                <span>02 / H2</span><span>600 / 1.20</span>
-              </div>
-              <div className="min-w-0 p-6 sm:p-8 lg:p-10">
-                <p lang="zh-CN" className="font-display-sc max-w-4xl text-[clamp(1.8rem,3.4vw,3.15rem)] leading-[1.2] font-semibold tracking-[-0.018em]">{copy.serifSample}</p>
-                <p lang="en" className="mt-6 font-mono text-[9px] tracking-[0.1em] text-brand-mint-ink uppercase">Noto Serif SC / Chinese editorial display / 600 + 700</p>
-              </div>
-            </div>
-            <div className="grid border-b border-border lg:grid-cols-[11rem_minmax(0,1fr)]">
-              <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase lg:flex-col lg:items-start lg:justify-start lg:gap-2 lg:border-r lg:border-b-0 lg:px-6 lg:py-8">
-                <span>03 / Body</span><span>400 / 1.75</span>
-              </div>
-              <div className="min-w-0 p-6 sm:p-8">
-                <p className="max-w-3xl font-sans text-base leading-8">{copy.bodySample}</p>
-                <p className="mt-5 font-mono text-[9px] tracking-[0.1em] text-muted-foreground uppercase">{copy.sansLabel} / 400 + 500 + 600</p>
-              </div>
-            </div>
-            <div className="grid lg:grid-cols-[11rem_minmax(0,1fr)]">
-              <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase lg:flex-col lg:items-start lg:justify-start lg:gap-2 lg:border-r lg:border-b-0 lg:px-6 lg:py-8">
-                <span>04 / Mono</span><span>500 / 1.75</span>
-              </div>
-              <div className="min-w-0 p-6 font-mono text-xs leading-7 sm:p-8 sm:text-sm">
-                <p>AGORE / LOCKUP 01 · VIEWBOX 39.5 37.5</p>
-                <p className="text-brand-mint-ink">BASELINE 92.5 · CENTER 72 · #68E0B4</p>
-                <p className="mt-5 text-[9px] tracking-[0.1em] text-muted-foreground uppercase">{copy.monoLabel} / Tabular numerals</p>
-              </div>
-            </div>
+          <div className="mt-14">
+            <TypographySpecimen
+              zhSpecimenLabel={copy.typeZhSpecimenLabel}
+              enSpecimenLabel={copy.typeEnSpecimenLabel}
+              sansLabel={copy.sansLabel}
+              monoLabel={copy.monoLabel}
+              weightLabel={copy.typeWeightLabel}
+              presetLabel={copy.typePresetLabel}
+              scaleTitle={copy.typeScaleTitle}
+              presets={copy.typePresets}
+              scaleRows={typeScaleRows}
+            />
           </div>
         </div>
       </section>
@@ -266,7 +244,13 @@ export default async function BrandPage({ params }: { params: PageParams }) {
         <div className="container-page grid items-end gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="min-w-0">
             <SectionHeader id="registry-install" eyebrow={copy.registryEyebrow} title={copy.registryTitle} description={copy.registryDescription} />
-            <RegistryCommand command={copy.registryCommand} labels={copyLabels} />
+            <RegistryTerminal
+              className="mt-8"
+              defaultCommand={copy.registryCommand}
+              copyLabel={copy.copy}
+              copiedLabel={copy.copied}
+              outputLabel={copy.registryOutput}
+            />
             <p className="mt-5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">{copy.registryNote}</p>
           </div>
           <div className="min-w-0 lg:pb-12 lg:text-right">

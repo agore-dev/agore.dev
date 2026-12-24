@@ -18,7 +18,7 @@ export function OriginVisual({
   tagline: string;
 }) {
   return (
-    <div className="relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden border-2 border-foreground/20 bg-[#0a0f17] p-8 text-white shadow-[7px_7px_0_var(--brand-mint)] md:min-h-[360px]">
+    <div className="relative flex min-h-[320px] flex-col items-center justify-center overflow-hidden border border-[#2A2F3B] bg-[#111318] p-8 text-[#F5F5F0] shadow-[0_22px_50px_-42px_rgba(17,19,24,0.65)] md:min-h-[360px]">
       <div className="relative z-10 flex flex-col items-center text-center">
         <div className="flex size-28 items-center justify-center border border-white/20 bg-white/[0.04]">
           <AgoreMark className="size-16" forceDark />
@@ -47,7 +47,7 @@ export function BoundariesVisual({ locale }: { locale: Locale }) {
   const drawDuration = reduced ? 0 : compact ? 0.3 : 0.75;
 
   return (
-    <div ref={ref} className="relative flex min-h-[340px] flex-col justify-between overflow-hidden bg-[#0a0f17] p-6 text-white sm:p-8 lg:p-10">
+    <div ref={ref} className="relative flex min-h-[340px] flex-col justify-between overflow-hidden bg-[#111318] p-6 text-[#F5F5F0] sm:p-8 lg:p-10">
       {/* Top: what we reject (Monolith) */}
       <div className="relative border border-white/12 bg-white/[0.025] p-4">
         <div className="flex items-center justify-between text-[10.5px] font-mono">
@@ -126,7 +126,7 @@ export function BoundariesVisual({ locale }: { locale: Locale }) {
         </div>
 
         {/* Shared substrate rail */}
-        <div className="relative flex items-center justify-between overflow-hidden border border-white/15 bg-[#0f1724] px-4 py-2.5 font-mono text-[10.5px] text-white/65">
+        <div className="relative flex items-center justify-between overflow-hidden border border-white/15 bg-[#181B22] px-4 py-2.5 font-mono text-[10.5px] text-white/65">
           <motion.span
             aria-hidden="true"
             data-motion-draw=""
@@ -167,9 +167,9 @@ export function TasteVisual({ locale }: { locale: Locale }) {
   const barDuration = reduced ? 0 : compact ? 0.35 : 0.7;
 
   return (
-    <div ref={ref} className="relative flex min-h-[340px] flex-col justify-between gap-4 overflow-hidden bg-[#0a0f17] p-6 text-white sm:p-8 lg:p-10">
+    <div ref={ref} className="relative flex min-h-[340px] flex-col justify-between gap-4 overflow-hidden bg-[#111318] p-6 text-[#F5F5F0] sm:p-8 lg:p-10">
       {/* Local TUI card */}
-      <div className="relative overflow-hidden border-2 border-white/15 bg-[#0d1420] shadow-[5px_5px_0_rgba(138,143,240,0.35)]">
+      <div className="relative overflow-hidden border border-white/10 bg-[#181B22]">
         <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2">
           <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-white/65">
             <Terminal className="size-3 text-brand-mint" />
@@ -208,7 +208,7 @@ export function TasteVisual({ locale }: { locale: Locale }) {
       </div>
 
       {/* CI/CD integration card */}
-      <div className="relative overflow-hidden border border-brand-periwinkle/40 bg-[#101628] p-4">
+      <div className="relative overflow-hidden border border-brand-periwinkle/40 bg-[#181B22] p-4">
         <div className="flex items-center justify-between font-mono text-[10.5px]">
           <span className="inline-flex items-center gap-1.5 text-[#b6b9ff]">
             <Workflow className="size-3.5" />
@@ -268,7 +268,7 @@ export function DogfoodVisual({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <div ref={ref} className="relative flex min-h-[340px] min-w-0 flex-col justify-between overflow-hidden bg-[#0a0f17] p-6 text-white sm:p-8 lg:p-10">
+    <div ref={ref} className="relative flex min-h-[340px] min-w-0 flex-col justify-between overflow-hidden bg-[#111318] p-6 text-[#F5F5F0] sm:p-8 lg:p-10">
       <div className="relative flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-white/50">
         <span className="inline-flex items-center gap-1.5">
           <GitCommitHorizontal className="size-3.5 text-brand-mint" />
@@ -302,7 +302,7 @@ export function DogfoodVisual({ locale }: { locale: Locale }) {
                 <p className="text-[13px] font-semibold text-white">{item.title}</p>
                 <span className="text-[11px] text-white/65">{item.detail}</span>
               </div>
-              <p className="mt-1.5 font-mono text-[11px] break-words text-[#7dd3fc]">
+              <p className="mt-1.5 font-mono text-[11px] break-words text-brand-mint">
                 $ {item.cmd}
               </p>
             </div>

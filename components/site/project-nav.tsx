@@ -71,7 +71,7 @@ export function ProjectNav({ locale, label, sitesLabel }: { locale: string; labe
           aria-label={sitesLabel}
           className="absolute top-full left-0 z-50 w-[22rem] max-w-[calc(100vw-2rem)] pt-2"
         >
-          <div className="border-2 border-foreground/15 bg-popover p-2 shadow-[6px_6px_0_var(--brand-periwinkle)]">
+          <div className="brand-panel bg-popover p-2">
             <p className="border-b border-border px-3 pt-1 pb-2 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
               {sitesLabel}
             </p>

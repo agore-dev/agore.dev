@@ -19,6 +19,8 @@ ${content}
 </svg>
 `;
 
+const RIGHT_OPTICAL_MARGIN = 6;
+
 function lockup(name, productTag, accent, ink) {
   const product = productTag
     ? `<path d="M350 45.5V104.5" stroke="${ink}" stroke-opacity=".28" stroke-width="2"/>
@@ -33,11 +35,11 @@ ${product}`;
     `${name} lockup`,
     `The official ${name} symbol and uppercase text lockup`,
     content,
-    `39.5 37.5 ${(right - 39.5).toFixed(3)} 69`,
+    `39.5 37.5 ${(right - 39.5 + RIGHT_OPTICAL_MARGIN).toFixed(3)} 69`,
   );
 }
 
-for (const [suffix, ink] of [['', '#1A1D24'], ['-dark', '#F7F7F2']]) {
+for (const [suffix, ink] of [['', '#111318'], ['-dark', '#F7F7F2']]) {
   writeFileSync(
     path.join(output, `agore-symbol${suffix}.svg`),
     document('Agore symbol', 'The shared Agore symbol used by every project', `  <g transform="translate(25 23)">${mark('#68E0B4', ink)}
@@ -56,7 +58,7 @@ const brands = [
 ];
 
 for (const brand of brands) {
-  writeFileSync(path.join(output, `${brand.slug}-lockup.svg`), lockup(brand.name, brand.productTag, brand.accent, '#1A1D24'));
+  writeFileSync(path.join(output, `${brand.slug}-lockup.svg`), lockup(brand.name, brand.productTag, brand.accent, '#111318'));
   writeFileSync(path.join(output, `${brand.slug}-lockup-dark.svg`), lockup(brand.name, brand.productTag, brand.accent, '#F7F7F2'));
 }
 

@@ -1,39 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Check, Copy, Moon, Sun } from 'lucide-react';
+import { useClipboard } from '@/components/brand/use-clipboard';
 import { cn } from '@/lib/utils';
 
 type CopyLabels = { copy: string; copied: string };
-
-function useClipboard(resetDelay = 1600) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
-
-  const copy = async (value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = value;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      textarea.remove();
-    }
-    setCopied(true);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), resetDelay);
-  };
-
-  return { copied, copy };
-}
 
 const lockups = [
   { id: 'agore', title: 'AGORE', src: '/brand/agore-lockup.svg' },
@@ -165,31 +137,3 @@ export function ColorCard({
   );
 }
 
-export function RegistryCommand({ command, labels }: { command: string; labels: CopyLabels }) {
-  const { copied, copy } = useClipboard();
-
-  return (
-    <div className="mt-8 overflow-hidden border border-[#2A2F3B] bg-[#111318] text-[#F5F5F0] shadow-[0_22px_50px_-40px_rgba(17,19,24,0.7)]">
-      <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-2.5">
-        <div className="flex items-center gap-3 font-mono text-[9px] tracking-[0.14em] text-white/45 uppercase">
-          <span className="size-1.5 bg-brand-mint" aria-hidden="true" />
-          <span lang="en">shadcn / registry</span>
-        </div>
-        <button
-          type="button"
-          onClick={() => void copy(command)}
-          className="inline-flex min-h-8 items-center gap-1.5 border border-white/15 px-2.5 font-mono text-[10px] text-white/65 transition-colors hover:border-white/30 hover:bg-white/5 hover:text-white"
-          aria-label={`${labels.copy}: ${command}`}
-        >
-          {copied ? <Check className="size-3.5 text-brand-mint" /> : <Copy className="size-3.5" />}
-          {copied ? labels.copied : labels.copy}
-        </button>
-      </div>
-      <div className="overflow-x-auto px-5 py-6 sm:px-6">
-        <code className="font-mono text-xs whitespace-nowrap text-brand-mint sm:text-[13px]">
-          <span className="mr-3 select-none text-white/40">$</span>{command}
-        </code>
-      </div>
-    </div>
-  );
-}

@@ -1,0 +1,111 @@
+'use client';
+
+import { useState } from 'react';
+import { Check, Copy, Terminal } from 'lucide-react';
+import { useClipboard } from '@/components/brand/use-clipboard';
+import { cn } from '@/lib/utils';
+
+type PresetId = 'brand' | 'tokens' | 'shell';
+
+const PRESETS: Record<PresetId, { label: string; command: string; files: string[] }> = {
+  brand: {
+    label: '@agore/agore-brand',
+    command: 'pnpm dlx shadcn@latest add @agore/agore-brand --overwrite',
+    files: [
+      'assets/agore/agore-symbol.svg',
+      'assets/agore/agore-lockup.svg',
+      'assets/agore/agore-skill-lockup.svg',
+      'assets/agore/agore-eval-lockup.svg',
+      'src/data/agore-projects.json',
+    ],
+  },
+  tokens: {
+    label: '@agore/agore-tokens',
+    command: 'pnpm dlx shadcn@latest add @agore/agore-tokens --overwrite',
+    files: ['styles/agore-tokens.css'],
+  },
+  shell: {
+    label: '@agore/agore-shell',
+    command: 'pnpm dlx shadcn@latest add @agore/agore-shell --overwrite',
+    files: [
+      'styles/agore-tokens.css',
+      'components/agore/agore-header.tsx',
+      'components/agore/agore-footer.tsx',
+      'components/brand/logo.tsx',
+    ],
+  },
+};
+
+export function RegistryTerminal({
+  defaultCommand,
+  copyLabel,
+  copiedLabel,
+  outputLabel,
+  className,
+}: {
+  defaultCommand: string;
+  copyLabel: string;
+  copiedLabel: string;
+  outputLabel: string;
+  className?: string;
+}) {
+  const [active, setActive] = useState<PresetId>('brand');
+  const { copied, copy, reset } = useClipboard(1800);
+  const preset = PRESETS[active];
+  const command = active === 'brand' ? defaultCommand : preset.command;
+
+  return (
+    <div data-surface="dark" data-testid="registry-terminal" className={cn('overflow-hidden border border-[#2A2F3B] bg-[#111318] text-left text-[#F5F5F0] shadow-[0_22px_50px_-42px_rgba(17,19,24,0.65)]', className)}>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#181B22] px-3 py-2.5 sm:px-4">
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Registry package">
+          <Terminal className="mr-1.5 size-3.5 text-brand-mint" aria-hidden="true" />
+          {(Object.keys(PRESETS) as PresetId[]).map((id) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={active === id}
+              onClick={() => {
+                setActive(id);
+                reset();
+              }}
+              className={cn(
+                'min-h-7 border px-2 py-1 font-mono text-[9px] transition-colors sm:text-[10px]',
+                active === id
+                  ? 'border-brand-mint/45 bg-brand-mint/10 font-medium text-brand-mint'
+                  : 'border-transparent text-[#9BA3B0] hover:border-white/15 hover:text-white',
+              )}
+            >
+              <span lang="en">{PRESETS[id].label}</span>
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => void copy(command)}
+          aria-label={`${copyLabel}: ${command}`}
+          className="inline-flex min-h-7 items-center gap-1.5 border border-white/15 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-[#F5F5F0] transition-colors hover:border-brand-mint/45 hover:text-brand-mint"
+        >
+          {copied ? <Check className="size-3 text-brand-mint" /> : <Copy className="size-3" />}
+          <span>{copied ? copiedLabel : copyLabel}</span>
+        </button>
+      </div>
+      <div className="overflow-x-auto px-4 py-5 font-mono sm:px-5">
+        <p data-testid="registry-command" className="text-xs leading-6 break-words sm:text-[13px]">
+          <span className="mr-2.5 select-none text-[#9BA3B0]">$</span>
+          <span className="text-brand-mint">{command}</span>
+        </p>
+        <div className="mt-5 min-w-0 border-t border-white/10 pt-4">
+          <p className="text-[9px] tracking-[0.12em] text-[#9BA3B0] uppercase">{outputLabel}</p>
+          <ul className="mt-2.5 space-y-1 text-[10px] text-white/70 sm:text-[11px]">
+            {preset.files.map((file) => (
+              <li key={file} className="flex items-start gap-2">
+                <span className="text-brand-mint" aria-hidden="true">+</span>
+                <span lang="en" className="break-all">{file}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}

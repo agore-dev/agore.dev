@@ -48,12 +48,7 @@ export async function Projects() {
           return (
             <BlurFade key={project.name} delay={0.04 + index * 0.08}>
               <article
-                className={cn(
-                  'group overflow-hidden border-2 border-foreground/20 bg-card transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-foreground/35',
-                  project.accent === 'mint'
-                    ? 'shadow-[8px_8px_0_var(--brand-mint)] hover:shadow-[10px_10px_0_var(--brand-mint)]'
-                    : 'shadow-[8px_8px_0_var(--brand-periwinkle)] hover:shadow-[10px_10px_0_var(--brand-periwinkle)]',
-                )}
+                className="brand-panel group overflow-hidden transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_24px_50px_-40px_rgba(17,19,24,0.35)]"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   {/* Editorial / copy column */}
@@ -133,13 +128,12 @@ export async function Projects() {
 
                   {/* Immersive visual showcase column */}
                   <div
-                    data-surface="dark"
                     className={cn(
-                      'flex min-w-0 flex-col justify-between overflow-hidden border-t border-foreground/20 bg-[#0a0f17] p-6 text-white sm:p-8 lg:col-span-7 lg:border-t-0 lg:p-11',
+                      'flex min-w-0 flex-col justify-between overflow-hidden border-t border-border bg-secondary/25 p-6 text-foreground sm:p-8 lg:col-span-7 lg:border-t-0 lg:p-11',
                       reversed ? 'lg:order-1 lg:border-r' : 'lg:border-l',
                     )}
                   >
-                    <div className="flex items-center justify-between text-[11px] font-mono text-white/55">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
                       <span className="inline-flex items-center gap-2">
                         <span className={cn('size-2', accent.dot)} />
                         {project.label[locale]}
@@ -147,15 +141,8 @@ export async function Projects() {
                       <span>{String(index + 1).padStart(2, '0')}</span>
                     </div>
 
-                    <div
-                      className={cn(
-                        'my-7 overflow-hidden border border-white/15 bg-[#0d1420]',
-                        project.accent === 'mint'
-                          ? 'shadow-[6px_6px_0_rgba(104,224,180,0.35)]'
-                          : 'shadow-[6px_6px_0_rgba(138,143,240,0.4)]',
-                      )}
-                    >
-                      <div className="flex items-center justify-between border-b border-white/10 bg-[#111a28] px-4 py-2.5">
+                    <div className="my-7 overflow-hidden border border-[#2A2F3B] bg-[#111318] text-[#F5F5F0] shadow-[0_22px_48px_-40px_rgba(17,19,24,0.65)]">
+                      <div className="flex items-center justify-between border-b border-white/10 bg-[#181B22] px-4 py-2.5">
                         <div className="flex items-center gap-1.5">
                           <span className="size-2.5 rounded-full bg-white/15" />
                           <span className="size-2.5 rounded-full bg-white/15" />
@@ -174,12 +161,12 @@ export async function Projects() {
                       />
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[11px] text-white/55">
+                    <div className="flex items-center justify-between border-t border-border pt-4 font-mono text-[11px] text-muted-foreground">
                       <span>{project.domain}</span>
                       <a
                         href={href}
                         aria-label={`${copy.exploreDocs} ${project.name}`}
-                        className="inline-flex items-center gap-1 text-white/70 transition-colors hover:text-white"
+                        className="inline-flex items-center gap-1 text-foreground/75 transition-colors hover:text-foreground"
                       >
                         {copy.exploreDocs}
                         <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />

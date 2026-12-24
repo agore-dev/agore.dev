@@ -2,7 +2,7 @@ import type { AgoreFooterProps } from '@/components/agore/agore-footer';
 import type { Locale } from '@/lib/i18n/config';
 import { localePath } from '@/lib/i18n/config';
 import type { Dictionary } from '@/lib/i18n/en';
-import { projects, projectUrl } from '@/lib/projects';
+import { projects, projectDisplayName, projectUrl } from '@/lib/projects';
 import { siteConfig } from '@/lib/shared';
 
 /** Build the shared footer link model from the hub dictionary. */
@@ -12,7 +12,7 @@ export function hubFooterProps(dict: Dictionary, locale: Locale): AgoreFooterPro
       title: dict.footer.projects,
       links: [
         ...projects.map((project) => ({
-          label: project.name,
+          label: projectDisplayName[project.name] ?? project.name,
           href: projectUrl(locale, project),
           external: true,
         })),
