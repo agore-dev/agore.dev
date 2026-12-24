@@ -28,7 +28,7 @@
 
 <p><strong>面向 Agent 工程的开源工具——清晰边界，无框架绑定。</strong></p>
 
-[官网](https://agore.dev/zh) · [设计原则](https://agore.dev/zh/principles) · [关于](https://agore.dev/zh/about) · [agore-skill 文档](https://skill.agore.dev/zh/docs) · [agore-eval 文档](https://eval.agore.dev/zh/docs) · [X @yufeiminds](https://x.com/yufeiminds)
+[官网](https://agore.dev/zh) · [工程原则](https://agore.dev/zh/principles) · [关于](https://agore.dev/zh/about) · [agore-skill 文档](https://skill.agore.dev/zh/docs) · [agore-eval 文档](https://eval.agore.dev/zh/docs) · [X @yufeiminds](https://x.com/yufeiminds)
 
 </div>
 
@@ -36,16 +36,16 @@
 
 ## 简介
 
-**`agore.dev`** 是 **Agore** 的官方生态门户，聚合面向 Agent 工程的小而独立的开源命令行工具，让研发与评测保持清晰可复现。本站承载中英双语主页、设计原则与工程博客，各项目的完整文档则托管在各自独立的子域名站点。同时，本站通过静态构建直接发布原生 **shadcn UI 注册表**（`/r/*.json`），让 Agore 旗下所有站点共享统一的品牌 Token 与交互组件。
+**`agore.dev`** 是 **Agore** 的官方生态门户，聚合面向 Agent 工程的小而独立的开源命令行工具，让研发与评测保持清晰可复现。本站承载中英双语主页、工程原则与工程博客，各项目的完整文档则托管在各自独立的子域名站点。同时，本站通过静态构建直接发布原生 **shadcn UI 注册表**（`/r/*.json`），让 Agore 旗下所有站点共享统一的品牌 Token 与交互组件。
 
 ## 文档与社区
 
-前往 **[agore.dev](https://agore.dev/zh)** 浏览生态总览、设计原则、工程博客与各项目文档站点：
+前往 **[agore.dev](https://agore.dev/zh)** 浏览生态总览、工程原则、工程博客与各项目文档站点：
 
 | 文档入口 | 内容说明 |
 | --- | --- |
 | [agore.dev](https://agore.dev/zh) | 中英双语生态主页与项目展示 |
-| [设计原则](https://agore.dev/zh/principles) | 品牌起源、克制与边界理念、工程品味与自用验证哲学 |
+| [工程原则](https://agore.dev/zh/principles) | 品牌起源、克制与边界理念、工程品味与自用验证哲学 |
 | [关于](https://agore.dev/zh/about) | XaC Labs 与官方联系方式 |
 | [agore-skill 文档](https://skill.agore.dev/zh/docs) | Agent Skill 生命周期 CLI 的完整文档与命令参考 |
 | [agore-eval 文档](https://eval.agore.dev/zh/docs) | 无侵入、黑盒 Agent 与 MCP 评测框架文档 |

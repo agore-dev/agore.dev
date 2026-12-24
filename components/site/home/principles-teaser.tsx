@@ -10,19 +10,20 @@ export async function PrinciplesTeaser() {
   const copy = dict.home.principlesTeaser;
 
   return (
-    <section id="principles" className="scroll-mt-24 border-t-2 border-brand-mint bg-[#0a0f17] py-20 text-[#f4f7fb] md:py-28">
+    <section id="principles" className="scroll-mt-24 border-y border-border bg-secondary/35 py-20 md:py-28">
       <div className="container-page">
         <BlurFade>
-          <div className="border-2 border-foreground/20 bg-card p-8 text-foreground shadow-[8px_8px_0_var(--brand-mint)] md:p-11">
+          <div className="brand-panel p-8 md:p-11">
             <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
-                <p className="eyebrow border-l-4 border-brand-mint pl-3">{copy.eyebrow}</p>
-                <h2 className="h2-display mt-4">{copy.title}</h2>
-                <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">
-                  {copy.description}
-                </p>
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-8 bg-brand-mint" aria-hidden="true" />
+                  <p className="eyebrow">{copy.eyebrow}</p>
+                </div>
+                <h2 className="h2-display mt-5">{copy.title}</h2>
+                <p className="mt-5 text-[15px] leading-7 text-muted-foreground">{copy.description}</p>
               </div>
-              <Button asChild variant="outline" className="shrink-0 px-5">
+              <Button asChild variant="outline" className="shrink-0 border-border bg-card px-5 hover:bg-secondary">
                 <Link href={localePath(locale, '/principles')}>
                   {copy.cta}
                   <ArrowRight className="size-4" />
@@ -30,19 +31,16 @@ export async function PrinciplesTeaser() {
               </Button>
             </div>
 
-            <div className="mt-9 grid gap-px border border-foreground/20 bg-foreground/15 md:grid-cols-3">
+            <div className="mt-10 grid gap-px border border-border bg-border md:grid-cols-3">
               {copy.pillars.map((pillar, index) => (
-                <div key={pillar.title} className="bg-card p-5 md:p-6">
-                  <span className="inline-flex min-w-8 justify-center border border-brand-mint bg-brand-mint px-1.5 py-1 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#111318]">
+                <article key={pillar.title} className="relative bg-card p-5 pt-7 md:p-6 md:pt-8">
+                  <span className={`absolute top-0 left-0 h-px w-12 ${index === 1 ? 'bg-brand-periwinkle' : 'bg-brand-mint'}`} aria-hidden="true" />
+                  <span className="font-mono text-3xl font-extralight tracking-[-0.08em] text-foreground/30">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <p className="mt-4 text-[15px] leading-snug font-semibold text-foreground">
-                    {pillar.title}
-                  </p>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
-                    {pillar.hint}
-                  </p>
-                </div>
+                  <h3 className="h3-display mt-5 !text-[1.25rem]">{pillar.title}</h3>
+                  <p className="mt-3 text-[15px] leading-6 text-muted-foreground">{pillar.hint}</p>
+                </article>
               ))}
             </div>
           </div>

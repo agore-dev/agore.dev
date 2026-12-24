@@ -12,7 +12,7 @@ export interface AgoreHeaderProps {
   homeHref?: string; brandName?: string; product?: AgoreHeaderProduct; brandLabel?: string;
   navLabel?: string; navItems?: AgoreHeaderNavItem[]; navContent?: React.ReactNode; actions?: React.ReactNode;
   cta?: AgoreHeaderCta | React.ReactNode | null; menuLabel?: string;
-  closeMenuLabel?: string; menuDialogLabel?: string;
+  closeMenuLabel?: string; closeLabel?: string; menuDialogLabel?: string;
   children?: React.ReactNode; mobileFooter?: React.ReactNode; className?: string;
 }
 
@@ -20,7 +20,7 @@ export interface AgoreHeaderProps {
 export function AgoreHeader({
   homeHref = '/', brandName = 'AGORE', product, brandLabel = 'Agore home',
   navLabel = 'Main', navItems = [], navContent, actions, cta, menuLabel = 'Open menu',
-  closeMenuLabel = 'Close menu', menuDialogLabel = 'Site menu',
+  closeMenuLabel = 'Close menu', closeLabel, menuDialogLabel = 'Site menu',
   children, mobileFooter, className,
 }: AgoreHeaderProps) {
   const [scrolled, setScrolled] = React.useState(false);
@@ -157,14 +157,14 @@ export function AgoreHeader({
   const desktopCta = cta && React.isValidElement(cta) ? cta : cta ? (
     <Link href={(cta as AgoreHeaderCta).href}
       {...((cta as AgoreHeaderCta).external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className="hidden h-8 items-center justify-center gap-1.5 rounded-none border border-foreground/20 bg-primary px-4 text-[0.8125rem] font-medium whitespace-nowrap text-primary-foreground shadow-[3px_3px_0_var(--brand-periwinkle)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[5px_5px_0_var(--brand-periwinkle)] active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0_var(--brand-periwinkle)] sm:inline-flex">
+      className="hidden h-8 items-center justify-center gap-1.5 rounded-none border border-foreground/15 bg-primary px-4 text-[15px] font-medium whitespace-nowrap text-primary-foreground shadow-[0_1px_2px_rgba(17,19,24,0.08)] transition-colors hover:bg-primary/90 active:translate-y-px sm:inline-flex">
       {(cta as AgoreHeaderCta).label}<ArrowUpRight className="size-3.5" />
     </Link>
   ) : null;
 
   return (
-    <header ref={headerRef} className={['sticky top-0 z-50 border-b-2 transition-[background-color,border-color,backdrop-filter] duration-300',
-      scrolled ? 'sticky-nav border-foreground/15' : 'border-transparent bg-background/0', className].filter(Boolean).join(' ')}>
+    <header ref={headerRef} className={['sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300',
+      scrolled ? 'sticky-nav border-border' : 'border-transparent bg-background/0', className].filter(Boolean).join(' ')}>
       <div ref={barRef} className="container-page flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
         <div className="flex flex-wrap items-center gap-7">
           <Link href={homeHref} aria-label={brandLabel}
@@ -177,8 +177,8 @@ export function AgoreHeader({
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href} aria-current={item.active ? 'page' : undefined}
                   className={item.active
-                    ? 'rounded-none border border-brand-mint bg-brand-mint px-3 py-1.5 text-[0.8125rem] font-semibold text-[#111318] transition-colors'
-                    : 'rounded-none border border-transparent px-3 py-1.5 text-[0.8125rem] font-medium text-muted-foreground transition-colors hover:border-foreground/15 hover:bg-muted/60 hover:text-foreground'}>
+                    ? 'rounded-none border border-[var(--agore-signal)] bg-[var(--agore-signal)] px-3 py-1.5 text-[15px] font-semibold text-[var(--agore-signal-foreground)] transition-colors'
+                    : 'rounded-none border border-transparent px-3 py-1.5 text-[15px] font-medium text-muted-foreground transition-colors hover:border-foreground/15 hover:bg-muted/60 hover:text-foreground'}>
                   {item.label}
                 </Link>
               ))}
@@ -199,10 +199,10 @@ export function AgoreHeader({
         <div className="fixed inset-0 z-50 md:hidden">
           <div aria-hidden="true" onClick={() => setOpen(false)} className="absolute inset-0 bg-foreground/40 backdrop-blur-sm" />
           <aside ref={drawerRef} id="agore-mobile-menu" role="dialog" aria-modal="true" aria-label={menuDialogLabel} tabIndex={-1}
-            className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col border-l-2 border-brand-mint bg-background shadow-2xl">
+            className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col border-l border-border bg-background shadow-2xl">
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
               <Link href={homeHref} aria-label={brandLabel} onClick={() => setOpen(false)} className="inline-flex items-center rounded-none">{brand}</Link>
-              <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label={closeMenuLabel}
+              <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label={closeLabel ?? closeMenuLabel}
                 className="inline-flex size-8 items-center justify-center rounded-none border border-transparent text-muted-foreground transition-colors hover:border-foreground/15 hover:bg-muted hover:text-foreground">
                 <X className="size-4" />
               </button>
@@ -214,8 +214,8 @@ export function AgoreHeader({
                     <Link key={item.href} href={item.href} onClick={() => setOpen(false)}
                       aria-current={item.active ? 'page' : undefined}
                       className={item.active
-                        ? 'rounded-none border border-brand-mint bg-brand-mint px-3 py-2.5 text-sm font-semibold text-[#111318] transition-colors'
-                        : 'rounded-none border border-transparent px-3 py-2.5 text-sm font-medium text-foreground/85 transition-colors hover:border-foreground/15 hover:bg-muted'}>
+                        ? 'rounded-none border border-[var(--agore-signal)] bg-[var(--agore-signal)] px-3 py-2.5 text-[15px] font-semibold text-[var(--agore-signal-foreground)] transition-colors'
+                        : 'rounded-none border border-transparent px-3 py-2.5 text-[15px] font-medium text-foreground/85 transition-colors hover:border-foreground/15 hover:bg-muted'}>
                       {item.label}
                     </Link>
                   ))}

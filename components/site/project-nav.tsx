@@ -71,8 +71,8 @@ export function ProjectNav({ locale, label, sitesLabel }: { locale: string; labe
           aria-label={sitesLabel}
           className="absolute top-full left-0 z-50 w-[22rem] max-w-[calc(100vw-2rem)] pt-2"
         >
-          <div className="border-2 border-foreground/15 bg-popover p-2 shadow-[6px_6px_0_var(--brand-periwinkle)]">
-            <p className="border-b border-border px-3 pt-1 pb-2 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+          <div className="brand-panel bg-popover p-2">
+            <p className="border-b border-border px-3 pt-1 pb-2 font-mono text-[13px] tracking-[0.16em] text-muted-foreground uppercase">
               {sitesLabel}
             </p>
             {projects.map((project) => (
@@ -94,11 +94,11 @@ export function ProjectNav({ locale, label, sitesLabel }: { locale: string; labe
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-sm font-semibold">{project.name}</span>
+                    <span className="font-mono text-[15px] font-semibold">{project.name}</span>
                     <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
-                  <span className="mt-0.5 block font-mono text-[10px] text-muted-foreground">{project.domain}</span>
-                  <span className="mt-1.5 block text-xs leading-5 text-muted-foreground">{project.headline[locale === 'zh' ? 'zh' : 'en']}</span>
+                  <span className="mt-0.5 block font-mono text-[13px] text-muted-foreground">{project.domain}</span>
+                  <span className="mt-1.5 block text-[15px] leading-6 text-muted-foreground">{project.headline[locale === 'zh' ? 'zh' : 'en']}</span>
                 </span>
               </a>
             ))}

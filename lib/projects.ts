@@ -30,6 +30,12 @@ export function projectUrl(locale: string, project: Project) {
   return `https://${project.domain}/${locale}`;
 }
 
+/** Formal product display names for marketing surfaces such as the hub footer. */
+export const projectDisplayName: Record<Project['name'], string> = {
+  'agore-skill': 'Agore Skill',
+  'agore-eval': 'Agore Eval',
+};
+
 export const projects: Project[] = [
   {
     name: 'agore-skill',
