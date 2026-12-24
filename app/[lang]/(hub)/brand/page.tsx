@@ -3,6 +3,7 @@ import { ArrowUpRight, FileCode2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { ColorCard, LockupShowcase } from '@/components/brand/brand-controls';
+import { REGISTRY_PRESETS } from '@/components/brand/registry-entries';
 import { RegistryTerminal } from '@/components/brand/registry-terminal';
 import { TypographySpecimen } from '@/components/brand/typography-specimen';
 import { LogoGuides } from '@/components/brand/logo-guides';
@@ -12,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { isLocale } from '@/lib/i18n/config';
 import { getDictionaryFor } from '@/lib/i18n/dictionaries';
 import { localizedMetadata } from '@/lib/i18n/metadata';
+import { highlightTerminalCommand } from '@/lib/terminal-highlight';
 
 type PageParams = Promise<{ lang: string }>;
 
@@ -264,6 +266,12 @@ export default async function BrandPage({ params }: { params: PageParams }) {
           <RegistryTerminal
             className="mt-10 w-full"
             defaultCommand={copy.registryCommand}
+            highlightedCommands={{
+              brand: await highlightTerminalCommand(copy.registryCommand),
+              mark: await highlightTerminalCommand(REGISTRY_PRESETS.mark.command),
+              logo: await highlightTerminalCommand(REGISTRY_PRESETS.logo.command),
+              tokens: await highlightTerminalCommand(REGISTRY_PRESETS.tokens.command),
+            }}
             copyLabel={copy.copy}
             copiedLabel={copy.copied}
             outputLabel={copy.registryOutput}

@@ -146,7 +146,7 @@ export function TypographySpecimen({
               <span>{monoLabel}</span>
               <span lang="en">JetBrains Mono</span>
             </div>
-            <pre className="mt-5 overflow-x-auto font-mono text-[15px] leading-7 whitespace-pre-wrap text-brand-mint"><code>{active.mono}</code></pre>
+            <pre className="mt-5 overflow-x-auto font-mono text-[15px] leading-7 whitespace-pre-wrap text-brand-mint"><code className="inline-block min-w-full px-1">{active.mono}</code></pre>
             <p lang="en" className="mt-5 font-mono text-[14px] text-[#AAB3C2]">
               0O 1lI [] {'{}'} =&gt; != :: --brand-ink: #111318
             </p>

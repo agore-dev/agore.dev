@@ -10,11 +10,15 @@ import { localePath } from '@/lib/i18n/config';
 import { getI18n } from '@/lib/i18n/dictionaries';
 import { accentClasses, projects, projectUrl } from '@/lib/projects';
 import { siteConfig } from '@/lib/shared';
+import { highlightTerminalCommand } from '@/lib/terminal-highlight';
 import { cn } from '@/lib/utils';
 
 export async function Projects() {
   const { locale, dict } = await getI18n();
   const copy = dict.home.projects;
+  const highlightedCommands = await Promise.all(
+    projects.map((project) => highlightTerminalCommand(project.preview.command)),
+  );
 
   return (
     <Section id="projects" className="scroll-mt-16">
@@ -155,7 +159,7 @@ export async function Projects() {
                       </div>
 
                       <TerminalSequence
-                        command={project.preview.command}
+                        command={highlightedCommands[index]}
                         lines={project.preview.lines}
                         accentClassName={accent.darkText}
                       />
