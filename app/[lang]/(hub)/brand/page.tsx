@@ -241,27 +241,34 @@ export default async function BrandPage({ params }: { params: PageParams }) {
       </section>
 
       <section className="border-t border-border bg-secondary/35 py-20 md:py-24" aria-labelledby="registry-install">
-        <div className="container-page grid items-end gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <div className="min-w-0">
-            <SectionHeader id="registry-install" eyebrow={copy.registryEyebrow} title={copy.registryTitle} description={copy.registryDescription} />
-            <RegistryTerminal
-              className="mt-8"
-              defaultCommand={copy.registryCommand}
-              copyLabel={copy.copy}
-              copiedLabel={copy.copied}
-              outputLabel={copy.registryOutput}
-            />
-            <p className="mt-5 font-mono text-[13px] tracking-[0.06em] text-muted-foreground">{copy.registryNote}</p>
+        <div className="container-page">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="min-w-0 max-w-2xl">
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-brand-mint" aria-hidden="true" />
+                <p className="eyebrow">{copy.registryEyebrow}</p>
+              </div>
+              <h2 id="registry-install" className="h2-display mt-5">{copy.registryTitle}</h2>
+              <p className="mt-5 text-[15px] leading-7 text-muted-foreground">{copy.registryDescription}</p>
+            </div>
+            <div className="shrink-0">
+              <Button asChild variant="outline" size="lg" className="h-auto min-h-11 border-border bg-card px-5 py-3 font-mono text-[15px] shadow-none hover:bg-secondary">
+                <a href="https://github.com/agore-dev/agore.dev/blob/main/docs/shadcn-registry.md" target="_blank" rel="noreferrer">
+                  <FileCode2 className="size-4 shrink-0 text-brand-mint-ink" />
+                  {copy.registryCta}
+                  <ArrowUpRight className="size-4 shrink-0" />
+                </a>
+              </Button>
+            </div>
           </div>
-          <div className="min-w-0 lg:pb-12 lg:text-right">
-            <Button asChild variant="outline" size="lg" className="h-auto min-h-11 max-w-full min-w-0 shrink flex-wrap border-border bg-card px-5 py-3 text-center font-mono text-[15px] whitespace-normal shadow-none hover:bg-secondary">
-              <a href="https://github.com/agore-dev/agore.dev/blob/main/docs/shadcn-registry.md" target="_blank" rel="noreferrer">
-                <FileCode2 className="size-4 shrink-0 text-brand-mint-ink" />
-                <span className="min-w-0 break-words">{copy.registryCta}</span>
-                <ArrowUpRight className="size-4 shrink-0" />
-              </a>
-            </Button>
-          </div>
+          <RegistryTerminal
+            className="mt-10 w-full"
+            defaultCommand={copy.registryCommand}
+            copyLabel={copy.copy}
+            copiedLabel={copy.copied}
+            outputLabel={copy.registryOutput}
+          />
+          <p className="mt-5 font-mono text-[13px] tracking-[0.06em] text-muted-foreground">{copy.registryNote}</p>
         </div>
       </section>
     </div>
