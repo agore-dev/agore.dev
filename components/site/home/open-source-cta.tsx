@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, GitFork, Heart, KeyRound, Layers, ShieldCheck } from 'lucide-react';
 import { BlurFade } from '@/components/magicui/blur-fade';
-import { RegistryTerminal } from '@/components/brand/registry-terminal';
 import { Button } from '@/components/ui/button';
 import { GitHubIcon } from '@/components/brand/social-icons';
 import { localePath } from '@/lib/i18n/config';
@@ -11,7 +10,6 @@ import { siteConfig } from '@/lib/shared';
 export async function OpenSourceCta() {
   const { locale, dict } = await getI18n();
   const copy = dict.home.cta;
-  const registry = dict.brandPage;
   const icons = [ShieldCheck, Layers, KeyRound, GitFork, Heart];
 
   return (
@@ -54,14 +52,6 @@ export async function OpenSourceCta() {
               );
             })}
           </div>
-        </BlurFade>
-        <BlurFade className="mx-auto mt-12 max-w-5xl" delay={0.08}>
-          <RegistryTerminal
-            defaultCommand={registry.registryCommand}
-            copyLabel={registry.copy}
-            copiedLabel={registry.copied}
-            outputLabel={registry.registryOutput}
-          />
         </BlurFade>
       </div>
     </section>
