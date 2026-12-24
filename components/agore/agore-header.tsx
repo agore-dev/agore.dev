@@ -157,14 +157,14 @@ export function AgoreHeader({
   const desktopCta = cta && React.isValidElement(cta) ? cta : cta ? (
     <Link href={(cta as AgoreHeaderCta).href}
       {...((cta as AgoreHeaderCta).external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className="hidden h-8 items-center justify-center gap-1.5 rounded-none border border-foreground/20 bg-primary px-4 text-[0.8125rem] font-medium whitespace-nowrap text-primary-foreground shadow-[3px_3px_0_var(--brand-periwinkle)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[5px_5px_0_var(--brand-periwinkle)] active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0_var(--brand-periwinkle)] sm:inline-flex">
+      className="hidden h-8 items-center justify-center gap-1.5 rounded-none border border-foreground/15 bg-primary px-4 text-[0.8125rem] font-medium whitespace-nowrap text-primary-foreground shadow-[0_1px_2px_rgba(17,19,24,0.08)] transition-colors hover:bg-primary/90 active:translate-y-px sm:inline-flex">
       {(cta as AgoreHeaderCta).label}<ArrowUpRight className="size-3.5" />
     </Link>
   ) : null;
 
   return (
-    <header ref={headerRef} className={['sticky top-0 z-50 border-b-2 transition-[background-color,border-color,backdrop-filter] duration-300',
-      scrolled ? 'sticky-nav border-foreground/15' : 'border-transparent bg-background/0', className].filter(Boolean).join(' ')}>
+    <header ref={headerRef} className={['sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300',
+      scrolled ? 'sticky-nav border-border' : 'border-transparent bg-background/0', className].filter(Boolean).join(' ')}>
       <div ref={barRef} className="container-page flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
         <div className="flex flex-wrap items-center gap-7">
           <Link href={homeHref} aria-label={brandLabel}

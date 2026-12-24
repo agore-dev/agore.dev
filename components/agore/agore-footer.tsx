@@ -19,7 +19,7 @@ export function AgoreFooter({
       : productName.replace(/^agore-/i, '').toUpperCase());
   const blurb = description ?? tagline;
   return (
-    <footer data-agore-footer="" className={['mt-auto border-t-2 border-brand-mint bg-card', className].filter(Boolean).join(' ')} {...props}>
+    <footer data-agore-footer="" className={['mt-auto border-t border-border bg-card', className].filter(Boolean).join(' ')} {...props}>
       <div className="container-page py-12 md:py-14">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           <div className="max-w-sm">

@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import localFont from 'next/font/local';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/noto-serif-sc/600.css';
 import '@fontsource/noto-serif-sc/700.css';
+import '@fontsource/noto-sans-sc/400.css';
+import '@fontsource/noto-sans-sc/500.css';
+import '@fontsource/noto-sans-sc/600.css';
 import '../global.css';
 import { htmlLang, isLocale, localePath, locales, type Locale } from '@/lib/i18n/config';
 import { getDictionaryFor } from '@/lib/i18n/dictionaries';
@@ -23,23 +29,15 @@ const jetbrainsMono = localFont({
   variable: '--font-jetbrains-mono',
 });
 
-const notoSerif = localFont({
-  src: '../../node_modules/@fontsource/noto-serif/files/noto-serif-latin-700-normal.woff2',
-  weight: '700',
-  style: 'normal',
-  display: 'swap',
-  variable: '--font-noto-serif',
-});
-
-const fontVariables = [inter.variable, jetbrainsMono.variable, notoSerif.variable].join(' ');
+const fontVariables = [inter.variable, jetbrainsMono.variable].join(' ');
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfcff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b1017' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f7f2' },
+    { media: '(prefers-color-scheme: dark)', color: '#111318' },
   ],
 };
 

@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'border border-foreground/20 bg-primary text-primary-foreground shadow-[3px_3px_0_var(--brand-periwinkle)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[5px_5px_0_var(--brand-periwinkle)] active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0_var(--brand-periwinkle)]',
+          'border border-foreground/15 bg-primary text-primary-foreground shadow-[0_1px_2px_rgba(17,19,24,0.08)] hover:bg-primary/90 active:translate-y-px',
         brand:
-          'border border-[#111318]/15 bg-brand-mint text-[#06251a] shadow-[3px_3px_0_#8a8ff0] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#57d6a8] hover:shadow-[5px_5px_0_#8a8ff0] active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0_#8a8ff0]',
+          'border border-[#0A6B4A]/20 bg-brand-mint text-[#07241A] shadow-[0_1px_2px_rgba(17,19,24,0.08)] hover:bg-[#57d6a8] active:translate-y-px',
         secondary:
           'border border-foreground/15 bg-secondary text-secondary-foreground hover:bg-secondary/75 active:translate-y-px',
         outline:

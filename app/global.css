@@ -41,13 +41,17 @@
   --radius-2xl: calc(var(--radius) + 12px);
 }
 
-/* Bind the shared brand font stacks to the self-hosted, preloaded next/font
- * families so cold loads keep stable metrics. */
+/* Self-hosted editorial and interface families keep the brand consistent
+ * across operating systems, including offline static exports. */
 :root {
-  --brand-font-display: var(--font-noto-serif), 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, 'Times New Roman', serif;
-  --brand-font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  --brand-font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, 'PingFang SC', 'Microsoft YaHei', monospace;
-  --focus-ring: #0b6b4b;
+  --brand-font-display: 'Playfair Display', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
+  --brand-font-sans: var(--font-inter), 'Inter', 'Noto Sans SC', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --brand-font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --focus-ring: #0a6b4a;
+}
+
+html[lang='zh-CN'] {
+  --brand-font-display: 'Noto Serif SC', 'Playfair Display', 'Songti SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
 }
 
 .dark {
@@ -79,6 +83,7 @@
   ::selection { background: color-mix(in oklab, var(--brand-mint) 45%, transparent); color: var(--brand-ink); }
   .dark ::selection { background: color-mix(in oklab, var(--brand-periwinkle) 40%, transparent); color: #fff; }
   code, pre, kbd, samp { font-variant-ligatures: none; }
+  code, pre, kbd, samp, .font-mono { font-variant-numeric: tabular-nums; }
 }
 
 @layer components {
@@ -89,7 +94,7 @@
   }
   .display {
     font-family: var(--brand-font-display); font-size: clamp(2.6rem, 7.2vw, 5.9rem);
-    line-height: 1.02; font-weight: 700; letter-spacing: -0.028em;
+    line-height: 1.06; font-weight: 700; letter-spacing: -0.028em;
   }
   @media (max-width: 480px) {
     .display-hero { font-size: clamp(2.1rem, 9.2vw, 2.6rem); line-height: 1.08; }
@@ -97,26 +102,26 @@
   }
   .h2-display {
     font-family: var(--brand-font-display); font-size: clamp(2rem, 4.4vw, 3.5rem);
-    line-height: 1.08; font-weight: 700; letter-spacing: -0.02em;
+    line-height: 1.12; font-weight: 700; letter-spacing: -0.02em;
   }
   .h3-display {
     font-family: var(--brand-font-display); font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-    line-height: 1.16; font-weight: 700; letter-spacing: -0.015em;
+    line-height: 1.16; font-weight: 600; letter-spacing: -0.015em;
   }
   html[lang='zh-CN'] .display {
     font-size: clamp(2.25rem, 5.2vw, 4.25rem);
-    line-height: 1.26;
-    letter-spacing: -0.01em;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
   }
 
   html[lang='zh-CN'] .h2-display {
-    line-height: 1.26;
-    letter-spacing: -0.01em;
+    line-height: 1.18;
+    letter-spacing: -0.018em;
   }
 
   html[lang='zh-CN'] .h3-display {
-    line-height: 1.32;
-    letter-spacing: 0;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
   }
   .lede {
     font-size: clamp(1.05rem, 1.55vw, 1.25rem); line-height: 1.65;
@@ -131,6 +136,27 @@
       linear-gradient(to right, color-mix(in oklab, var(--surface-grid-line, var(--border)) 60%, transparent) 1px, transparent 1px),
       linear-gradient(to bottom, color-mix(in oklab, var(--surface-grid-line, var(--border)) 60%, transparent) 1px, transparent 1px);
     background-size: 56px 56px;
+  }
+  .brand-panel {
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: 0 1px 2px rgb(17 19 24 / 0.025), 0 24px 56px -48px rgb(17 19 24 / 0.32);
+  }
+  .brand-blueprint-grid {
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(to right, rgb(17 19 24 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(17 19 24 / 0.045) 1px, transparent 1px),
+      linear-gradient(to right, rgb(17 19 24 / 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(17 19 24 / 0.025) 1px, transparent 1px);
+    background-position: center;
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  }
+  .font-display-sc {
+    font-family: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
+  }
+  .font-display-en {
+    font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
   }
   .faq-plus { transition: transform 180ms ease; }
   details[open] .faq-plus { transform: rotate(45deg); }
@@ -161,7 +187,7 @@
     border: 1px solid color-mix(in oklab, var(--foreground) 25%, transparent);
     background: var(--card);
     color: var(--foreground);
-    box-shadow: 4px 4px 0 var(--brand-mint);
+    box-shadow: 0 12px 32px -20px rgb(17 19 24 / 0.45);
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.2;
@@ -203,8 +229,8 @@
   }
   .article-prose pre {
     overflow-x: auto; border: 1px solid var(--border); border-radius: 0;
-    background: #0d1117; padding: 1rem 1.15rem; font-family: var(--font-mono);
-    font-size: 0.8125rem; line-height: 1.7; color: #c9d6e8;
+    background: #111318; padding: 1rem 1.15rem; font-family: var(--font-mono);
+    font-size: 0.8125rem; line-height: 1.7; color: #e5e5de;
   }
   .article-prose pre code { background: transparent; padding: 0; border: 0; color: inherit; font-size: inherit; }
   .article-prose hr { margin-block: 2.5em; border-color: var(--border); }

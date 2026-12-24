@@ -239,6 +239,11 @@ const en = {
     description:
       'A shared symbol connects every Agore tool. Product tags and accents create clear identities without redrawing the mark.',
     heroNote: 'Open assets. Consistent by design.',
+    lockupLight: 'Light',
+    lockupDark: 'Ink',
+    lockupPreview: 'Preview surface',
+    copy: 'Copy',
+    copied: 'Copied',
     positionEyebrow: '01 / Design position',
     positionTitle: 'Shared foundations, distinct products.',
     positionDescription:
@@ -266,7 +271,7 @@ const en = {
       'Use light and dark SVG variants instead of recoloring the asset.',
       'Do not rotate, redraw, outline or rearrange the mark.',
     ],
-    graphicEyebrow: '04 / Graphic language',
+    graphicEyebrow: '05 / Graphic language',
     graphicTitle: 'Connections made visible.',
     graphicDescription:
       'Nodes, fine lines and measured grids express how independent tools work together. Decoration never substitutes for engineering evidence.',
@@ -293,12 +298,23 @@ const en = {
     colorDescription:
       'Mint expresses construction and delivery. Periwinkle marks evaluation and evidence. Ink and paper keep the system readable.',
     colorLabels: ['Mint', 'Periwinkle', 'Ink', 'Paper'],
-    typeEyebrow: '05 / Typography & construction',
+    colorUsage: ['SKILL / build & delivery signal', 'EVAL / evaluation & evidence signal', 'Type, icons and dark showcases', 'Page foundation and editorial space'],
+    colorText: [
+      'Use #0A6B4A for text on light; bright mint is for fills and graphics.',
+      'Use #4C46B6 for text on light; periwinkle is for fills and graphics.',
+      '17.09:1 body contrast on paper; use #F5F5F0 on dark surfaces.',
+      'Carries ink typography; the dark-mode foundation becomes #111318.',
+    ],
+    tokenTitle: 'Semantic tokens, one source in both modes.',
+    tokenDescription: 'Design and engineering read the same variables. Warm paper on the left, warm charcoal on the right.',
+    typeEyebrow: '04 / Typography',
     typeTitle: 'Editorial clarity, engineering precision.',
     typeDescription:
-      'Inter carries product names and interfaces. Noto Serif supports editorial headlines. JetBrains Mono keeps commands and metadata exact.',
+      'Playfair Display and Noto Serif SC carry bilingual headlines. Inter and Noto Sans SC serve interfaces. JetBrains Mono keeps data exact.',
     displaySample: 'Agore for Agentic Engineering',
-    sansLabel: 'Inter / Product & interface',
+    serifSample: '小而独立的开源工具，让 Agent 工程保持清晰与可复现。',
+    sansLabel: 'Inter + Noto Sans SC / Interface & body',
+    bodySample: 'Clear boundaries make every build, check and release easier to understand. 清晰的边界，让每一次构建与交付保持可复现。',
     monoLabel: 'JetBrains Mono / Code & metadata',
     registryEyebrow: '06 / Registry',
     registryTitle: 'Install the source of truth.',

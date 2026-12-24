@@ -225,6 +225,11 @@ const zh: Widen<Dictionary> = {
     description:
       '共同的 Symbol 连接每一件 Agore 工具。产品标签与产品色建立清晰的识别，而不需要重新绘制标记。',
     heroNote: '开放资产，一致设计。',
+    lockupLight: '浅底',
+    lockupDark: '深墨底',
+    lockupPreview: '预览底色',
+    copy: '复制',
+    copied: '已复制',
     positionEyebrow: '01 / 设计立场',
     positionTitle: '共享基石，清晰产品。',
     positionDescription:
@@ -252,7 +257,7 @@ const zh: Widen<Dictionary> = {
       '根据主题使用对应的明暗 SVG，不要自行给资产改色。',
       '不旋转、重绘、描边或重新排列标记。',
     ],
-    graphicEyebrow: '04 / 图形语言',
+    graphicEyebrow: '05 / 图形语言',
     graphicTitle: '让连接清晰可见。',
     graphicDescription:
       '节点、细线与精密网格表达独立工具如何协作。装饰永远不能替代真实的工程证据。',
@@ -279,12 +284,23 @@ const zh: Widen<Dictionary> = {
     colorDescription:
       '薄荷绿表达构建与交付，雾紫标记评测与证据。墨色与纸白负责维持清晰、稳定的阅读秩序。',
     colorLabels: ['薄荷绿', '雾紫', '墨色', '纸白'],
-    typeEyebrow: '05 / 字体与构造',
+    colorUsage: ['SKILL / 构建与交付信号', 'EVAL / 评测与证据信号', '正文、图标与深色展柜', '页面底座与出版式留白'],
+    colorText: [
+      '浅底文字使用 #0A6B4A；亮薄荷绿仅用于大色块与图形。',
+      '浅底文字使用 #4C46B6；雾紫仅用于大色块与图形。',
+      '纸白底正文对比度 17.09:1；深底使用 #F5F5F0。',
+      '承载墨黑正文；深色模式底座切换为 #111318。',
+    ],
+    tokenTitle: '语义 Token，明暗同源。',
+    tokenDescription: '设计与开发读取同一组变量。左侧为暖纸白，右侧为温润炭墨。',
+    typeEyebrow: '04 / 字体与排版',
     typeTitle: '编辑式清晰，工程级精确。',
     typeDescription:
-      'Inter 用于产品名称与界面，Noto Serif 承担编辑标题，JetBrains Mono 让命令和元信息保持精确。',
+      'Playfair Display 与 Noto Serif SC 承担双语展示标题，Inter 与 Noto Sans SC 用于界面，JetBrains Mono 保持数据精确。',
     displaySample: 'Agore for Agentic Engineering',
-    sansLabel: 'Inter / 产品与界面',
+    serifSample: '小而独立的开源工具，让 Agent 工程保持清晰与可复现。',
+    sansLabel: 'Inter + Noto Sans SC / 界面与正文',
+    bodySample: '清晰的边界，让每一次构建、检查与交付都更容易理解。',
     monoLabel: 'JetBrains Mono / 代码与元信息',
     registryEyebrow: '06 / Registry',
     registryTitle: '从单一事实来源安装。',
