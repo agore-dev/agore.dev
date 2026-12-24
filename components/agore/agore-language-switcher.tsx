@@ -20,7 +20,7 @@ export function AgoreLanguageSwitcher({ items, ariaLabel = 'Language', onSelect,
         <Link key={item.value} href={item.href} hrefLang={item.hrefLang ?? item.value}
           lang={item.lang ?? item.hrefLang ?? item.value}
           aria-current={item.active ? 'true' : undefined} onClick={() => onSelect?.(item.value)}
-          className={['rounded-none px-2 py-1 text-[10px] leading-none font-medium transition-colors',
+          className={['rounded-none px-2 py-1 text-[13px] leading-none font-medium transition-colors',
             item.active ? 'bg-brand-mint font-semibold text-[#111318]' : 'text-muted-foreground hover:bg-muted hover:text-foreground'].join(' ')}>
           {item.label}
         </Link>

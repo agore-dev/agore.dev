@@ -69,10 +69,10 @@ export function RegistryTerminal({
                 reset();
               }}
               className={cn(
-                'min-h-7 border px-2 py-1 font-mono text-[9px] transition-colors sm:text-[10px]',
+                'min-h-7 border px-2 py-1 font-mono text-[13px] transition-colors sm:text-[13px]',
                 active === id
                   ? 'border-brand-mint/45 bg-brand-mint/10 font-medium text-brand-mint'
-                  : 'border-transparent text-[#9BA3B0] hover:border-white/15 hover:text-white',
+                  : 'border-transparent text-[#AAB3C2] hover:border-white/15 hover:text-white',
               )}
             >
               <span lang="en">{PRESETS[id].label}</span>
@@ -83,20 +83,20 @@ export function RegistryTerminal({
           type="button"
           onClick={() => void copy(command)}
           aria-label={`${copyLabel}: ${command}`}
-          className="inline-flex min-h-7 items-center gap-1.5 border border-white/15 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-[#F5F5F0] transition-colors hover:border-brand-mint/45 hover:text-brand-mint"
+          className="inline-flex min-h-7 items-center gap-1.5 border border-white/15 bg-white/[0.03] px-2.5 py-1 font-mono text-[15px] text-[#F5F5F0] transition-colors hover:border-brand-mint/45 hover:text-brand-mint"
         >
           {copied ? <Check className="size-3 text-brand-mint" /> : <Copy className="size-3" />}
           <span>{copied ? copiedLabel : copyLabel}</span>
         </button>
       </div>
       <div className="overflow-x-auto px-4 py-5 font-mono sm:px-5">
-        <p data-testid="registry-command" className="text-xs leading-6 break-words sm:text-[13px]">
-          <span className="mr-2.5 select-none text-[#9BA3B0]">$</span>
+        <p data-testid="registry-command" className="text-[15px] leading-7 break-words sm:text-base">
+          <span className="mr-2.5 select-none text-[#AAB3C2]">$</span>
           <span className="text-brand-mint">{command}</span>
         </p>
         <div className="mt-5 min-w-0 border-t border-white/10 pt-4">
-          <p className="text-[9px] tracking-[0.12em] text-[#9BA3B0] uppercase">{outputLabel}</p>
-          <ul className="mt-2.5 space-y-1 text-[10px] text-white/70 sm:text-[11px]">
+          <p className="text-[13px] tracking-[0.12em] text-[#AAB3C2] uppercase">{outputLabel}</p>
+          <ul className="mt-2.5 space-y-1 text-[14px] text-white/75 sm:text-[15px]">
             {preset.files.map((file) => (
               <li key={file} className="flex items-start gap-2">
                 <span className="text-brand-mint" aria-hidden="true">+</span>

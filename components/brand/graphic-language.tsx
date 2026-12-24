@@ -13,7 +13,7 @@ export function GraphicLanguage({ items }: { items: GraphicItem[] }) {
             className={`brand-panel overflow-hidden ${dark ? 'border-[#2A2F3B] bg-[#111318] text-[#F5F5F0]' : ''}`}
           >
             <div className={`relative h-44 overflow-hidden border-b ${dark ? 'border-white/10 bg-[#111318]' : 'border-[#E2E1D8] bg-[#F7F7F2]'}`}>
-              <span className={`absolute top-4 left-4 z-10 font-mono text-[9px] tracking-[0.12em] ${dark ? 'text-white/40' : 'text-[#555B66]'}`}>
+              <span className={`absolute top-4 left-4 z-10 font-mono text-[13px] tracking-[0.12em] ${dark ? 'text-white/60' : 'text-[#464C57]'}`}>
                 0{index + 1} / {index === 0 ? 'NODE' : index === 1 ? 'PATH' : 'GRID'}
               </span>
               {index === 0 ? (

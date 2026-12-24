@@ -33,7 +33,7 @@ export function TerminalSequence({
   const baseDelay = compact ? 0.04 : 0.12;
 
   return (
-    <div ref={ref} className="overflow-x-auto p-5 font-mono text-[12px] leading-6">
+    <div ref={ref} className="overflow-x-auto p-5 font-mono text-[15px] leading-6">
       <motion.p
         data-motion-reveal=""
         className="text-white/90"
@@ -54,7 +54,7 @@ export function TerminalSequence({
               line.tone === 'accent'
                 ? accentClassName
                 : line.tone === 'muted'
-                  ? 'text-white/55'
+                  ? 'text-white/75'
                   : 'text-white/75',
             )}
             initial={reduced ? false : { opacity: 0, y: compact ? 0 : 2 }}

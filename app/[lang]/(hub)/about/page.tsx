@@ -59,7 +59,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               href={siteConfig.xac}
               target="_blank"
               rel="noreferrer"
-              className="mt-7 inline-flex items-center gap-2 border border-brand-mint bg-brand-mint px-4 py-2 font-mono text-xs font-semibold text-[#111318] transition-colors hover:bg-brand-mint/85"
+              className="mt-7 inline-flex items-center gap-2 border border-brand-mint bg-brand-mint px-4 py-2 font-mono text-[15px] font-semibold text-[#111318] transition-colors hover:bg-brand-mint/85"
             >
               {copy.websiteLabel}
               <ArrowUpRight className="size-4" aria-hidden="true" />

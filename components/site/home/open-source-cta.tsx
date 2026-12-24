@@ -43,7 +43,7 @@ export async function OpenSourceCta() {
             </Button>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[11px] text-muted-foreground">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[15px] text-muted-foreground">
             {copy.chips.map((chip, index) => {
               const Icon = icons[index] ?? ShieldCheck;
               return (

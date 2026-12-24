@@ -20,7 +20,7 @@ const semanticTokens = [
   { name: '--card', light: '#FFFFFF', dark: '#181B22' },
   { name: '--muted', light: '#EFEFE8', dark: '#1F232C' },
   { name: '--foreground', light: '#111318', dark: '#F5F5F0' },
-  { name: '--muted-foreground', light: '#555B66', dark: '#9BA3B0' },
+  { name: '--muted-foreground', light: '#464C57', dark: '#AAB3C2' },
   { name: '--border', light: '#E2E1D8', dark: '#2A2F3B' },
   { name: '--brand-mint-ink', light: '#0A6B4A', dark: '#68E0B4' },
   { name: '--brand-periwinkle-ink', light: '#4C46B6', dark: '#A7ABFF' },
@@ -85,7 +85,7 @@ export default async function BrandPage({ params }: { params: PageParams }) {
         <div className="pointer-events-none absolute inset-y-0 right-[8%] hidden w-px bg-border/60 lg:block" aria-hidden="true" />
         <div className="relative container-page grid items-center gap-14 py-20 md:py-28 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:py-32">
           <div className="min-w-0">
-            <div className="flex items-center gap-3 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+            <div className="flex items-center gap-3 font-mono text-[13px] tracking-[0.16em] text-muted-foreground uppercase">
               <span className="size-1.5 bg-brand-mint" aria-hidden="true" />
               <span>{copy.eyebrow}</span>
             </div>
@@ -97,9 +97,9 @@ export default async function BrandPage({ params }: { params: PageParams }) {
               {copy.description}
             </p>
             <div className="mt-10 flex max-w-xl items-center gap-4 border-t border-border pt-5">
-              <span lang="en" className="font-mono text-[9px] tracking-[0.14em] text-brand-periwinkle-ink uppercase">Paper / Ink / Signal</span>
+              <span lang="en" className="font-mono text-[13px] tracking-[0.14em] text-brand-periwinkle-ink uppercase">Paper / Ink / Signal</span>
               <span className="h-px flex-1 bg-border" aria-hidden="true" />
-              <p className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground">{copy.heroNote}</p>
+              <p className="font-mono text-[13px] tracking-[0.08em] text-muted-foreground">{copy.heroNote}</p>
             </div>
           </div>
           <div className="min-w-0">
@@ -117,10 +117,10 @@ export default async function BrandPage({ params }: { params: PageParams }) {
                 <span className={`absolute top-[-1px] left-0 h-px w-12 ${index === 1 ? 'bg-brand-periwinkle' : 'bg-brand-mint'}`} aria-hidden="true" />
                 <div className="flex items-start justify-between gap-4">
                   <span className="font-mono text-4xl font-extralight tracking-[-0.08em] text-foreground/35">0{index + 1}</span>
-                  <span lang="en" className="font-mono text-[8px] tracking-[0.14em] text-muted-foreground uppercase">Principle</span>
+                  <span lang="en" className="font-mono text-[13px] tracking-[0.14em] text-muted-foreground uppercase">Principle</span>
                 </div>
                 <h3 className="h3-display mt-8 !text-[1.55rem]">{principle.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-muted-foreground">{principle.text}</p>
+                <p className="mt-4 text-[15px] leading-7 text-muted-foreground">{principle.text}</p>
               </article>
             ))}
           </div>
@@ -142,12 +142,12 @@ export default async function BrandPage({ params }: { params: PageParams }) {
             <aside className="brand-panel h-fit p-6 sm:p-7">
               <div className="flex items-center justify-between gap-4 border-b border-border pb-5">
                 <h3 className="h3-display !text-[1.45rem]">{copy.rulesTitle}</h3>
-                <span lang="en" className="font-mono text-[9px] text-muted-foreground">06 RULES</span>
+                <span lang="en" className="font-mono text-[13px] text-muted-foreground">06 RULES</span>
               </div>
               <ol className="mt-2">
                 {copy.rules.map((rule, index) => (
                   <li key={rule} className="flex gap-4 border-b border-border py-4 text-sm leading-6 text-muted-foreground last:border-b-0">
-                    <span className="mt-0.5 shrink-0 font-mono text-[10px] text-brand-mint-ink">0{index + 1}</span>
+                    <span className="mt-0.5 shrink-0 font-mono text-[13px] text-brand-mint-ink">0{index + 1}</span>
                     <span>{rule}</span>
                   </li>
                 ))}
@@ -183,13 +183,13 @@ export default async function BrandPage({ params }: { params: PageParams }) {
             <p lang="en" className="eyebrow">Design tokens / Light + dark</p>
             <h3 className="h3-display mt-4">{copy.tokenTitle}</h3>
           </div>
-          <p className="hidden max-w-md text-right text-xs leading-6 text-muted-foreground md:block">{copy.tokenDescription}</p>
+          <p className="hidden max-w-md text-right text-[15px] leading-7 text-muted-foreground md:block">{copy.tokenDescription}</p>
         </div>
-        <p className="mt-4 text-xs leading-6 text-muted-foreground md:hidden">{copy.tokenDescription}</p>
+        <p className="mt-4 text-[15px] leading-7 text-muted-foreground md:hidden">{copy.tokenDescription}</p>
         <div className="brand-panel mt-7 overflow-x-auto">
           <table className="w-full min-w-[43rem] border-collapse text-left">
             <thead>
-              <tr className="border-b border-border bg-secondary/45 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
+              <tr className="border-b border-border bg-secondary/45 font-mono text-[13px] tracking-[0.12em] text-muted-foreground uppercase">
                 <th className="px-5 py-3.5 font-medium">CSS variable</th>
                 <th className="px-5 py-3.5 font-medium">Light / Paper</th>
                 <th className="px-5 py-3.5 font-medium">Dark / Ink</th>
@@ -198,10 +198,10 @@ export default async function BrandPage({ params }: { params: PageParams }) {
             <tbody>
               {semanticTokens.map((token) => (
                 <tr key={token.name} className="border-b border-border last:border-b-0">
-                  <th className="px-5 py-4 font-mono text-[11px] font-normal text-foreground">{token.name}</th>
+                  <th className="px-5 py-4 font-mono text-[14px] font-normal text-foreground">{token.name}</th>
                   {[token.light, token.dark].map((hex) => (
                     <td key={hex} className="px-5 py-4">
-                      <span className="inline-flex items-center gap-3 font-mono text-[11px] text-muted-foreground">
+                      <span className="inline-flex items-center gap-3 font-mono text-[14px] text-muted-foreground">
                         <span className="size-5 border border-foreground/10" style={{ backgroundColor: hex }} aria-hidden="true" />
                         {hex}
                       </span>
@@ -251,10 +251,10 @@ export default async function BrandPage({ params }: { params: PageParams }) {
               copiedLabel={copy.copied}
               outputLabel={copy.registryOutput}
             />
-            <p className="mt-5 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">{copy.registryNote}</p>
+            <p className="mt-5 font-mono text-[13px] tracking-[0.06em] text-muted-foreground">{copy.registryNote}</p>
           </div>
           <div className="min-w-0 lg:pb-12 lg:text-right">
-            <Button asChild variant="outline" size="lg" className="h-auto min-h-11 max-w-full min-w-0 shrink flex-wrap border-border bg-card px-5 py-3 text-center font-mono text-xs whitespace-normal shadow-none hover:bg-secondary">
+            <Button asChild variant="outline" size="lg" className="h-auto min-h-11 max-w-full min-w-0 shrink flex-wrap border-border bg-card px-5 py-3 text-center font-mono text-[15px] whitespace-normal shadow-none hover:bg-secondary">
               <a href="https://github.com/agore-dev/agore.dev/blob/main/docs/shadcn-registry.md" target="_blank" rel="noreferrer">
                 <FileCode2 className="size-4 shrink-0 text-brand-mint-ink" />
                 <span className="min-w-0 break-words">{copy.registryCta}</span>

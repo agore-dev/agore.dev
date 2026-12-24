@@ -157,7 +157,7 @@ export function AgoreHeader({
   const desktopCta = cta && React.isValidElement(cta) ? cta : cta ? (
     <Link href={(cta as AgoreHeaderCta).href}
       {...((cta as AgoreHeaderCta).external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className="hidden h-8 items-center justify-center gap-1.5 rounded-none border border-foreground/15 bg-primary px-4 text-[0.8125rem] font-medium whitespace-nowrap text-primary-foreground shadow-[0_1px_2px_rgba(17,19,24,0.08)] transition-colors hover:bg-primary/90 active:translate-y-px sm:inline-flex">
+      className="hidden h-8 items-center justify-center gap-1.5 rounded-none border border-foreground/15 bg-primary px-4 text-[15px] font-medium whitespace-nowrap text-primary-foreground shadow-[0_1px_2px_rgba(17,19,24,0.08)] transition-colors hover:bg-primary/90 active:translate-y-px sm:inline-flex">
       {(cta as AgoreHeaderCta).label}<ArrowUpRight className="size-3.5" />
     </Link>
   ) : null;
@@ -177,8 +177,8 @@ export function AgoreHeader({
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href} aria-current={item.active ? 'page' : undefined}
                   className={item.active
-                    ? 'rounded-none border border-brand-mint bg-brand-mint px-3 py-1.5 text-[0.8125rem] font-semibold text-[#111318] transition-colors'
-                    : 'rounded-none border border-transparent px-3 py-1.5 text-[0.8125rem] font-medium text-muted-foreground transition-colors hover:border-foreground/15 hover:bg-muted/60 hover:text-foreground'}>
+                    ? 'rounded-none border border-brand-mint bg-brand-mint px-3 py-1.5 text-[15px] font-semibold text-[#111318] transition-colors'
+                    : 'rounded-none border border-transparent px-3 py-1.5 text-[15px] font-medium text-muted-foreground transition-colors hover:border-foreground/15 hover:bg-muted/60 hover:text-foreground'}>
                   {item.label}
                 </Link>
               ))}
@@ -214,8 +214,8 @@ export function AgoreHeader({
                     <Link key={item.href} href={item.href} onClick={() => setOpen(false)}
                       aria-current={item.active ? 'page' : undefined}
                       className={item.active
-                        ? 'rounded-none border border-brand-mint bg-brand-mint px-3 py-2.5 text-sm font-semibold text-[#111318] transition-colors'
-                        : 'rounded-none border border-transparent px-3 py-2.5 text-sm font-medium text-foreground/85 transition-colors hover:border-foreground/15 hover:bg-muted'}>
+                        ? 'rounded-none border border-brand-mint bg-brand-mint px-3 py-2.5 text-[15px] font-semibold text-[#111318] transition-colors'
+                        : 'rounded-none border border-transparent px-3 py-2.5 text-[15px] font-medium text-foreground/85 transition-colors hover:border-foreground/15 hover:bg-muted'}>
                       {item.label}
                     </Link>
                   ))}

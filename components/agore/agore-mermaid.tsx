@@ -93,7 +93,7 @@ export function AgoreMermaid({ chart, className, ariaLabel }: { chart: string; c
           <p className="mb-2 text-sm font-medium text-fd-warning">
             {zh ? `Mermaid 图表渲染失败${error ? `: ${error}` : ''}，已回退到源码。` : `Mermaid diagram failed to render${error ? `: ${error}` : ''}; showing the source.`}
           </p>
-          <pre className="overflow-x-auto rounded-md bg-fd-muted p-3 text-xs text-fd-muted-foreground">{chart}</pre>
+          <pre className="overflow-x-auto rounded-md bg-fd-muted p-3 text-[15px] text-fd-muted-foreground">{chart}</pre>
         </div>
       ) : svg === null ? (
         <div className="mx-auto h-24 w-full max-w-lg animate-pulse rounded-md bg-fd-muted" aria-hidden />

@@ -18,7 +18,7 @@ export function LogoGuides({
 }) {
   return (
     <div className="brand-panel overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5 font-mono text-[13px] tracking-[0.12em] text-muted-foreground uppercase">
         <span lang="en">Symbol / Geometry 01</span>
         <span lang="en">ViewBox 39.5 37.5 72 69</span>
       </div>
@@ -42,23 +42,23 @@ export function LogoGuides({
               </g>
             </svg>
           </div>
-          <span lang="en" className="absolute top-[3%] left-[3%] font-mono text-[8px] tracking-[0.1em] text-[#555B66]">CLEAR SPACE / 25%</span>
-          <span lang="en" className="absolute top-[3%] right-[3%] font-mono text-[8px] tracking-[0.1em] text-[#555B66]">X 39.5 · Y 37.5</span>
-          <span lang="en" className="absolute bottom-[3%] left-[3%] font-mono text-[8px] tracking-[0.1em] text-[#4C46B6]">CONTENT CROP / 72 × 69</span>
-          <span lang="en" className="absolute right-[3%] bottom-[3%] font-mono text-[8px] tracking-[0.1em] text-[#555B66]">CENTER 36 · 34.5</span>
+          <span lang="en" className="absolute top-[3%] left-[3%] font-mono text-[13px] tracking-[0.1em] text-[#464C57]">CLEAR SPACE / 25%</span>
+          <span lang="en" className="absolute top-[3%] right-[3%] font-mono text-[13px] tracking-[0.1em] text-[#464C57]">X 39.5 · Y 37.5</span>
+          <span lang="en" className="absolute bottom-[3%] left-[3%] font-mono text-[13px] tracking-[0.1em] text-[#4C46B6]">CONTENT CROP / 72 × 69</span>
+          <span lang="en" className="absolute right-[3%] bottom-[3%] font-mono text-[13px] tracking-[0.1em] text-[#464C57]">CENTER 36 · 34.5</span>
         </div>
       </div>
       <div className="grid gap-5 p-5 sm:grid-cols-[1.25fr_1fr] sm:p-6">
         <div>
-          <p lang="en" className="font-mono text-[9px] tracking-[0.12em] text-brand-periwinkle-ink uppercase">External clear space</p>
-          <p className="mt-2 font-mono text-[10px] leading-5 text-muted-foreground">{clearSpaceLabel}</p>
+          <p lang="en" className="font-mono text-[13px] tracking-[0.12em] text-brand-periwinkle-ink uppercase">External clear space</p>
+          <p className="mt-2 font-mono text-[13px] leading-5 text-muted-foreground">{clearSpaceLabel}</p>
         </div>
         <div className="sm:border-l sm:border-border sm:pl-5">
-          <p className="font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">{minimumLabel}</p>
-          <p className="mt-2 font-mono text-[10px] leading-5 text-foreground">{symbolMinimum}<br />{lockupMinimum}</p>
+          <p className="font-mono text-[13px] tracking-[0.12em] text-muted-foreground uppercase">{minimumLabel}</p>
+          <p className="mt-2 font-mono text-[13px] leading-5 text-foreground">{symbolMinimum}<br />{lockupMinimum}</p>
         </div>
       </div>
-      <a href="/brand/agore-symbol.svg" download className="flex items-center justify-between gap-3 border-t border-border px-5 py-3.5 text-xs font-medium transition-colors hover:bg-secondary">
+      <a href="/brand/agore-symbol.svg" download className="flex items-center justify-between gap-3 border-t border-border px-5 py-3.5 text-[15px] font-medium transition-colors hover:bg-secondary">
         <span>{downloadLabel}</span>
         <Download className="size-3.5 text-brand-mint-ink" />
       </a>

@@ -34,14 +34,14 @@ function LockupCanvas({
         {dividerX !== null ? (
           <DrawLine orientation="vertical" className={`inset-y-[-12%] w-px ${guide}`} style={{ left: `${dividerX}%` }} delay={0.28} duration={0.75} />
         ) : null}
-        <span lang="en" className={`absolute top-[79.71%] right-0 hidden -translate-y-1/2 px-1 font-mono text-[7px] tracking-[0.04em] sm:block ${labelBg} ${label}`}>
+        <span lang="en" className={`absolute top-[79.71%] right-0 hidden -translate-y-1/2 px-1 font-mono text-[13px] tracking-[0.04em] sm:block ${labelBg} ${label}`}>
           BASELINE 92.5
         </span>
-        <span lang="en" className={`absolute top-1/2 left-0 hidden -translate-y-1/2 px-1 font-mono text-[7px] tracking-[0.04em] sm:block ${labelBg} ${secondaryLabel}`}>
+        <span lang="en" className={`absolute top-1/2 left-0 hidden -translate-y-1/2 px-1 font-mono text-[13px] tracking-[0.04em] sm:block ${labelBg} ${secondaryLabel}`}>
           CENTER 72
         </span>
         {dividerX !== null ? (
-          <span lang="en" className={`absolute -top-[24%] hidden -translate-x-1/2 font-mono text-[7px] tracking-[0.04em] sm:block ${secondaryLabel}`} style={{ left: `${dividerX}%` }}>
+          <span lang="en" className={`absolute -top-[24%] hidden -translate-x-1/2 font-mono text-[13px] tracking-[0.04em] sm:block ${secondaryLabel}`} style={{ left: `${dividerX}%` }}>
             DIVIDER
           </span>
         ) : null}
@@ -70,7 +70,7 @@ export function LockupGuides({
 
   return (
     <figure className="brand-panel min-w-0 overflow-hidden">
-      <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3.5 font-mono text-[9px] tracking-[0.12em] text-muted-foreground">
+      <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3.5 font-mono text-[13px] tracking-[0.12em] text-muted-foreground">
         <span>{title}</span>
         <span lang="en" className="uppercase">Content crop / Dual surface</span>
       </div>
@@ -80,7 +80,7 @@ export function LockupGuides({
           <LockupCanvas title={title} src={darkSrc} width={width} dividerX={dividerX} dark />
         </div>
       </div>
-      <figcaption lang="en" className="border-t border-border px-5 py-3 font-mono text-[9px] tracking-[0.08em] text-muted-foreground">
+      <figcaption lang="en" className="border-t border-border px-5 py-3 font-mono text-[13px] tracking-[0.08em] text-muted-foreground">
         NO BUILT-IN PADDING · BASELINE 92.5 · CENTER 72
       </figcaption>
       {downloadHref && downloadLabel ? (
@@ -88,7 +88,7 @@ export function LockupGuides({
           href={downloadHref}
           download
           aria-label={`${downloadLabel}: ${title}`}
-          className="flex items-center justify-between gap-3 border-t border-border px-5 py-3.5 text-xs font-medium transition-colors hover:bg-secondary"
+          className="flex items-center justify-between gap-3 border-t border-border px-5 py-3.5 text-[15px] font-medium transition-colors hover:bg-secondary"
         >
           <span>{downloadLabel}</span>
           <Download className="size-3.5 text-brand-periwinkle-ink" />

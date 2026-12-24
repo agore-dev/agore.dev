@@ -29,7 +29,7 @@ export default async function NotFound() {
           <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
             {copy.title}
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.description}</p>
+          <p className="mt-3 text-[15px] leading-7 text-muted-foreground">{copy.description}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <Button asChild>
               <Link href={`${localePath(locale)}#projects`}>
@@ -42,7 +42,7 @@ export default async function NotFound() {
               </Link>
             </Button>
           </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[11px] text-muted-foreground">
+          <div className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[15px] text-muted-foreground">
             {projects.map((project) => (
               <Link
                 key={project.name}

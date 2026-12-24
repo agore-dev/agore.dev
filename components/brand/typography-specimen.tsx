@@ -66,7 +66,7 @@ export function TypographySpecimen({
                 aria-pressed={presetIndex === index}
                 onClick={() => setPresetIndex(index)}
                 className={cn(
-                  'min-h-8 border px-2.5 py-1 font-mono text-[10px] tracking-[0.03em] transition-colors',
+                  'min-h-8 border px-2.5 py-1 font-mono text-[13px] tracking-[0.03em] transition-colors',
                   presetIndex === index
                     ? 'border-foreground bg-foreground font-medium text-background'
                     : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground',
@@ -84,7 +84,7 @@ export function TypographySpecimen({
                 aria-pressed={weight === item.value}
                 onClick={() => setWeight(item.value)}
                 className={cn(
-                  'min-h-8 border px-2 py-1 font-mono text-[10px] transition-colors',
+                  'min-h-8 border px-2 py-1 font-mono text-[13px] transition-colors',
                   weight === item.value
                     ? 'border-foreground/35 bg-secondary font-medium text-foreground'
                     : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground',
@@ -97,7 +97,7 @@ export function TypographySpecimen({
         </div>
 
         <div className="border-b border-border p-6 sm:p-9">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[13px] tracking-[0.12em] text-muted-foreground uppercase">
             <span>{zhSpecimenLabel}</span>
             <span lang="en">Noto Serif SC · W{weight} · LH 1.20</span>
           </div>
@@ -113,7 +113,7 @@ export function TypographySpecimen({
         </div>
 
         <div className="border-b border-border bg-secondary/20 p-6 sm:p-9">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[13px] tracking-[0.12em] text-muted-foreground uppercase">
             <span>{enSpecimenLabel}</span>
             <span lang="en">Playfair Display · W{weight} · Tracking -0.025em</span>
           </div>
@@ -132,22 +132,22 @@ export function TypographySpecimen({
 
         <div className="grid md:grid-cols-2">
           <div className="p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[13px] tracking-[0.12em] text-muted-foreground uppercase">
               <span>{sansLabel}</span>
               <span lang="en">Inter + Noto Sans SC</span>
             </div>
             <p className="mt-5 font-sans text-[0.9375rem] leading-7 text-foreground/85">{active.body}</p>
-            <p lang="en" className="mt-5 font-sans text-xs tracking-[0.04em] text-muted-foreground tabular-nums">
+            <p lang="en" className="mt-5 font-sans text-sm tracking-[0.04em] text-muted-foreground tabular-nums">
               Aa Bb Cc 0123456789 · 清晰边界 · 可复现工程
             </p>
           </div>
           <div className="border-t border-[#2A2F3B] bg-[#111318] p-6 text-[#F7F7F2] md:border-t-0 md:border-l">
-            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] tracking-[0.12em] text-[#9BA3B0] uppercase">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[13px] tracking-[0.12em] text-[#AAB3C2] uppercase">
               <span>{monoLabel}</span>
               <span lang="en">JetBrains Mono</span>
             </div>
-            <pre className="mt-5 overflow-x-auto font-mono text-xs leading-6 whitespace-pre-wrap text-brand-mint"><code>{active.mono}</code></pre>
-            <p lang="en" className="mt-5 font-mono text-[11px] text-[#9BA3B0]">
+            <pre className="mt-5 overflow-x-auto font-mono text-[15px] leading-7 whitespace-pre-wrap text-brand-mint"><code>{active.mono}</code></pre>
+            <p lang="en" className="mt-5 font-mono text-[14px] text-[#AAB3C2]">
               0O 1lI [] {'{}'} =&gt; != :: --brand-ink: #111318
             </p>
           </div>
@@ -155,14 +155,14 @@ export function TypographySpecimen({
       </div>
 
       <div className="brand-panel overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/35 px-5 py-3.5 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/35 px-5 py-3.5 font-mono text-[13px] tracking-[0.12em] text-muted-foreground uppercase">
           <span>{scaleTitle}</span>
           <span lang="en">Display · Heading · Body · Mono</span>
         </div>
         <div>
           {scaleRows.map((row) => (
             <div key={row.token} className="grid items-baseline gap-3 border-b border-border px-5 py-5 last:border-b-0 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-6">
-              <div className="font-mono text-[10px] text-muted-foreground">
+              <div className="font-mono text-[13px] text-muted-foreground">
                 <p className="font-medium text-foreground">{row.token}</p>
                 <p lang="en" className="mt-1">{row.size} / {row.leading} · {row.tracking}</p>
               </div>

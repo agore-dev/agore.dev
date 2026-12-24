@@ -21,7 +21,7 @@ export async function PrinciplesTeaser() {
                   <p className="eyebrow">{copy.eyebrow}</p>
                 </div>
                 <h2 className="h2-display mt-5">{copy.title}</h2>
-                <p className="mt-5 text-[14px] leading-7 text-muted-foreground">{copy.description}</p>
+                <p className="mt-5 text-[15px] leading-7 text-muted-foreground">{copy.description}</p>
               </div>
               <Button asChild variant="outline" className="shrink-0 border-border bg-card px-5 hover:bg-secondary">
                 <Link href={localePath(locale, '/principles')}>
@@ -39,7 +39,7 @@ export async function PrinciplesTeaser() {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <h3 className="h3-display mt-5 !text-[1.25rem]">{pillar.title}</h3>
-                  <p className="mt-3 text-[12.5px] leading-6 text-muted-foreground">{pillar.hint}</p>
+                  <p className="mt-3 text-[15px] leading-6 text-muted-foreground">{pillar.hint}</p>
                 </article>
               ))}
             </div>

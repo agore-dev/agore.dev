@@ -29,7 +29,7 @@ export function LockupShowcase({
 
   return (
     <div className="brand-panel overflow-hidden" data-testid="primary-lockup">
-      <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3.5 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+      <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3.5 font-mono text-[13px] tracking-[0.14em] text-muted-foreground uppercase">
         <span lang="en">Primary lockup</span>
         <span lang="en">SVG / Live</span>
       </div>
@@ -41,7 +41,7 @@ export function LockupShowcase({
             aria-pressed={active === item.id}
             onClick={() => setActive(item.id)}
             className={cn(
-              'min-h-9 flex-1 border px-2.5 py-2 font-mono text-[9px] tracking-[0.06em] whitespace-nowrap transition-colors',
+              'min-h-9 flex-1 border px-2.5 py-2 font-mono text-[13px] tracking-[0.06em] whitespace-nowrap transition-colors',
               active === item.id
                 ? 'border-foreground/20 bg-secondary text-foreground'
                 : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground',
@@ -55,23 +55,23 @@ export function LockupShowcase({
         className="relative flex min-h-64 items-center justify-center overflow-hidden px-8 py-14 transition-colors sm:min-h-72 sm:px-12"
         style={{ backgroundColor: surface === 'dark' ? '#111318' : '#FFFFFF' }}
       >
-        <span className="pointer-events-none absolute top-4 left-4 font-mono text-[9px] tracking-[0.12em]" style={{ color: surface === 'dark' ? '#9BA3B0' : '#555B66' }}>
+        <span className="pointer-events-none absolute top-4 left-4 font-mono text-[13px] tracking-[0.12em]" style={{ color: surface === 'dark' ? '#AAB3C2' : '#464C57' }}>
           01 / {lockup.id.toUpperCase()}
         </span>
-        <span className="pointer-events-none absolute right-4 bottom-4 font-mono text-[9px] tracking-[0.12em]" style={{ color: surface === 'dark' ? '#9BA3B0' : '#555B66' }}>
+        <span className="pointer-events-none absolute right-4 bottom-4 font-mono text-[13px] tracking-[0.12em]" style={{ color: surface === 'dark' ? '#AAB3C2' : '#464C57' }}>
           CONTENT CROP
         </span>
         <img key={src} className="h-auto w-full max-w-[25rem]" src={src} alt={`${lockup.title} — ${surface === 'dark' ? darkLabel : lightLabel}`} />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3">
-        <span className="font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase">{previewLabel}</span>
+        <span className="font-mono text-[13px] tracking-[0.12em] text-muted-foreground uppercase">{previewLabel}</span>
         <div className="flex gap-1" role="group" aria-label={previewLabel}>
           <button
             type="button"
             aria-pressed={surface === 'light'}
             onClick={() => setSurface('light')}
             className={cn(
-              'inline-flex min-h-8 items-center gap-1.5 border px-3 font-mono text-[10px] transition-colors',
+              'inline-flex min-h-8 items-center gap-1.5 border px-3 font-mono text-[15px] transition-colors',
               surface === 'light' ? 'border-foreground/20 bg-secondary text-foreground' : 'border-transparent text-muted-foreground hover:border-border',
             )}
           >
@@ -82,7 +82,7 @@ export function LockupShowcase({
             aria-pressed={surface === 'dark'}
             onClick={() => setSurface('dark')}
             className={cn(
-              'inline-flex min-h-8 items-center gap-1.5 border px-3 font-mono text-[10px] transition-colors',
+              'inline-flex min-h-8 items-center gap-1.5 border px-3 font-mono text-[15px] transition-colors',
               surface === 'dark' ? 'border-foreground/20 bg-secondary text-foreground' : 'border-transparent text-muted-foreground hover:border-border',
             )}
           >
@@ -119,16 +119,16 @@ export function ColorCard({
       className="brand-panel group overflow-hidden text-left transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-30px_rgba(17,19,24,0.35)]"
     >
       <span className="relative flex h-44 flex-col justify-between p-5" style={{ backgroundColor: hex, color: onColor }}>
-        <span className="w-fit border border-current px-2 py-1 font-mono text-[11px] tracking-[0.04em]">{hex}</span>
+        <span className="w-fit border border-current px-2 py-1 font-mono text-[14px] tracking-[0.04em]">{hex}</span>
         <span className="flex items-end justify-between gap-3">
           <span className="font-display text-2xl font-semibold tracking-[-0.02em]">{name}</span>
           {copied ? <Check className="size-4" /> : <Copy className="size-4 opacity-55 transition-opacity group-hover:opacity-100" />}
         </span>
       </span>
       <span className="block border-t border-border bg-card p-5">
-        <span className="block font-mono text-[9px] leading-5 tracking-[0.09em] text-foreground uppercase">{usage}</span>
-        <span className="mt-3 block text-xs leading-5 text-muted-foreground">{constraint}</span>
-        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] text-brand-mint-ink">
+        <span className="block font-mono text-[13px] leading-5 tracking-[0.09em] text-foreground uppercase">{usage}</span>
+        <span className="mt-3 block text-[15px] leading-6 text-muted-foreground">{constraint}</span>
+        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[13px] text-brand-mint-ink">
           {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
           {copied ? labels.copied : labels.copy}
         </span>

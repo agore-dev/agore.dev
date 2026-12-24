@@ -22,11 +22,11 @@ export async function Faq() {
           <div className="brand-panel divide-y divide-border">
             {copy.items.map((item) => (
               <details key={item.question} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[14px] font-medium text-foreground/85 transition-colors hover:bg-muted/40 hover:text-foreground [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[15px] font-medium text-foreground/85 transition-colors hover:bg-muted/40 hover:text-foreground [&::-webkit-details-marker]:hidden">
                   {item.question}
                   <Plus className="faq-plus size-4 shrink-0 text-brand-mint-ink transition-transform dark:text-brand-mint" />
                 </summary>
-                <div className="max-w-xl px-5 pb-5 text-[13px] leading-relaxed text-muted-foreground">
+                <div className="max-w-xl px-5 pb-5 text-[15px] leading-7 text-muted-foreground">
                   <p>{item.answer}</p>
                   {item.links && item.links.length > 0 ? (
                     <div className="mt-3 flex flex-wrap gap-3">
@@ -36,7 +36,7 @@ export async function Faq() {
                           href={link.href}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-[12px] text-foreground/80 underline decoration-brand-mint decoration-2 underline-offset-4 transition-colors hover:text-foreground hover:decoration-brand-periwinkle"
+                          className="inline-flex items-center gap-1 font-mono text-[15px] text-foreground/80 underline decoration-brand-mint decoration-2 underline-offset-4 transition-colors hover:text-foreground hover:decoration-brand-periwinkle"
                         >
                           {link.label}
                           <ArrowUpRight className="size-3" />

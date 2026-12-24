@@ -83,7 +83,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
           <Button asChild className="w-full" size="lg">
             <Link href={`${localePath(locale)}#projects`}>{dict.nav.exploreProjects}</Link>
           </Button>
-          <div className="mt-3 flex items-center justify-center gap-4 text-xs text-muted-foreground">
+          <div className="mt-3 flex items-center justify-center gap-4 text-[15px] text-muted-foreground">
             <Link
               href={siteConfig.github}
               target="_blank"
@@ -105,7 +105,7 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
         </>
       }
     >
-      <p className="border-b border-border px-3 pb-2 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+      <p className="border-b border-border px-3 pb-2 font-mono text-[13px] tracking-[0.16em] text-muted-foreground uppercase">
         {dict.nav.projectSites}
       </p>
       {projects.map((project) => (
@@ -116,8 +116,8 @@ export function SiteHeader({ dict }: { dict: HeaderDict }) {
         >
           <project.icon className={project.accent === 'mint' ? 'mt-0.5 size-4 text-brand-mint-ink dark:text-brand-mint' : 'mt-0.5 size-4 text-brand-periwinkle-ink dark:text-brand-periwinkle'} />
           <span className="min-w-0">
-            <span className="block text-sm font-medium">{project.name}</span>
-            <span className="block font-mono text-[10px] text-muted-foreground">
+            <span className="block text-[15px] font-medium">{project.name}</span>
+            <span className="block font-mono text-[13px] text-muted-foreground">
               {project.domain}
             </span>
           </span>

@@ -23,11 +23,11 @@ export function OriginVisual({
         <div className="flex size-28 items-center justify-center border border-white/20 bg-white/[0.04]">
           <AgoreMark className="size-16" forceDark />
         </div>
-        <p className="mt-6 font-mono text-[11px] tracking-[0.22em] text-brand-mint uppercase">
+        <p className="mt-6 font-mono text-[14px] tracking-[0.22em] text-brand-mint uppercase">
           {pronounce}
         </p>
-        <p className="mt-1.5 text-[12.5px] text-white/60">{tagline}</p>
-        <span lang="en" className="mt-4 border border-white/20 bg-white/[0.04] px-3 py-1 font-mono text-[10px] text-white/60">
+        <p className="mt-1.5 text-[15px] text-white/75">{tagline}</p>
+        <span lang="en" className="mt-4 border border-white/20 bg-white/[0.04] px-3 py-1 font-mono text-[13px] text-white/75">
           Apache-2.0 · Open Commons
         </span>
       </div>
@@ -50,11 +50,11 @@ export function BoundariesVisual({ locale }: { locale: Locale }) {
     <div ref={ref} className="relative flex min-h-[340px] flex-col justify-between overflow-hidden bg-[#111318] p-6 text-[#F5F5F0] sm:p-8 lg:p-10">
       {/* Top: what we reject (Monolith) */}
       <div className="relative border border-white/12 bg-white/[0.025] p-4">
-        <div className="flex items-center justify-between text-[10.5px] font-mono">
+        <div className="flex items-center justify-between text-[13px] font-mono">
           <span className="text-white/70 line-through">
             {zh ? '大而全的单体框架' : 'Monolithic framework'}
           </span>
-          <span className="border border-rose-400/30 bg-rose-400/10 px-2 py-0.5 text-[9.5px] text-rose-300/90">
+          <span className="border border-rose-400/30 bg-rose-400/10 px-2 py-0.5 text-[13px] text-rose-300/90">
             {zh ? '拒绝捆绑' : 'Avoided'}
           </span>
         </div>
@@ -63,7 +63,7 @@ export function BoundariesVisual({ locale }: { locale: Locale }) {
             (tag) => (
               <span
                 key={tag}
-                className="border border-dashed border-white/25 px-2 py-1 font-mono text-[10px] text-white/70 line-through"
+                className="border border-dashed border-white/25 px-2 py-1 font-mono text-[13px] text-white/70 line-through"
               >
                 {tag}
               </span>
@@ -82,7 +82,7 @@ export function BoundariesVisual({ locale }: { locale: Locale }) {
           animate={show ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: drawDuration, delay: reduced || compact ? 0 : 0.1, ease: MOTION_EASE }}
         />
-        <span className="font-mono text-[10px] tracking-[0.16em] text-brand-mint uppercase">
+        <span className="font-mono text-[13px] tracking-[0.16em] text-brand-mint uppercase">
           Agore
         </span>
         <motion.span
@@ -114,19 +114,19 @@ export function BoundariesVisual({ locale }: { locale: Locale }) {
               <span
                 className={
                   tool.active
-                    ? 'block font-mono text-[11.5px] font-semibold text-white'
-                    : 'block font-mono text-[11.5px] text-white/65'
+                    ? 'block font-mono text-[14px] font-semibold text-white'
+                    : 'block font-mono text-[14px] text-white/80'
                 }
               >
                 {tool.name}
               </span>
-              <span className="mt-1 block text-[10.5px] text-white/70">{tool.role}</span>
+              <span className="mt-1 block text-[13px] text-white/70">{tool.role}</span>
             </div>
           ))}
         </div>
 
         {/* Shared substrate rail */}
-        <div className="relative flex items-center justify-between overflow-hidden border border-white/15 bg-[#181B22] px-4 py-2.5 font-mono text-[10.5px] text-white/65">
+        <div className="relative flex items-center justify-between overflow-hidden border border-white/15 bg-[#181B22] px-4 py-2.5 font-mono text-[13px] text-white/80">
           <motion.span
             aria-hidden="true"
             data-motion-draw=""
@@ -171,13 +171,13 @@ export function TasteVisual({ locale }: { locale: Locale }) {
       {/* Local TUI card */}
       <div className="relative overflow-hidden border border-white/10 bg-[#181B22]">
         <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-white/65">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-white/80">
             <Terminal className="size-3 text-brand-mint" />
             {zh ? '本地终端 · 美观直观的 TUI' : 'Local terminal · Polished TUI'}
           </span>
-          <span className="font-mono text-[10px] text-brand-mint">60fps · TTY</span>
+          <span className="font-mono text-[13px] text-brand-mint">60fps · TTY</span>
         </div>
-        <div className="space-y-2.5 p-4 font-mono text-[11.5px]">
+        <div className="space-y-2.5 p-4 font-mono text-[14px]">
           <div className="flex items-center justify-between">
             <span className="text-white/85">L1 Context Budget</span>
             <span className="text-brand-mint">21 / 120 tokens</span>
@@ -209,16 +209,16 @@ export function TasteVisual({ locale }: { locale: Locale }) {
 
       {/* CI/CD integration card */}
       <div className="relative overflow-hidden border border-brand-periwinkle/40 bg-[#181B22] p-4">
-        <div className="flex items-center justify-between font-mono text-[10.5px]">
+        <div className="flex items-center justify-between font-mono text-[13px]">
           <span className="inline-flex items-center gap-1.5 text-[#b6b9ff]">
             <Workflow className="size-3.5" />
             {zh ? 'CI/CD 流水线 · 自动化门禁' : 'CI/CD Pipeline · Automated Gate'}
           </span>
-          <span className="border border-brand-mint bg-brand-mint px-2 py-0.5 text-[10px] font-semibold text-[#111318]">
+          <span className="border border-brand-mint bg-brand-mint px-2 py-0.5 text-[13px] font-semibold text-[#111318]">
             exit 0
           </span>
         </div>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2 font-mono text-[11px]">
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 font-mono text-[14px]">
           <div className="flex items-center gap-2 border border-white/10 bg-white/[0.03] px-3 py-2 text-white/80">
             <Check className="size-3.5 shrink-0 text-brand-mint" />
             <span>lint --strict --sarif</span>
@@ -269,12 +269,12 @@ export function DogfoodVisual({ locale }: { locale: Locale }) {
 
   return (
     <div ref={ref} className="relative flex min-h-[340px] min-w-0 flex-col justify-between overflow-hidden bg-[#111318] p-6 text-[#F5F5F0] sm:p-8 lg:p-10">
-      <div className="relative flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-white/50">
+      <div className="relative flex flex-wrap items-center justify-between gap-2 font-mono text-[13px] text-white/70">
         <span className="inline-flex items-center gap-1.5">
           <GitCommitHorizontal className="size-3.5 text-brand-mint" />
           github.com/agore-dev/*
         </span>
-        <span className="inline-flex items-center gap-1.5 border border-brand-mint/40 bg-brand-mint/10 px-2.5 py-0.5 text-[10px] text-brand-mint">
+        <span className="inline-flex items-center gap-1.5 border border-brand-mint/40 bg-brand-mint/10 px-2.5 py-0.5 text-[13px] text-brand-mint">
           <ShieldCheck className="size-3" />
           {zh ? '自用验证' : 'Self-hosted CI'}
         </span>
@@ -294,15 +294,15 @@ export function DogfoodVisual({ locale }: { locale: Locale }) {
               ease: MOTION_EASE,
             }}
           >
-            <span className="flex size-7 shrink-0 items-center justify-center border border-brand-mint bg-brand-mint font-mono text-[11px] font-semibold text-[#111318]">
+            <span className="flex size-7 shrink-0 items-center justify-center border border-brand-mint bg-brand-mint font-mono text-[14px] font-semibold text-[#111318]">
               {item.step}
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-[13px] font-semibold text-white">{item.title}</p>
-                <span className="text-[11px] text-white/65">{item.detail}</span>
+                <span className="text-[14px] text-white/80">{item.detail}</span>
               </div>
-              <p className="mt-1.5 font-mono text-[11px] break-words text-brand-mint">
+              <p className="mt-1.5 font-mono text-[14px] break-words text-brand-mint">
                 $ {item.cmd}
               </p>
             </div>
@@ -324,7 +324,7 @@ export function DogfoodVisual({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <p className="relative text-right font-mono text-[10.5px] text-white/70">
+      <p className="relative text-right font-mono text-[13px] text-white/70">
         {zh ? '自己先天天用 → 发现打磨 → 开源共享' : 'Build → Use daily → Refine → Open source'}
       </p>
     </div>

@@ -57,7 +57,7 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
                 <a
                   key={anchor.href}
                   href={anchor.href}
-                  className="inline-flex items-center gap-2 border border-border bg-card px-3.5 py-2 font-mono text-[11px] text-muted-foreground transition-colors hover:border-brand-mint/45 hover:bg-brand-mint-soft hover:text-foreground"
+                  className="inline-flex items-center gap-2 border border-border bg-card px-3.5 py-2 font-mono text-[15px] text-muted-foreground transition-colors hover:border-brand-mint/45 hover:bg-brand-mint-soft hover:text-foreground"
                 >
                   <span className="text-brand-mint-ink">{anchor.num}</span>
                   <span>{anchor.label}</span>
@@ -116,14 +116,14 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
                               {String(index + 1).padStart(2, '0')}
                             </span>
                             <span className="h-px flex-1 bg-border" />
-                            <span className={cn('font-mono text-[10px] tracking-[0.16em] uppercase', accentText)}>{item.kicker}</span>
+                            <span className={cn('font-mono text-[13px] tracking-[0.16em] uppercase', accentText)}>{item.kicker}</span>
                           </div>
                           <h3 className="h3-display mt-7 !text-[1.65rem] break-words">{item.title}</h3>
-                          <p className="mt-5 text-[14.5px] leading-8 text-muted-foreground">{item.summary}</p>
+                          <p className="mt-5 text-[15px] leading-8 text-muted-foreground">{item.summary}</p>
                         </div>
                         <div className="mt-8 flex flex-wrap gap-2 border-t border-border pt-6">
                           {item.keywords.map((keyword) => (
-                            <span key={keyword} className="border border-border bg-secondary/55 px-3 py-1 font-mono text-[11px] text-foreground/75">{keyword}</span>
+                            <span key={keyword} className="border border-border bg-secondary/55 px-3 py-1 font-mono text-[14px] text-foreground/75">{keyword}</span>
                           ))}
                         </div>
                       </div>
@@ -141,7 +141,7 @@ export default async function PrinciplesPage({ params }: { params: PageParams })
             <div className="brand-panel flex flex-col items-start justify-between gap-5 p-7 sm:flex-row sm:items-center md:p-9">
               <div>
                 <h2 className="h3-display !text-[1.35rem]">{copy.ctaTitle}</h2>
-                <p className="mt-2 text-[13px] leading-6 text-muted-foreground">{copy.ctaText}</p>
+                <p className="mt-2 text-[15px] leading-7 text-muted-foreground">{copy.ctaText}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <Button asChild>

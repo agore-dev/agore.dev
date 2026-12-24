@@ -26,13 +26,13 @@ export function AgoreFooter({
             <Link href={homeHref} aria-label={homeLabel} className="inline-flex items-center rounded-none transition-opacity hover:opacity-80">
               <AgoreLogo href={null} brandName={productName} brandProduct={product ?? undefined} markClassName="size-6" />
             </Link>
-            {blurb ? <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{blurb}</p> : null}
+            {blurb ? <p className="mt-4 text-[15px] leading-7 text-muted-foreground">{blurb}</p> : null}
           </div>
           {columns.length > 0 ? (
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
               {columns.map((column) => (
                 <div key={column.title}>
-                  <h3 className="flex items-center gap-2 border-b border-border pb-3 font-mono text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                  <h3 className="flex items-center gap-2 border-b border-border pb-3 font-mono text-[13px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
                     <span className="size-1.5 shrink-0 bg-brand-mint" aria-hidden="true" />
                     {column.title}
                   </h3>
@@ -40,9 +40,9 @@ export function AgoreFooter({
                     {column.links.map((link) => (
                       <li key={`${column.title}:${link.href}:${link.label}`}>
                         {link.external ? (
-                          <a href={link.href} target="_blank" rel="noreferrer" className="text-[13px] text-foreground/70 transition-colors hover:text-foreground hover:underline hover:decoration-brand-mint hover:decoration-2 hover:underline-offset-4">{link.label}</a>
+                          <a href={link.href} target="_blank" rel="noreferrer" className="text-[13px] text-foreground/80 transition-colors hover:text-foreground hover:underline hover:decoration-brand-mint hover:decoration-2 hover:underline-offset-4">{link.label}</a>
                         ) : (
-                          <Link href={link.href} className="text-[13px] text-foreground/70 transition-colors hover:text-foreground hover:underline hover:decoration-brand-mint hover:decoration-2 hover:underline-offset-4">{link.label}</Link>
+                          <Link href={link.href} className="text-[13px] text-foreground/80 transition-colors hover:text-foreground hover:underline hover:decoration-brand-mint hover:decoration-2 hover:underline-offset-4">{link.label}</Link>
                         )}
                       </li>
                     ))}
@@ -52,7 +52,7 @@ export function AgoreFooter({
             </div>
           ) : null}
         </div>
-        <div className="mt-12 flex flex-col gap-2 border-t border-foreground/15 pt-6 text-[12px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-foreground/15 pt-6 text-[15px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {productName}</p>
           {note ? <p>{note}</p> : null}
         </div>

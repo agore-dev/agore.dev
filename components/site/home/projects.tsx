@@ -66,7 +66,7 @@ export async function Projects() {
                           brandProductClassName={accent.text}
                           markClassName="size-6"
                         />
-                        <span className="border border-foreground/20 bg-muted/50 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                        <span className="border border-foreground/20 bg-muted/50 px-2.5 py-0.5 font-mono text-[13px] text-muted-foreground">
                           {project.license}
                         </span>
                       </div>
@@ -74,7 +74,7 @@ export async function Projects() {
                         {project.headline[locale]}
                       </h3>
 
-                      <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">
+                      <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
                         {project.description[locale]}
                       </p>
 
@@ -82,7 +82,7 @@ export async function Projects() {
                         {project.highlights[locale].map((item) => (
                           <li
                             key={item}
-                            className="flex items-center gap-2.5 text-[13px] text-foreground/80"
+                            className="flex items-center gap-2.5 text-[15px] text-foreground/85"
                           >
                             <span
                               className={cn(
@@ -99,7 +99,7 @@ export async function Projects() {
                     </div>
 
                     <div className="mt-8 border-t border-foreground/15 pt-6">
-                      <p className="border border-foreground/20 bg-muted/45 px-3.5 py-2.5 font-mono text-[11.5px] break-words text-foreground/85">
+                      <p className="border border-foreground/20 bg-muted/45 px-3.5 py-2.5 font-mono text-[14px] break-words text-foreground/85">
                         <span className="mr-2 select-none text-brand-mint-ink dark:text-brand-mint">$</span>
                         {project.install}
                       </p>
@@ -133,7 +133,7 @@ export async function Projects() {
                       reversed ? 'lg:order-1 lg:border-r' : 'lg:border-l',
                     )}
                   >
-                    <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                    <div className="flex items-center justify-between text-[14px] font-mono text-muted-foreground">
                       <span className="inline-flex items-center gap-2">
                         <span className={cn('size-2', accent.dot)} />
                         {project.label[locale]}
@@ -148,7 +148,7 @@ export async function Projects() {
                           <span className="size-2.5 rounded-full bg-white/15" />
                           <span className="size-2.5 rounded-full bg-white/15" />
                         </div>
-                        <span className="font-mono text-[10.5px] text-white/55">
+                        <span className="font-mono text-[15px] text-white/75">
                           {project.preview.title}
                         </span>
                         <span className="w-8" />
@@ -161,7 +161,7 @@ export async function Projects() {
                       />
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-border pt-4 font-mono text-[11px] text-muted-foreground">
+                    <div className="flex items-center justify-between border-t border-border pt-4 font-mono text-[14px] text-muted-foreground">
                       <span>{project.domain}</span>
                       <a
                         href={href}
@@ -185,9 +185,9 @@ export async function Projects() {
         <div className="flex flex-col items-start justify-between gap-4 border border-dashed border-foreground/25 bg-card px-6 py-5 sm:flex-row sm:items-center">
           <div>
             <p className="text-[13.5px] font-medium text-foreground/90">{copy.moreTitle}</p>
-            <p className="mt-0.5 text-[12.5px] text-muted-foreground">{copy.moreText}</p>
+            <p className="mt-0.5 text-[15px] text-muted-foreground">{copy.moreText}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-4 text-[12.5px]">
+          <div className="flex flex-wrap items-center gap-4 text-[15px]">
             <Link
               href={localePath(locale, '/principles')}
               className="inline-flex items-center gap-1 font-medium text-foreground/80 transition-colors hover:text-foreground"

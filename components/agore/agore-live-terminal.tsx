@@ -24,10 +24,10 @@ export function AgoreLiveTerminal({ command, rows, summary, title, accent, accen
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-white/15" />
         <span className="size-2.5 rounded-full bg-[color-mix(in_srgb,var(--lt-accent)_60%,rgba(255,255,255,0.15))]" />
-        <span className="ml-3 font-mono text-[11px] text-white/40">{title}</span>
-        <span className="ml-auto rounded bg-[color-mix(in_srgb,var(--lt-accent)_15%,transparent)] px-2 py-0.5 font-mono text-[10px] text-[var(--lt-accent)]">REC</span>
+        <span className="ml-3 font-mono text-[15px] text-white/65">{title}</span>
+        <span className="ml-auto rounded bg-[color-mix(in_srgb,var(--lt-accent)_15%,transparent)] px-2 py-0.5 font-mono text-[13px] text-[var(--lt-accent)]">REC</span>
       </div>
-      <div className="p-5 font-mono text-[12px] leading-6">
+      <div className="p-5 font-mono text-[15px] leading-7">
         <div className="text-[var(--lt-accent)]">
           <span className="lt-type inline-block max-w-full align-bottom">
             $ <span className="text-white/85">{command}</span><span className="lt-caret">▌</span>
@@ -36,7 +36,7 @@ export function AgoreLiveTerminal({ command, rows, summary, title, accent, accen
         <div className="mt-3 space-y-1.5">
           {rows.map((row, i) => (
             <div key={row.label} className="lt-row flex items-baseline gap-2" style={{ animationDelay: `${1.6 + i * 0.45}s` }}>
-              <span className="text-white/60">{row.label}</span>
+              <span className="text-white/75">{row.label}</span>
               <span className="flex-1 border-b border-dotted border-white/10" />
               <span className="text-[var(--lt-accent)]">{row.state}</span>
             </div>
@@ -45,8 +45,8 @@ export function AgoreLiveTerminal({ command, rows, summary, title, accent, accen
         <div className="mt-4 h-1 overflow-hidden rounded-full bg-white/10">
           <div className="lt-fill h-full rounded-full bg-[linear-gradient(90deg,var(--lt-accent-ink),var(--lt-accent-bright))]" />
         </div>
-        <div className="lt-exit mt-3 flex items-center justify-between text-[11px]">
-          <span className="text-white/55">{summary}</span>
+        <div className="lt-exit mt-3 flex items-center justify-between text-[15px]">
+          <span className="text-white/75">{summary}</span>
           <span className="font-semibold text-[var(--lt-accent)]">exit 0</span>
         </div>
       </div>
