@@ -12,7 +12,7 @@ export interface AgoreHeaderProps {
   homeHref?: string; brandName?: string; product?: AgoreHeaderProduct; brandLabel?: string;
   navLabel?: string; navItems?: AgoreHeaderNavItem[]; navContent?: React.ReactNode; actions?: React.ReactNode;
   cta?: AgoreHeaderCta | React.ReactNode | null; menuLabel?: string;
-  closeMenuLabel?: string; menuDialogLabel?: string;
+  closeMenuLabel?: string; closeLabel?: string; menuDialogLabel?: string;
   children?: React.ReactNode; mobileFooter?: React.ReactNode; className?: string;
 }
 
@@ -20,7 +20,7 @@ export interface AgoreHeaderProps {
 export function AgoreHeader({
   homeHref = '/', brandName = 'AGORE', product, brandLabel = 'Agore home',
   navLabel = 'Main', navItems = [], navContent, actions, cta, menuLabel = 'Open menu',
-  closeMenuLabel = 'Close menu', menuDialogLabel = 'Site menu',
+  closeMenuLabel = 'Close menu', closeLabel, menuDialogLabel = 'Site menu',
   children, mobileFooter, className,
 }: AgoreHeaderProps) {
   const [scrolled, setScrolled] = React.useState(false);
@@ -177,7 +177,7 @@ export function AgoreHeader({
               {navItems.map((item) => (
                 <Link key={item.href} href={item.href} aria-current={item.active ? 'page' : undefined}
                   className={item.active
-                    ? 'rounded-none border border-brand-mint bg-brand-mint px-3 py-1.5 text-[15px] font-semibold text-[#111318] transition-colors'
+                    ? 'rounded-none border border-[var(--agore-signal)] bg-[var(--agore-signal)] px-3 py-1.5 text-[15px] font-semibold text-[var(--agore-signal-foreground)] transition-colors'
                     : 'rounded-none border border-transparent px-3 py-1.5 text-[15px] font-medium text-muted-foreground transition-colors hover:border-foreground/15 hover:bg-muted/60 hover:text-foreground'}>
                   {item.label}
                 </Link>
@@ -202,7 +202,7 @@ export function AgoreHeader({
             className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col border-l border-border bg-background shadow-2xl">
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
               <Link href={homeHref} aria-label={brandLabel} onClick={() => setOpen(false)} className="inline-flex items-center rounded-none">{brand}</Link>
-              <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label={closeMenuLabel}
+              <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label={closeLabel ?? closeMenuLabel}
                 className="inline-flex size-8 items-center justify-center rounded-none border border-transparent text-muted-foreground transition-colors hover:border-foreground/15 hover:bg-muted hover:text-foreground">
                 <X className="size-4" />
               </button>
@@ -214,7 +214,7 @@ export function AgoreHeader({
                     <Link key={item.href} href={item.href} onClick={() => setOpen(false)}
                       aria-current={item.active ? 'page' : undefined}
                       className={item.active
-                        ? 'rounded-none border border-brand-mint bg-brand-mint px-3 py-2.5 text-[15px] font-semibold text-[#111318] transition-colors'
+                        ? 'rounded-none border border-[var(--agore-signal)] bg-[var(--agore-signal)] px-3 py-2.5 text-[15px] font-semibold text-[var(--agore-signal-foreground)] transition-colors'
                         : 'rounded-none border border-transparent px-3 py-2.5 text-[15px] font-medium text-foreground/85 transition-colors hover:border-foreground/15 hover:bg-muted'}>
                       {item.label}
                     </Link>

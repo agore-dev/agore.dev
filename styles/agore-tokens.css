@@ -28,6 +28,11 @@
   --agore-mint: #68e0b4; --agore-mint-ink: #0a6b4a; --agore-mint-foreground: #07241a;
   --agore-periwinkle: #8a8ff0; --agore-periwinkle-ink: #4c46b6;
   --agore-ink: #111318; --agore-surface: #f7f7f2; --agore-primary-soft: #e7fbf3;
+
+  --agore-signal: var(--brand-mint);
+  --agore-signal-soft: var(--brand-mint-soft);
+  --agore-signal-ink: var(--brand-mint-ink);
+  --agore-signal-foreground: #111318;
 }
 
 .dark {
@@ -50,6 +55,7 @@
   --sidebar-border: #2a2f3b; --sidebar-ring: #8a8ff0;
   --agore-mint-ink: #68e0b4; --agore-periwinkle-ink: #a7abff;
   --agore-surface: #111318; --agore-primary-soft: #132e26;
+  --agore-signal-ink: var(--brand-mint-ink); --agore-signal-soft: var(--brand-mint-soft);
 }
 
 h1, h2, h3, h4, h5, h6 {
