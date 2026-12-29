@@ -1,6 +1,6 @@
 # Agore 写作风格与术语指南（全站统一）
 
-本指南适用于 Agore 旗下全部公开站点与文档：`agore.dev`（官网与博客）、`skill.agore.dev`（`agore-skill` 文档）和 `eval.agore.dev`（`agore-eval` 文档）。
+本指南适用于 Agore 旗下全部公开站点与文档：`agore.dev`（官网）、`skill.agore.dev`（`agore-skill` 文档）和 `eval.agore.dev`（`agore-eval` 文档）。
 
 ## 1. 声音与语域（Engineer-to-Engineer）
 
@@ -53,4 +53,4 @@
 - **只描述当前版本**：不泄漏内部排期标签（如 `P0`），不保留过时的“仅中文文档”“尚未发布”等历史说明。
 - **三站事实一致**：
   - Agore 旗下项目统一采用 `Apache-2.0` 开源协议。
-  - `agore.dev` 是官网、设计原则与博客入口，不单独维护产品文档页，直接引导至各项目独立文档站（如 `skill.agore.dev`、`eval.agore.dev`）。
+  - `agore.dev` 是官网与设计原则入口，不单独维护产品文档页，直接引导至各项目独立文档站（如 `skill.agore.dev`、`eval.agore.dev`）。
