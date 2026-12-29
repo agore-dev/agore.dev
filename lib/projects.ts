@@ -1,4 +1,16 @@
 import { FlaskConical, Package, type LucideIcon } from 'lucide-react';
+import {
+  dogfoodEvalCommand,
+  dogfoodEvalPreviewLines,
+  dogfoodPrimaryEval,
+  dogfoodRepoLabel,
+  dogfoodShortCommit,
+  dogfoodSkillCommands,
+  dogfoodSkillPreviewLines,
+  dogfoodSnapshot,
+} from './dogfood';
+
+const dogfoodRepoShortName = dogfoodRepoLabel.split('/').at(-1) ?? dogfoodRepoLabel;
 
 export interface ProjectPreviewLine {
   text: string;
@@ -22,6 +34,10 @@ export interface Project {
     title: string;
     command: string;
     lines: ProjectPreviewLine[];
+    source?: {
+      label: Record<'en' | 'zh', string>;
+      href: string;
+    };
   };
 }
 
@@ -60,16 +76,16 @@ export const projects: Project[] = [
     icon: Package,
     accent: 'mint',
     preview: {
-      title: 'agore-skill — inspect & lint',
-      command: 'agore-skill inspect && agore-skill lint --strict',
-      lines: [
-        { text: 'demo-skill   skills/demo-skill   [v1.2.0]', tone: 'accent' },
-        { text: 'L1 Metadata  21 / 120 tokens     ████░░░░░░░░', tone: 'default' },
-        { text: 'L2 Body      128 / 2500 tokens   █░░░░░░░░░░░', tone: 'default' },
-        { text: 'L3 Tree      references/guide.md (108 tokens)', tone: 'muted' },
-        { text: '' },
-        { text: '✓ No lint issues found. (0 errors, 0 warnings)', tone: 'accent' },
-      ],
+      title: 'effective-skills — inspect & lint',
+      command: dogfoodSkillCommands.inspectAndLint,
+      lines: dogfoodSkillPreviewLines,
+      source: {
+        label: {
+          en: `Snapshot · ${dogfoodRepoShortName}@${dogfoodShortCommit}`,
+          zh: `真实快照 · ${dogfoodRepoShortName}@${dogfoodShortCommit}`,
+        },
+        href: dogfoodSnapshot.repo,
+      },
     },
   },
   {
@@ -95,16 +111,18 @@ export const projects: Project[] = [
     icon: FlaskConical,
     accent: 'periwinkle',
     preview: {
-      title: 'agore-eval — matrix summary',
-      command: 'agore-eval eval eval.yaml',
-      lines: [
-        { text: 'EVALUATION            RESULTS  pass_rate  cost_usd  latency', tone: 'muted' },
-        { text: 'agent + skill-v2          100      91.0%   $0.0120    820ms', tone: 'accent' },
-        { text: 'agent + baseline          100      78.0%   $0.0114    790ms', tone: 'default' },
-        { text: 'TOTAL                     200      84.5%   $0.0234    805ms', tone: 'default' },
-        { text: '' },
-        { text: '✓ 169 passed · 31 failed · 0 errors', tone: 'accent' },
-      ],
+      title: 'effective-skills — eval matrix',
+      command: dogfoodEvalCommand,
+      lines: dogfoodEvalPreviewLines,
+      source: dogfoodPrimaryEval?.reportUrl
+        ? {
+            label: {
+              en: `CI Run · ${dogfoodRepoShortName}`,
+              zh: `CI 核验 · ${dogfoodRepoShortName}`,
+            },
+            href: dogfoodPrimaryEval.reportUrl,
+          }
+        : undefined,
     },
   },
 ];
