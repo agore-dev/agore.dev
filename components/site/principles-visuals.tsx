@@ -5,6 +5,14 @@ import { motion, useInView } from 'motion/react';
 import { Check, GitCommitHorizontal, ShieldCheck, Terminal, Workflow } from 'lucide-react';
 import { AgoreMark } from '@/components/brand/logo';
 import { MOTION_EASE, useMotionPreferences } from '@/components/motion/preferences';
+import {
+  dogfoodMaxL1Tokens,
+  dogfoodPrimaryEval,
+  dogfoodPrimarySkill,
+  dogfoodRepoLabel,
+  dogfoodShortCommit,
+  dogfoodSnapshot,
+} from '@/lib/dogfood';
 import type { Locale } from '@/lib/i18n/config';
 
 /**
@@ -170,40 +178,55 @@ export function TasteVisual({ locale }: { locale: Locale }) {
     <div ref={ref} className="relative flex min-h-[340px] flex-col justify-between gap-4 overflow-hidden bg-[#111318] p-6 text-[#F5F5F0] sm:p-8 lg:p-10">
       {/* Local TUI card */}
       <div className="relative overflow-hidden border border-white/10 bg-[#181B22]">
-        <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-white/10 bg-white/[0.03] px-4 py-2">
           <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-white/80">
             <Terminal className="size-3 text-brand-mint" />
             {zh ? '本地终端 · 美观直观的 TUI' : 'Local terminal · Polished TUI'}
           </span>
-          <span className="font-mono text-[13px] text-brand-mint">60fps · TTY</span>
+          <a
+            href={dogfoodSnapshot.repo}
+            target="_blank"
+            rel="noreferrer"
+            className="font-mono text-[13px] text-brand-mint hover:underline"
+          >
+            {dogfoodRepoLabel}@{dogfoodShortCommit}
+          </a>
         </div>
         <div className="space-y-2.5 p-4 font-mono text-[14px]">
-          <div className="flex items-center justify-between">
-            <span className="text-white/85">L1 Context Budget</span>
-            <span className="text-brand-mint">21 / 120 tokens</span>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <span className="text-white/85">L1 · {dogfoodPrimarySkill.name}</span>
+            <span className="text-brand-mint">{dogfoodPrimarySkill.budget.l1Tokens} tokens</span>
           </div>
           <div className="h-1.5 w-full overflow-hidden bg-white/10">
             <motion.div
               data-motion-reveal=""
-              className="h-full w-1/4 origin-left bg-brand-mint"
+              className="h-full origin-left bg-brand-mint"
+              style={{ width: `${(dogfoodPrimarySkill.budget.l1Tokens / dogfoodMaxL1Tokens) * 100}%` }}
               initial={reduced ? false : { scaleX: 0 }}
               animate={show ? { scaleX: 1 } : { scaleX: 0 }}
               transition={{ duration: barDuration, delay: reduced || compact ? 0 : 0.12, ease: MOTION_EASE }}
             />
           </div>
-          <div className="flex items-center justify-between pt-1">
-            <span className="text-white/85">Matrix Pass Rate</span>
-            <span className="text-[#b6b9ff]">91.0% · 200 cases</span>
-          </div>
-          <div className="h-1.5 w-full overflow-hidden bg-white/10">
-            <motion.div
-              data-motion-reveal=""
-              className="h-full w-[91%] origin-left bg-brand-periwinkle"
-              initial={reduced ? false : { scaleX: 0 }}
-              animate={show ? { scaleX: 1 } : { scaleX: 0 }}
-              transition={{ duration: barDuration, delay: reduced || compact ? 0 : 0.26, ease: MOTION_EASE }}
-            />
-          </div>
+          {dogfoodPrimaryEval ? (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-1">
+                <span className="text-white/85">Pass rate · {dogfoodPrimaryEval.skill}</span>
+                <span className="text-[#b6b9ff]">
+                  {(dogfoodPrimaryEval.withSkillPassRate * 100).toFixed(1)}% · {dogfoodPrimaryEval.cases} cases
+                </span>
+              </div>
+              <div className="h-1.5 w-full overflow-hidden bg-white/10">
+                <motion.div
+                  data-motion-reveal=""
+                  className="h-full origin-left bg-brand-periwinkle"
+                  style={{ width: `${dogfoodPrimaryEval.withSkillPassRate * 100}%` }}
+                  initial={reduced ? false : { scaleX: 0 }}
+                  animate={show ? { scaleX: 1 } : { scaleX: 0 }}
+                  transition={{ duration: barDuration, delay: reduced || compact ? 0 : 0.26, ease: MOTION_EASE }}
+                />
+              </div>
+            </>
+          ) : null}
         </div>
       </div>
 
@@ -256,7 +279,7 @@ export function DogfoodVisual({ locale }: { locale: Locale }) {
     {
       step: '02',
       title: zh ? '内部重度使用' : 'Daily dogfooding',
-      cmd: 'agore-skill lint && agore-eval eval',
+      cmd: 'agore skill lint --strict',
       detail: zh ? '每条 PR 由自家工具守门' : 'Every PR gated by our own CLIs',
     },
     {
@@ -270,10 +293,15 @@ export function DogfoodVisual({ locale }: { locale: Locale }) {
   return (
     <div ref={ref} className="relative flex min-h-[340px] min-w-0 flex-col justify-between overflow-hidden bg-[#111318] p-6 text-[#F5F5F0] sm:p-8 lg:p-10">
       <div className="relative flex flex-wrap items-center justify-between gap-2 font-mono text-[13px] text-white/70">
-        <span className="inline-flex items-center gap-1.5">
-          <GitCommitHorizontal className="size-3.5 text-brand-mint" />
-          github.com/agore-dev/*
-        </span>
+        <a
+          href={dogfoodSnapshot.repo}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-w-0 items-center gap-1.5 break-all hover:text-white"
+        >
+          <GitCommitHorizontal className="size-3.5 shrink-0 text-brand-mint" />
+          {dogfoodRepoLabel}
+        </a>
         <span className="inline-flex items-center gap-1.5 border border-brand-mint/40 bg-brand-mint/10 px-2.5 py-0.5 text-[13px] text-brand-mint">
           <ShieldCheck className="size-3" />
           {zh ? '自用验证' : 'Self-hosted CI'}
@@ -324,8 +352,19 @@ export function DogfoodVisual({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <p className="relative text-right font-mono text-[13px] text-white/70">
-        {zh ? '自己先天天用 → 发现打磨 → 开源共享' : 'Build → Use daily → Refine → Open source'}
+      <p className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[13px] text-white/70">
+        <a
+          href={
+            dogfoodPrimaryEval?.reportUrl ??
+            `${dogfoodSnapshot.repo}/commit/${dogfoodSnapshot.commit}`
+          }
+          target="_blank"
+          rel="noreferrer"
+          className="text-brand-mint hover:underline"
+        >
+          @{dogfoodShortCommit}
+        </a>
+        <span>{zh ? '自己先天天用 → 发现打磨 → 开源共享' : 'Build → Use daily → Refine → Open source'}</span>
       </p>
     </div>
   );

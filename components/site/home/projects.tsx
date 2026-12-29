@@ -165,8 +165,21 @@ export async function Projects() {
                       />
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-border pt-4 font-mono text-[14px] text-muted-foreground">
-                      <span>{project.domain}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4 font-mono text-[14px] text-muted-foreground">
+                      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                        <span>{project.domain}</span>
+                        {project.preview.source ? (
+                          <a
+                            href={project.preview.source.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 break-all text-[13px] text-foreground/70 underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-foreground"
+                          >
+                            {project.preview.source.label[locale]}
+                            <ArrowUpRight className="size-3 shrink-0" />
+                          </a>
+                        ) : null}
+                      </div>
                       <a
                         href={href}
                         aria-label={`${copy.exploreDocs} ${project.name}`}

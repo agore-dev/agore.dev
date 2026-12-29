@@ -2,6 +2,7 @@
 /**
  * Positive and negative contract checks for lib/dogfood-schema.ts.
  */
+import { readFileSync } from 'node:fs';
 import { ZodError } from 'zod';
 import { parseDogfoodSnapshot } from '../lib/dogfood-schema.ts';
 
@@ -109,9 +110,68 @@ expectInvalid('invalid reportUrl', (s) => { s.evalMatrices[0].reportUrl = 'not-a
 expectInvalid('non-datetime generatedAt', (s) => { s.generatedAt = 'yesterday'; });
 expectInvalid('non-boolean strictPassed', (s) => { s.skills[0].lint.strictPassed = 'yes'; });
 
+const withMeanScores = structuredClone(validSnapshot);
+Object.assign(withMeanScores.evalMatrices[0], {
+  baselineMeanScore: 93.5,
+  withSkillMeanScore: 96.2,
+  deltaMeanScore: 2.7,
+});
+expectValid('snapshot with optional mean scores', withMeanScores);
+expectInvalid('non-number deltaMeanScore', (s) => { s.evalMatrices[0].deltaMeanScore = 'high'; });
+
+const realSnapshotRaw = JSON.parse(
+  readFileSync(new URL('../data/dogfood/effective-skills.json', import.meta.url), 'utf8'),
+);
+try {
+  const real = parseDogfoodSnapshot(realSnapshotRaw);
+  const assertReal = (condition, message) => {
+    if (!condition) throw new Error(message);
+    passed += 1;
+  };
+  assertReal(
+    real.repo === 'https://github.com/yufeiminds/effective-skills',
+    `unexpected real repo ${real.repo}`,
+  );
+  assertReal(
+    real.commit === '6afe4f0a737c5f3585ce76fe9f10bd82ff372e5a',
+    `unexpected real commit ${real.commit}`,
+  );
+  assertReal(
+    real.skills.length === 2 && real.skills.every((s) => s.lint.strictPassed && s.lint.errors === 0),
+    'expected 2 clean strict-lint skills in real snapshot',
+  );
+  const cleanCode = real.skills.find((s) => s.name === 'clean-code');
+  const diataxis = real.skills.find((s) => s.name === 'diataxis');
+  assertReal(
+    cleanCode?.budget.l1Tokens === 80 && cleanCode?.budget.l2Tokens === 1120,
+    'clean-code budget mismatch',
+  );
+  assertReal(
+    diataxis?.budget.l1Tokens === 127 && diataxis?.budget.l2Tokens === 1180,
+    'diataxis budget mismatch',
+  );
+  assertReal(
+    !real.skills.some((s) => s.name === 'demo-skill') && !JSON.stringify(real).includes('169 passed'),
+    'fabricated demo data found in real snapshot',
+  );
+  const matrix = real.evalMatrices[0];
+  assertReal(
+    matrix?.benchmark === 'diataxis-skill-v1' &&
+      matrix.model === 'zhipuai/glm-4.7-flash' &&
+      matrix.baselineMeanScore === 93.5 &&
+      matrix.withSkillMeanScore === 96.2 &&
+      matrix.deltaMeanScore === 2.7 &&
+      matrix.avgCostUsd === 0 &&
+      matrix.reportUrl === 'https://github.com/yufeiminds/effective-skills/actions/runs/52495281377',
+    'eval matrix real values mismatch',
+  );
+} catch (error) {
+  failures.push(`real snapshot data/dogfood/effective-skills.json: ${error.message}`);
+}
+
 if (failures.length > 0) {
   console.error(`[dogfood-schema] ${failures.length} failure(s)`);
   for (const failure of failures) console.error(`  - ${failure}`);
   process.exit(1);
 }
-console.log(`[dogfood-schema] ok: ${passed} checks passed (2 valid, ${passed - 2} rejected)`);
+console.log(`[dogfood-schema] ok: ${passed} checks passed (schema + real effective-skills snapshot)`);

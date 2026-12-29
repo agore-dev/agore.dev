@@ -30,6 +30,9 @@ const dogfoodEvalMatrixSchema = z.object({
   deltaPassRate: z.number().min(-1).max(1),
   avgCostUsd: z.number().min(0),
   avgLatencyMs: z.number().min(0),
+  baselineMeanScore: z.number().optional(),
+  withSkillMeanScore: z.number().optional(),
+  deltaMeanScore: z.number().optional(),
   reportUrl: z.string().url().optional(),
 });
 
