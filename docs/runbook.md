@@ -54,9 +54,10 @@ then restore `https://agore.dev/r/{name}.json`.
 
 - **ci** (`.github/workflows/ci.yml`): frozen install, `pnpm build`,
   `pnpm typecheck`, export assertions.
-- **health** (`.github/workflows/health.yml`): every six hours, asserts
-  language roots, `llms.txt`, non-empty sitemaps, registry JSON shape and
-  sampled `{url}.md` responses. There are no hardcoded sitemap counts.
+- **health** (`.github/workflows/health.yml`): once a day at 04:17 UTC
+  (`17 4 * * *`), asserts language roots, `llms.txt`, non-empty sitemaps,
+  registry JSON shape and sampled `{url}.md` responses on the docs sites.
+  There are no hardcoded sitemap counts.
 
 Run locally: `node scripts/health-check.mjs` (network required).
 
